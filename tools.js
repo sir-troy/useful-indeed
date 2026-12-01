@@ -324,6 +324,7 @@ window.USEFUL_TOOLS = [
     "on": "#ffffff",
     "dot": "#2f7bff",
     "added": "2026-11-29",
+    "hidden": true,
     "badge": ""
   },
   {

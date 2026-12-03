@@ -25,6 +25,7 @@ window.USEFUL_TOOLS = [
     "on": "#e8ecff",
     "dot": "#8b5cf6",
     "added": "2026-11-16",
+    "why": "Most PDF sites upload your files to their servers. This one works entirely on your device.",
     "badge": ""
   },
   {
@@ -38,6 +39,7 @@ window.USEFUL_TOOLS = [
     "on": "#fbf0d4",
     "dot": "#e9a512",
     "added": "2026-11-16",
+    "why": "Plain-language answers and real past dividend rates, in English or Tagalog, with no sign-up.",
     "badge": ""
   },
   {
@@ -51,6 +53,7 @@ window.USEFUL_TOOLS = [
     "on": "#ffffff",
     "dot": "#16a34a",
     "added": "2026-11-17",
+    "why": "Shows the real yearly cost of a loan, fees included, before you sign anything.",
     "badge": ""
   },
   {
@@ -64,6 +67,7 @@ window.USEFUL_TOOLS = [
     "on": "#ffd23f",
     "dot": "#ffd23f",
     "added": "2026-11-17",
+    "why": "One click, one laugh. No feed to scroll, no account.",
     "badge": ""
   },
   {
@@ -77,6 +81,7 @@ window.USEFUL_TOOLS = [
     "on": "#fcd116",
     "dot": "#ce1126",
     "added": "2026-11-17",
+    "why": "Pinoy humor in one click. No feed, no sign-up.",
     "badge": ""
   },
   {
@@ -90,6 +95,7 @@ window.USEFUL_TOOLS = [
     "on": "#ffd23f",
     "dot": "#ff5e7e",
     "added": "2026-11-17",
+    "why": "Uses secure randomness and a fair mode, so every name gets a turn before anyone repeats.",
     "badge": ""
   },
   {
@@ -103,6 +109,7 @@ window.USEFUL_TOOLS = [
     "on": "#5ee7ff",
     "dot": "#5effa1",
     "added": "2026-11-20",
+    "why": "A full falling-block game with themes and music that loads instantly, without ads.",
     "badge": ""
   },
   {
@@ -116,6 +123,7 @@ window.USEFUL_TOOLS = [
     "on": "#f2b84b",
     "dot": "#3ec7c0",
     "added": "2026-11-17",
+    "why": "Builds balanced lineups and printable seat plans in minutes, and your members' names never leave your browser.",
     "badge": ""
   },
   {
@@ -129,6 +137,7 @@ window.USEFUL_TOOLS = [
     "on": "#f7c948",
     "dot": "#ff8a2a",
     "added": "2026-11-18",
+    "why": "Live pitch feedback and SATB practice in the browser, with no app to install.",
     "badge": ""
   },
   {
@@ -142,6 +151,7 @@ window.USEFUL_TOOLS = [
     "on": "#7aa2ff",
     "dot": "#5b8cff",
     "added": "2026-11-16",
+    "why": "Formats 40+ languages with exact error positions, and your code is never uploaded.",
     "badge": ""
   },
   {
@@ -155,6 +165,7 @@ window.USEFUL_TOOLS = [
     "on": "#3ecf8e",
     "dot": "#3ecf8e",
     "added": "2026-11-18",
+    "why": "Practice real SQL in seven dialects with sample data, and you can't break anything.",
     "badge": ""
   },
   {
@@ -168,6 +179,7 @@ window.USEFUL_TOOLS = [
     "on": "#FBF8F3",
     "dot": "#2F5D8A",
     "added": "2026-11-16",
+    "why": "Creates up to 10 million realistic rows on your own computer, so no real customer data is ever needed.",
     "badge": ""
   },
   {
@@ -181,6 +193,7 @@ window.USEFUL_TOOLS = [
     "on": "#eef0ff",
     "dot": "#a594ff",
     "added": "2026-11-17",
+    "why": "A calm timer with no streaks or badges, just focus.",
     "badge": ""
   },
   {
@@ -194,6 +207,7 @@ window.USEFUL_TOOLS = [
     "on": "#ff9d2e",
     "dot": "#3cc79b",
     "added": "2026-11-23",
+    "why": "Finds chatter, ghosting and double-click faults in seconds, with nothing to download.",
     "badge": ""
   },
   {
@@ -207,6 +221,7 @@ window.USEFUL_TOOLS = [
     "on": "#ffb800",
     "dot": "#ff3d7f",
     "added": "2026-11-24",
+    "why": "A full photobooth system for events at a one-time price, with no monthly fees.",
     "badge": ""
   },
   {
@@ -220,6 +235,7 @@ window.USEFUL_TOOLS = [
     "on": "#e8ecfd",
     "dot": "#8fa3ff",
     "added": "2026-11-27",
+    "why": "Shows the next run times in your time zone, so schedule mistakes are caught before they happen.",
     "badge": ""
   },
   {
@@ -233,6 +249,7 @@ window.USEFUL_TOOLS = [
     "on": "#e2c58c",
     "dot": "#c9a464",
     "added": "2026-11-27",
+    "why": "See the whole outfit on a model of your own body before you buy anything.",
     "badge": ""
   },
   {
@@ -246,6 +263,7 @@ window.USEFUL_TOOLS = [
     "on": "#ffa23d",
     "dot": "#ffa23d",
     "added": "2026-11-27",
+    "why": "Try a crosshair against moving targets before it goes into a match.",
     "badge": ""
   },
   {
@@ -259,6 +277,7 @@ window.USEFUL_TOOLS = [
     "on": "#cfe0ff",
     "dot": "#4a7dff",
     "added": "2026-11-29",
+    "why": "Built on official government wage data, with every number linked to its source.",
     "badge": ""
   },
   {
@@ -267,11 +286,12 @@ window.USEFUL_TOOLS = [
     "repo": "popcornoracle",
     "cat": "Fun",
     "tag": "Movies",
-    "d": "Seven quick questions, six movie picks for tonight, with reasons. Like a night-shift video store clerk with strong opinions.",
+    "d": "Eleven quick questions, six movie picks for tonight, with reasons. Like a night-shift video store clerk with strong opinions.",
     "c": "#1a0b12",
     "on": "#ffc23d",
     "dot": "#ff5d73",
     "added": "2026-11-29",
+    "why": "Picks from hand-chosen films and tells you why each one fits your mood.",
     "badge": ""
   },
   {
@@ -285,6 +305,7 @@ window.USEFUL_TOOLS = [
     "on": "#00f0ff",
     "dot": "#ff2bd6",
     "added": "2026-11-29",
+    "why": "Instant synthesized sounds plus your own clips, saved only on your device.",
     "badge": ""
   },
   {
@@ -298,6 +319,7 @@ window.USEFUL_TOOLS = [
     "on": "#22d3ee",
     "dot": "#8b5cf6",
     "added": "2026-11-29",
+    "why": "Crypto, forex and market mood on one page, with the Philippine peso built in.",
     "badge": ""
   },
   {
@@ -311,6 +333,7 @@ window.USEFUL_TOOLS = [
     "on": "#e3ab3e",
     "dot": "#ff5d3b",
     "added": "2026-11-29",
+    "why": "Speed trainer and silent bars with precise audio timing, and no app needed.",
     "badge": ""
   },
   {
@@ -325,6 +348,7 @@ window.USEFUL_TOOLS = [
     "dot": "#2f7bff",
     "added": "2026-11-29",
     "hidden": true,
+    "why": "Harmless, convincing prank screens that close with one key.",
     "badge": ""
   },
   {
@@ -338,6 +362,7 @@ window.USEFUL_TOOLS = [
     "on": "#e9a93a",
     "dot": "#c4492d",
     "added": "2026-11-29",
+    "why": "Matches you to a real café drink and tells you exactly how to order it.",
     "badge": ""
   },
   {
@@ -351,6 +376,7 @@ window.USEFUL_TOOLS = [
     "on": "#4f8cff",
     "dot": "#3ecf8e",
     "added": "2026-11-29",
+    "why": "Tests speakers and any mic in one place, and nothing you say is recorded or uploaded.",
     "badge": ""
   },
   {
@@ -364,6 +390,7 @@ window.USEFUL_TOOLS = [
     "on": "#f1cf7a",
     "dot": "#c9a24a",
     "added": "2026-11-29",
+    "why": "Classic Klondike with beautiful themes and no ads in the way.",
     "badge": ""
   }
 ];

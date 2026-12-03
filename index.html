@@ -17,7 +17,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
 <link rel="canonical" href="https://useful-indeed.com/">
-<link rel="icon" type="image/svg+xml" href="logos/useful-indeed.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="icon" type="image/svg+xml" href="logos/useful-indeed.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="logos/useful-indeed.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,7 @@
   .stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
   .stats b{display:block;font-family:var(--serif);font-size:38px;font-weight:400;color:var(--ink);letter-spacing:-.02em;text-transform:none;line-height:1}
 
+  html,body{overflow-x:clip}
   /* the jar of dots */
   .jar{position:relative;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
   .jar svg.cup{width:100%;height:100%;overflow:visible;touch-action:manipulation}
@@ -108,6 +109,8 @@
   .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em}
   .card h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;letter-spacing:-.01em;margin-top:6px}
   .card p{font-size:15.5px;opacity:.85;flex:1}
+  .card p.cwhy{display:block;flex:none;font-size:13.5px;opacity:.9;border-left:3px solid currentColor;padding-left:10px;line-height:1.45}
+  .card p.cwhy b{display:block;width:auto;margin:0 0 2px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
   .card .url{font-family:var(--mono);font-size:12.5px;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed currentColor;padding-top:12px;opacity:.9}
   .card .url b{font-weight:600}
   .card .arrow{font-size:20px;transition:transform .25s}
@@ -210,6 +213,7 @@
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"useful-indeed","url":"https://useful-indeed.com","logo":"https://useful-indeed.com/logos/useful-indeed.svg","sameAs":["https://www.facebook.com/usefulindeed","https://www.instagram.com/usefulindeed/","https://t.me/usefulindeed"]}</script>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"useful-indeed","url":"https://useful-indeed.com/"}</script>
 </head>
 <body>
 <div class="wrap">
@@ -280,6 +284,47 @@
     </div>
   </section>
 
+  <!--bookmark--><section class="bm" id="bookmark" aria-label="How to bookmark useful-indeed"><style>
+.bm{padding:70px 0 10px;display:grid;grid-template-columns:1fr 1.6fr;gap:50px;align-items:center}
+.bm h2{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;letter-spacing:-.02em}.bm h2 i{color:var(--muted)}
+.bm .sub{margin-top:14px;color:#3a342a;max-width:380px}
+.bm-demo{border:1.5px solid var(--ink);border-radius:16px;background:#fffdf7;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.bm-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1.5px solid var(--ink);background:#f6f0e2}
+.bm-dots{display:flex;gap:6px}.bm-dots i{width:10px;height:10px;border-radius:50%;background:#d8cfba}
+.bm-url{flex:1;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #cfc5ad;border-radius:99px;padding:6px 14px;font:13px var(--mono)}
+.bm-star{width:20px;height:20px;position:relative}
+.bm-star svg{width:100%;height:100%}.bm-star path{fill:transparent;stroke:#17140f;stroke-width:1.6;animation:bmStar 6s infinite}
+@keyframes bmStar{0%,38%{fill:transparent;transform:scale(1)}45%{fill:#f2b705;transform:scale(1.35)}52%,100%{fill:#f2b705;transform:scale(1)}}
+.bm-star svg{transform-origin:50% 50%;overflow:visible}.bm-star path{transform-origin:12px 12px}
+.bm-body{padding:22px;display:grid;gap:16px}
+.bm-keys{display:flex;align-items:center;gap:10px;font:600 15px var(--mono)}
+.bm-keys kbd{display:inline-block;min-width:44px;text-align:center;padding:8px 12px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;box-shadow:0 4px 0 var(--ink);animation:bmKey 6s infinite}
+.bm-keys kbd+kbd{animation-delay:.15s}
+@keyframes bmKey{0%,30%{transform:translateY(0);box-shadow:0 4px 0 var(--ink)}35%,42%{transform:translateY(4px);box-shadow:0 0 0 var(--ink)}48%,100%{transform:translateY(0);box-shadow:0 4px 0 var(--ink)}}
+.bm-toast{justify-self:start;background:var(--ink);color:#f1ebdd;border-radius:12px;padding:10px 14px;font-size:14px;opacity:0;animation:bmToast 6s infinite}
+@keyframes bmToast{0%,44%{opacity:0;transform:translateY(6px)}52%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+.bm-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bm-ways div{border:1px dashed #b9ae95;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.45}
+.bm-ways b{display:block;font-size:14px;margin-bottom:4px}
+@media (max-width:800px){.bm{grid-template-columns:1fr;gap:20px}.bm-ways{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.bm *{animation:none!important}.bm-toast{opacity:1}.bm-star path{fill:#f2b705}}
+</style>
+  <div><h2>Keep it<br><i>one tap away</i></h2><p class="sub">Bookmark useful-indeed so every tool is a tap away the next time you need one.</p></div>
+  <div class="bm-demo" aria-hidden="true">
+    <div class="bm-bar"><span class="bm-dots"><i></i><i></i><i></i></span><span class="bm-url">useful-indeed.com<span class="bm-star"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span></span></div>
+    <div class="bm-body">
+      <div class="bm-keys"><kbd id="bmMod">Ctrl</kbd>+<kbd>D</kbd><span style="font-weight:400;color:var(--muted);font-family:var(--sans,inherit)">or click the star in the address bar</span></div>
+      <div class="bm-toast">★ Bookmark added: useful-indeed</div>
+      <div class="bm-ways">
+        <div><b>Computer</b>Press Ctrl + D (Windows) or ⌘ + D (Mac), or click the star at the end of the address bar.</div>
+        <div><b>Android (Chrome)</b>Tap ⋮ at the top right, then the star. Or tap ⋮ → Add to Home screen.</div>
+        <div><b>iPhone (Safari)</b>Tap the Share button, then Add Bookmark or Add to Home Screen.</div>
+      </div>
+    </div>
+  </div>
+  <script>try{if(/Mac|iPhone|iPad/.test(navigator.platform))document.getElementById("bmMod").textContent="⌘"}catch(e){}</script>
+  </section><!--/bookmark-->
+
   <!--guides--><section class="guides" id="guides"><style>.guides{padding:70px 0 10px;display:grid;grid-template-columns:1fr 1.6fr;gap:50px;align-items:start}.guides h2{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;letter-spacing:-.02em}.guides h2 i{color:var(--muted)}.guides .sub{margin-top:14px;color:#3a342a;max-width:380px}.guides ul{list-style:none;padding:0;margin:0;border-top:1px solid currentColor}.guides li a{display:flex;justify-content:space-between;gap:16px;padding:14px 2px;border-bottom:1px solid rgba(0,0,0,.15);text-decoration:none;color:inherit}.guides li a:hover b,.guides li a:focus-visible b{text-decoration:underline}.guides li span{color:#5c5547;font-size:14px;white-space:nowrap}.guides .all{display:inline-block;margin-top:16px;font-weight:700;color:inherit}@media (max-width:800px){.guides{grid-template-columns:1fr;gap:20px}.guides li a{flex-direction:column;gap:2px}}</style><div><h2>Guides<br><i>read first</i></h2><p class="sub">Plain-language guides on the topics behind the tools — savings, loans, pay, PDFs, SQL, practice and focus.</p></div><div><ul><li><a href="guides/mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>3 min read</span></a></li><li><a href="guides/true-cost-of-a-loan.html"><b>Before you take a loan: how to see the real cost</b><span>3 min read</span></a></li><li><a href="guides/is-your-salary-fair.html"><b>Is your salary fair? How to benchmark your pay</b><span>3 min read</span></a></li><li><a href="guides/cron-expressions-explained.html"><b>Cron expressions explained, with examples you can copy</b><span>3 min read</span></a></li><li><a href="guides/merge-and-compress-pdfs-privately.html"><b>How to merge, split and compress PDFs without uploading them</b><span>2 min read</span></a></li><li><a href="guides/test-your-microphone-before-a-call.html"><b>How to test your microphone before an important call</b><span>2 min read</span></a></li></ul><a class="all" href="guides/">All guides →</a></div></section><!--/guides-->
 
   <section class="notes" id="notes">
@@ -334,6 +379,7 @@ grid.innerHTML=TOOLS.map((t,i)=>`
   <div class="row"><span class="lg"><img src="logos/${esc(t.id)}.svg" alt="${esc(t.name)} logo" width="64" height="64">${t.badge?`<span class="sticker">${esc(t.badge)}</span>`:""}</span><span class="no">No. ${String(i+1).padStart(2,"0")}</span></div>
   <div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.name)}</h3></div>
   <p>${esc(t.d)}</p>
+  ${t.why?`<p class="cwhy"><b>Why useful-indeed?</b> ${esc(t.why)}</p>`:""}
   ${i<9?`<span class="key">press ${i+1}</span>`:""}
   <div class="url"><span><b>${esc(t.id)}</b>.useful-indeed.com</span><span class="arrow">↗</span></div>
  </a>`).join("")+
@@ -379,7 +425,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)
 
 // jar of dots — one per tool, gentle physics
 const NS="http://www.w3.org/2000/svg",g=$("dots"),tip=$("jarTip"),tipText=tip.textContent;
-const R=Math.max(7,Math.min(14,13*Math.sqrt(12/Math.max(N,1)))),D=R*2;
+const R=Math.max(6,Math.min(14,12.5*Math.sqrt(11/Math.max(N,1)))),D=R*2*1.08; // physics size is a bit bigger than the drawn ball, so balls never visibly overlap
 const P=TOOLS.map((t,i)=>{
   const el=document.createElementNS(NS,"circle");
   el.setAttribute("r",R);el.setAttribute("fill",t.dot);el.setAttribute("class","dot");
@@ -388,26 +434,35 @@ const P=TOOLS.map((t,i)=>{
   el.addEventListener("pointerenter",()=>{tip.textContent="→ "+t.name;tip.classList.add("on");el.setAttribute("r",R*1.25)});
   el.addEventListener("pointerleave",()=>{tip.textContent=tipText;tip.classList.remove("on");el.setAttribute("r",R)});
   g.appendChild(el);
-  return {x:145+(i*37)%110,y:40-i*16,vx:(Math.random()-.5)*2,vy:0,el};
+  return {x:145+(i*37)%110,y:40-i*16,vx:(Math.random()-.5)*2,vy:0,el,f:420+(i%9)*55};
 });
+let AC=null,lastS=0,nS=0;
+function sfx(f,v){if(!AC||reduce)return;const t=AC.currentTime;if(t-lastS>.1){lastS=t;nS=0}if(++nS>4)return;
+  const o=AC.createOscillator(),g2=AC.createGain();o.type="triangle";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.09);
+  g2.gain.setValueAtTime(.0001,t);g2.gain.exponentialRampToValueAtTime(Math.min(.12,.02+v*.012),t+.005);g2.gain.exponentialRampToValueAtTime(.0001,t+.14);
+  o.connect(g2).connect(AC.destination);o.start(t);o.stop(t+.16)}
+function wall(p,snd){let hit=0;
+  if(p.y>230){const dx=p.x-200,dy=p.y-230,d=Math.hypot(dx,dy),lim=78-R;
+    if(d>lim){const nx=dx/d,ny=dy/d;p.x=200+nx*lim;p.y=230+ny*lim;const vn=p.vx*nx+p.vy*ny;if(vn>0){hit=vn;p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny;}}}
+  const lo=122+R,hi=278-R;
+  if(p.x<lo){p.x=lo;hit=Math.max(hit,Math.abs(p.vx));p.vx=Math.abs(p.vx)*.6} if(p.x>hi){p.x=hi;hit=Math.max(hit,Math.abs(p.vx));p.vx=-Math.abs(p.vx)*.6}
+  if(snd&&hit>2.2)sfx(p.f,hit);}
 function step(){
-  for(const p of P){
-    p.vy+=0.35;p.x+=p.vx;p.y+=p.vy;p.vx*=0.995;
-    if(p.y>230){const dx=p.x-200,dy=p.y-230,d=Math.hypot(dx,dy),lim=78-R;
-      if(d>lim){const nx=dx/d,ny=dy/d;p.x=200+nx*lim;p.y=230+ny*lim;const vn=p.vx*nx+p.vy*ny;if(vn>0){p.vx-=1.6*vn*nx;p.vy-=1.6*vn*ny;}}}
-    const lo=122+R,hi=278-R;
-    if(p.x<lo){p.x=lo;p.vx=Math.abs(p.vx)*.6} if(p.x>hi){p.x=hi;p.vx=-Math.abs(p.vx)*.6}
-  }
-  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
-    const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
-    if(d<D){const o=(D-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
-      const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx*.5;a.vy+=rv*ny*.5;b.vx-=rv*nx*.5;b.vy-=rv*ny*.5;}}
+  for(const p of P){p.vy+=0.35;p.x+=p.vx;p.y+=p.vy;p.vx*=0.995;wall(p,true);}
+  for(let k=0;k<16;k++){
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+      const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
+      if(d<D){const o=(D-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;
+        if(k===0){const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=rv*nx*.5;a.vy+=rv*ny*.5;b.vx-=rv*nx*.5;b.vy-=rv*ny*.5;if(-rv>3)sfx((a.f+b.f)/2,-rv*.6);}}}
+    }
+    for(const p of P)wall(p,false);
   }
   for(const p of P){p.el.setAttribute("cx",p.x.toFixed(1));p.el.setAttribute("cy",p.y.toFixed(1));}
 }
 function loop(){step();requestAnimationFrame(loop)}
 if(reduce){for(let k=0;k<500;k++)step()}else loop();
 $("jarSvg").addEventListener("pointerdown",e=>{if(e.target.classList.contains("dot"))return;
+  try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(_){}
   P.forEach(p=>{p.vy-=7+Math.random()*5;p.vx+=(Math.random()-.5)*6});});
 })();
 </script>

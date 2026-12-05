@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raffle in Excel or a name wheel: which is fairer? · useful-indeed</title>
+<meta name="description" content="How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.">
+<link rel="canonical" href="https://useful-indeed.com/guides/raffle-excel-vs-name-wheel.html">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Raffle in Excel or a name wheel: which is fairer? · useful-indeed">
+<meta property="og:description" content="How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.">
+<meta property="og:url" content="https://useful-indeed.com/guides/raffle-excel-vs-name-wheel.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="../logos/useful-indeed.svg">
+<link rel="apple-touch-icon" href="../logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../useful-indeed/footer.css">
+<script src="../version-log.js"></script>
+<style>
+:root{--bg:#f1ebdd;--fg:#17140f;--muted:#6d6555;--acc:#17140f;--accfg:#f1ebdd;--card:#fffdf7;--line:#cfc5ad;--font:'Hanken Grotesk',system-ui,sans-serif;--head:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--muted)}
+nav.links a:hover{color:var(--fg);background:var(--card)}
+nav.links a[aria-current]{color:var(--accfg);background:var(--acc)}
+main{padding:46px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.why{display:grid;gap:12px}
+.why .card b{display:block;font-family:var(--head);font-weight:400;font-size:20px;line-height:1.25;margin-bottom:4px}
+.why .card p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin-top:8px}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+.cf label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.cf input,.cf select,.cf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf textarea{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cf-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cf .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--acc);font-weight:600}.cf-status.err{color:#e5484d;font-weight:600}
+@media (max-width:560px){.cf-row{grid-template-columns:1fr}}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}
+.tools a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tools img{width:36px;height:36px;border-radius:9px;flex:none}
+.tools b{display:block;font-size:15px;line-height:1.2}
+.tools span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px} main{padding-top:32px} nav.links{width:100%} nav.links a{padding:6px 9px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<style>
+.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
+.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
+.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
+.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Raffle in Excel or a name wheel: which is fairer?", "description": "How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/raffle-excel-vs-name-wheel.html", "image": "https://useful-indeed.com/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
+  <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><a href="./">Guides</a> · 3 min read</div><h1>Raffle in Excel or a name wheel: which is fairer?</h1><p class="lead">How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
+<aside class="note"><b>From the maker</b><p>I made FairSpin because spreadsheet raffles can look suspicious even when they are fair. One big, visible spin settles that.</p></aside>
+<p>Two of the most common ways to pick a raffle winner today are a spreadsheet formula and an online name wheel. Both can be perfectly fair. Both can also <i>look</i> unfair if you don't know their quirks. Here's how each one works and how to avoid the classic mistakes.</p>
+
+<h2>How a spreadsheet raffle works</h2>
+<p>The usual method in Excel or Google Sheets is:</p>
+<ol>
+<li>Put the names in column A, one per row.</li>
+<li>In column B, type <code>=RAND()</code> next to each name. This gives each person a random number between 0 and 1.</li>
+<li>Sort both columns by column B. The person at the top wins.</li>
+</ol>
+<p>Another way is to number the entries and use <code>=RANDBETWEEN(1, 150)</code> to pick a row number. Both methods give every entry the same chance, as long as each person appears the right number of times.</p>
+
+<h2>The trap: the numbers keep changing</h2>
+<p><code>RAND</code> and <code>RANDBETWEEN</code> are <b>volatile</b>: they recalculate every time the sheet changes — when you type in any cell, sort, or even reopen the file. So the "winner" you saw on screen can be different a second later. If you're sharing your screen, the audience sees the result jump, and suddenly the draw looks rigged.</p>
+<p>How to avoid it:</p>
+<ul>
+<li>After generating the numbers, copy column B and <b>Paste Special → Values</b> so they freeze.</li>
+<li>Or switch calculation to manual before the draw, and press the recalculate key (F9 in Excel) exactly once, live.</li>
+<li>Save a copy of the file with the frozen numbers as proof.</li>
+</ul>
+
+<h2>Other spreadsheet pitfalls</h2>
+<ul>
+<li><b>Duplicates and blanks.</b> A blank row can "win". A name typed twice gets double the chance. Clean the list first.</li>
+<li><b>Hidden rows and filters.</b> Sorting a filtered list can skip hidden entries. Clear filters before the draw.</li>
+<li><b>Multiple winners.</b> Picking several numbers with <code>RANDBETWEEN</code> can return the same row twice. Sorting by <code>RAND()</code> and taking the top rows avoids this.</li>
+</ul>
+
+<h2>How a name wheel works</h2>
+<p>A name wheel shows every entry as a slice and spins to a random stop. A good one decides the winner with a proper random number generator — not with the animation — and then simply shows where the wheel lands. Its big advantage is that everyone can <b>see</b> the draw happen once, from start to finish, with no hidden formulas.</p>
+<p>Things to check in a wheel:</p>
+<ul>
+<li>Every slice should be the same size if everyone has one entry.</li>
+<li>It should be able to remove a winner before the next spin, so the same person can't win two prizes unless you want that.</li>
+<li>It should work on a projector or screen share without lag.</li>
+</ul>
+
+<h2>So which is fairer?</h2>
+<p>Mathematically, both are fair when used correctly. The difference is <b>trust</b>:</p>
+<ul>
+<li>Use a <b>spreadsheet</b> when you need an auditable record — a file you can hand over showing every entry and the random value it got.</li>
+<li>Use a <b>name wheel</b> when the draw happens in front of people. A single, visible spin is easier to believe than a sorted column.</li>
+</ul>
+<p>Many organizers do both: they clean and count the list in a spreadsheet, then run the live draw on a wheel and save a screen recording.</p>
+
+<h2>Try a fair wheel</h2>
+<p><a href="https://fairspin.useful-indeed.com">FairSpin</a> lets you paste names straight from a spreadsheet, spins a big 3D wheel that's easy to see on a projector, and has a fair mode that picks everyone once before anyone repeats. Names stay on your device.</p>
+<div class="cta"><img src="../logos/fairspin.svg" alt=""><div><b>FairSpin</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://fairspin.useful-indeed.com">Open FairSpin →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 3 min read</span></a></li><li><a href="suit-and-tie-colors.html"><b>Suit and tie colors: how to choose a combination that works</b><span>Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work. · 3 min read</span></a></li><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 3 min read</span></a></li></ul>
+</main>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><img src="../useful-indeed/logo.svg" alt="useful-indeed logo" width="22" height="22"><span>© <span data-ui-year>2026</span> <b>useful-indeed</b></span></a>
+    <nav class="ui-foot-nav" aria-label="Site"><a href=".././">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+    <button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button>
+  </div>
+</footer>
+<script src="../useful-indeed/badge.js" defer></script>
+</body>
+</html>

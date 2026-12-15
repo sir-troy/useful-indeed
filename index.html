@@ -21,10 +21,19 @@
 <link rel="apple-touch-icon" href="logos/useful-indeed.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=block" rel="stylesheet">
 <script src="tools.js"></script>
+<link rel="stylesheet" href="useful-indeed/footer.css">
 <script src="version-log.js"></script>
 <style>
+/* scrollbar: paper track, ink thumb, highlighter yellow while dragging */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#e8e0cd;border-left:1px solid #cfc5ad}
+::-webkit-scrollbar-thumb{background:#17140f;border:4px solid #e8e0cd;border-radius:99px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#3a342a}
+::-webkit-scrollbar-thumb:active{background:#17140f;border-color:#ffd23f}
+::-webkit-scrollbar-corner{background:#e8e0cd}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#17140f #e8e0cd}}
   :root{
     --paper:#f1ebdd; --paper2:#e8e0cd; --ink:#17140f; --muted:#6d6555; --line:#cfc5ad; --hi:#ffd23f;
     --serif:'Instrument Serif',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Hanken Grotesk',system-ui,sans-serif;
@@ -176,25 +185,16 @@
   .letter .pt p{color:#3a342a}
   .letter .sig{font-family:var(--serif);font-style:italic;font-size:30px;text-align:right;margin-top:10px}
   .letter .sig small{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  footer .legal a{margin-left:14px}
   .brand b{white-space:nowrap}
 
   /* social */
   .social{display:inline-flex;gap:8px;align-items:center}
   .meta a.supp{border-bottom:0;font-weight:700;color:var(--ink)}
-  footer .suppbtn{margin-left:auto;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--paper);background:var(--ink);text-decoration:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--ink);transition:transform .2s,box-shadow .2s}
-  footer .suppbtn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-  @media (max-width:600px){footer .suppbtn{margin-left:0}}
   .social a{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;color:var(--ink);text-decoration:none;background:var(--paper);transition:transform .2s,background .2s,color .2s,box-shadow .2s}
   .social a:hover{background:var(--ink);color:var(--paper);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
   .social svg{width:17px;height:17px}
   .meta .social a{width:30px;height:30px}.meta .social svg{width:15px;height:15px}
-  footer .follow{display:flex;align-items:center;gap:14px;width:100%;justify-content:space-between;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:16px;margin-top:4px}
-  footer .follow b{font-family:var(--serif);font-weight:400;font-style:italic;font-size:26px;color:var(--ink)}
-  footer{border-top:1.5px solid var(--ink);margin-top:60px;padding:26px 0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-  footer .big{font-family:var(--serif);font-size:clamp(60px,14vw,190px);color:var(--ink);line-height:.85;letter-spacing:-.04em;width:100%;font-style:italic;margin-bottom:18px;display:flex;align-items:flex-end;gap:.15em}
-  footer .big img{width:.62em;height:.62em;margin-bottom:.08em}
-  footer a{text-decoration:none;border-bottom:1px dashed}
+  .ui-foot.ui-home{margin-top:60px;padding:0}
 
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;padding-top:40px}
@@ -335,16 +335,16 @@
     <div class="receipt rv" style="--dl:.1s" id="receipt"></div>
   </section>
 
-  <footer>
-    <div class="big"><img src="logos/useful-indeed.svg" alt="">useful, indeed.</div>
-    <span>© <span id="yr">2026</span> useful-indeed · made by Sir Troy</span>
-    <span><a href="#notes" id="verLink2">v–</a> · useful-indeed.com</span>
-    <div class="follow"><b>Follow the shelf</b><a class="suppbtn" href="https://ko-fi.com/usefulindeed" data-ui-support>&#9749; Support the shelf</a><div class="social" aria-label="useful-indeed on social media">
-        <a href="https://www.facebook.com/usefulindeed" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
-        <a href="https://www.instagram.com/usefulindeed/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
-        <a href="https://t.me/usefulindeed" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 4.3 2.9 11.2c-1 .4-1 1.6.1 1.9l4.4 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.3 4.6 3.4c.6.4 1.4.1 1.6-.6l3-14.2c.2-.9-.7-1.6-1.7-1.2zM9.9 14.6l-.4 3.4-1.2-3.9 9.6-6.3-8 6.8z"/></svg></a>
-      </div></div>
-    <span class="legal" style="width:100%"><a href="about.html" style="margin-left:0">About</a><a href="guides/">Guides</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="contact.html">Contact</a><a href="https://ko-fi.com/usefulindeed" data-ui-support>&#9749; Support</a></span>
+  <footer class="ui-foot ui-home">
+    <div class="ui-foot-in">
+      <span class="ui-foot-kick">Made by Sir Troy</span>
+      <a class="ui-foot-brand" href="#top" title="Back to the top of useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+      <div class="ui-foot-side">
+        <nav class="ui-foot-nav" aria-label="Site"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+        <div class="ui-foot-act"><a class="ui-foot-ver" href="#notes" id="verLink2">v&ndash;</a></div>
+        <div class="ui-foot-copy">&copy; <span id="yr">2026</span> useful-indeed &middot; useful-indeed.com</div>
+      </div>
+    </div>
   </footer>
 </div>
 

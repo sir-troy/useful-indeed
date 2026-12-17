@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b5cff"/><stop offset=".55" stop-color="#4f63f0"/><stop offset="1" stop-color="#10b8a8"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".6" stop-color="#ffcc4d"/><stop offset="1" stop-color="#f2a516"/></radialGradient>
+<clipPath id="k"><rect x="8" y="8" width="240" height="240" rx="58"/></clipPath>
+<filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1b1060" flood-opacity=".35"/></filter>
+</defs>
+<g clip-path="url(#k)"><rect width="256" height="256" fill="url(#g)"/><circle cx="40" cy="226" r="80" fill="#000" opacity=".10"/><rect width="256" height="256" fill="url(#h)"/></g>
+<g filter="url(#s)">
+<path d="M66 104 L114 186 L176 78" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="70" r="26" fill="url(#c)" stroke="#fff" stroke-width="7"/>
+<path d="M184 58v24M178 64h10a5 5 0 0 1 0 10h-8" fill="none" stroke="#b86e00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+</g></svg>

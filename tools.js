@@ -395,8 +395,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "emailsignature",
-    "draft": true,
-    "hidden": true,
     "name": "Email Signature Maker",
     "repo": "emailsignature",
     "cat": "Docs & Dev",
@@ -405,14 +403,12 @@ window.USEFUL_TOOLS = [
     "c": "#d9342b",
     "on": "#ffffff",
     "dot": "#1d4ed8",
-    "added": "2026-12-06",
+    "added": "2026-12-18",
     "why": "Professional signatures in a minute, and your details never leave your browser.",
     "badge": ""
   },
   {
     "id": "ventaco",
-    "draft": true,
-    "hidden": true,
     "name": "VentaCo POS",
     "repo": "ventaco",
     "cat": "Business",
@@ -421,7 +417,7 @@ window.USEFUL_TOOLS = [
     "c": "#1b1640",
     "on": "#ffcc4d",
     "dot": "#4f63f0",
-    "added": "2026-12-06",
+    "added": "2026-12-18",
     "why": "A complete checkout counter on your own computer, for a one-time price with no monthly fees.",
     "badge": ""
   },
@@ -459,8 +455,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "wordrobe",
-    "draft": true,
-    "hidden": true,
     "name": "Wordrobe",
     "repo": "wordrobe",
     "cat": "Fun",
@@ -469,14 +463,12 @@ window.USEFUL_TOOLS = [
     "c": "#e5175f",
     "on": "#ffe14d",
     "dot": "#e5175f",
-    "added": "2026-12-11",
+    "added": "2026-12-18",
     "why": "Every style at once, one tap to copy, and no ads popping over the text.",
     "badge": ""
   },
   {
     "id": "mohon",
-    "draft": true,
-    "hidden": true,
     "name": "Mohon",
     "repo": "mohon",
     "cat": "Money",
@@ -485,14 +477,12 @@ window.USEFUL_TOOLS = [
     "c": "#17302A",
     "on": "#E9EFE4",
     "dot": "#EE6A24",
-    "added": "2026-12-11",
+    "added": "2026-12-18",
     "why": "The whole land buying process in plain language, with free printable guides in English and Tagalog.",
     "badge": ""
   },
   {
     "id": "tubo",
-    "draft": true,
-    "hidden": true,
     "name": "Tubo",
     "repo": "tubo",
     "cat": "Money",
@@ -501,14 +491,12 @@ window.USEFUL_TOOLS = [
     "c": "#ee4d2d",
     "on": "#fffaf3",
     "dot": "#ffc21a",
-    "added": "2026-12-13",
+    "added": "2026-12-18",
     "why": "Every marketplace's cut in one view, so you know where a sale is worth the most.",
     "badge": ""
   },
   {
     "id": "unpinned",
-    "draft": true,
-    "hidden": true,
     "name": "Unpinned",
     "repo": "unpinned",
     "cat": "Docs & Dev",
@@ -517,14 +505,12 @@ window.USEFUL_TOOLS = [
     "c": "#0b4f8a",
     "on": "#ffffff",
     "dot": "#c1121f",
-    "added": "2026-12-13",
+    "added": "2026-12-18",
     "why": "Cleans photos on your own device, so the pictures you are protecting never get uploaded.",
     "badge": ""
   },
   {
     "id": "humtuner",
-    "draft": true,
-    "hidden": true,
     "name": "Hum",
     "repo": "humtuner",
     "cat": "Music & Focus",
@@ -533,14 +519,12 @@ window.USEFUL_TOOLS = [
     "c": "#ff5b37",
     "on": "#1c0d08",
     "dot": "#1f45ff",
-    "added": "2026-12-13",
+    "added": "2026-12-18",
     "why": "A tuner you can read from across the room, with a pitch tape for singers and reference tones.",
     "badge": ""
   },
   {
     "id": "bossoffice",
-    "draft": true,
-    "hidden": true,
     "name": "The Boss Office",
     "repo": "bossoffice",
     "cat": "Business",
@@ -549,8 +533,24 @@ window.USEFUL_TOOLS = [
     "c": "#120f0e",
     "on": "#e6cf9a",
     "dot": "#8b1f1f",
-    "added": "2026-12-13",
+    "added": "2026-12-18",
     "why": "A fun way to picture an agent team: approvals, breaks and a daily token budget in one room.",
+    "badge": ""
+  },
+  {
+    "id": "beef",
+    "draft": true,
+    "hidden": true,
+    "name": "BEEF",
+    "repo": "beef",
+    "cat": "Fun",
+    "tag": "Battle rap",
+    "d": "A fan-made FlipTop scouting wall: emcee case files, the beef board and every tournament champion.",
+    "c": "#121212",
+    "on": "#ffd21f",
+    "dot": "#e8322b",
+    "added": "2026-12-18",
+    "why": "Every FlipTop angle, rivalry and source on one wall, with warnings where a story is only a report.",
     "badge": ""
   }
 ];

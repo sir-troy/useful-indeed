@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove GPS and hidden data from your photos before you post them · useful-indeed</title>
+<meta name="description" content="What your photos quietly reveal, how to check them on Android and iPhone, how to clean them in a minute, and the clues no metadata cleaner can remove.">
+<link rel="canonical" href="https://useful-indeed.com/guides/remove-location-from-photos.html">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Remove GPS and hidden data from your photos before you post them · useful-indeed">
+<meta property="og:description" content="What your photos quietly reveal, how to check them on Android and iPhone, how to clean them in a minute, and the clues no metadata cleaner can remove.">
+<meta property="og:url" content="https://useful-indeed.com/guides/remove-location-from-photos.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="../logos/useful-indeed.svg">
+<link rel="apple-touch-icon" href="../logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&display=block" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="../useful-indeed/footer.css">
+<script src="../version-log.js"></script>
+<style>
+:root{--bg:#f1ebdd;--fg:#17140f;--muted:#6d6555;--acc:#17140f;--accfg:#f1ebdd;--card:#fffdf7;--line:#cfc5ad;--font:'Hanken Grotesk',system-ui,sans-serif;--head:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+/* scrollbar: paper track, ink thumb, highlighter yellow while dragging */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#e8e0cd;border-left:1px solid #cfc5ad}
+::-webkit-scrollbar-thumb{background:#17140f;border:4px solid #e8e0cd;border-radius:99px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#3a342a}
+::-webkit-scrollbar-thumb:active{background:#17140f;border-color:#ffd23f}
+::-webkit-scrollbar-corner{background:#e8e0cd}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#17140f #e8e0cd}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--muted)}
+nav.links a:hover{color:var(--fg);background:var(--card)}
+nav.links a[aria-current]{color:var(--accfg);background:var(--acc)}
+main{padding:46px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.why{display:grid;gap:12px}
+.why .card b{display:block;font-family:var(--head);font-weight:400;font-size:20px;line-height:1.25;margin-bottom:4px}
+.why .card p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin-top:8px}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+.cf label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.cf input,.cf select,.cf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf textarea{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cf-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cf .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--acc);font-weight:600}.cf-status.err{color:#e5484d;font-weight:600}
+@media (max-width:560px){.cf-row{grid-template-columns:1fr}}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}
+.tools a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tools img{width:36px;height:36px;border-radius:9px;flex:none}
+.tools b{display:block;font-size:15px;line-height:1.2}
+.tools span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px} main{padding-top:32px} nav.links{width:100%} nav.links a{padding:6px 9px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<style>
+.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
+.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
+.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
+.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Remove GPS and hidden data from your photos before you post them", "description": "What your photos quietly reveal, how to check them on Android and iPhone, how to clean them in a minute, and the clues no metadata cleaner can remove.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/remove-location-from-photos.html", "image": "https://useful-indeed.com/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
+  <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>Remove GPS and hidden data from your photos before you post them</h1><p class="lead">What your photos quietly reveal, how to check them on Android and iPhone, how to clean them in a minute, and the clues no metadata cleaner can remove.</p><p class="meta-line">By Sir Troy · December 19, 2026</p>
+<aside class="note"><b>From the maker</b><p>I built Unpinned so anyone can clean a photo in a few seconds without uploading it anywhere. This guide covers the part a tool can't do for you: what is visible in the picture itself.</p></aside>
+<p>Every photo your phone takes can carry a small hidden record: where you were, when, and which phone took it. Most of the time nobody looks. But when you sell something online, post your new apartment or send photos to a stranger, that record can point straight to your door. This guide shows what the hidden data is, how to check your own photos, how to remove it, and what it can't protect you from.</p>
+
+<h2>What your photo knows about you</h2>
+<p>The hidden data is called <b>metadata</b>. The most common kind is EXIF, which cameras and phones have written into photos for decades. A typical phone photo can include:</p>
+<ul>
+<li><b>GPS coordinates:</b> latitude and longitude, often accurate to a few metres. That's enough to tell which house on a street, and sometimes which side of the house.</li>
+<li><b>Date and time:</b> the exact second the photo was taken. Over several photos, this shows your routine.</li>
+<li><b>Phone or camera model:</b> and sometimes a serial number that links different photos to the same device.</li>
+<li><b>Editing apps:</b> the software used, and sometimes the original file name.</li>
+<li><b>A small preview image:</b> some files keep a tiny thumbnail of the original photo, which can survive cropping. You cut your face out of the picture, but the thumbnail still shows it.</li>
+</ul>
+<p>None of this is visible when you look at the picture. It sits inside the file and travels with it, unless something removes it along the way.</p>
+
+<h2>Where it leaks, and where it doesn't</h2>
+<p>Big social apps usually strip location data from the public copy of a photo. That's good, but it doesn't cover every way photos move around:</p>
+<ul>
+<li><b>Sent as a file or document:</b> chat apps keep everything when you send a photo as a file instead of as a photo. Some sellers do this on purpose to avoid blurry compression.</li>
+<li><b>Email attachments:</b> the file arrives exactly as it left your phone.</li>
+<li><b>Cloud links:</b> a Google Drive or Dropbox link to your photos gives the original files, with all their data.</li>
+<li><b>Websites and forums:</b> many smaller sites, classified ads and rental listings publish the file as uploaded.</li>
+<li><b>Photos you send to buyers before a sale:</b> &quot;Can you send more photos, actual pics po?&quot; is a normal request. It's also the moment the original files leave your hands.</li>
+</ul>
+<p>Rules also change from app to app and from year to year. The safest habit is not to rely on any app to clean photos for you. Clean them yourself before they leave your phone or computer.</p>
+
+<h2>A worked example: selling a cabinet</h2>
+<p>Ana lives in a gated townhouse in Quezon City. She takes four photos of an old cabinet in her living room and posts them on Marketplace. A buyer asks for close-ups of the drawers, so she sends the original photos through a Drive link to keep them sharp.</p>
+<p>Each of those photos contains her phone's GPS reading, accurate to about five metres. Anyone who opens the files in a photo viewer, or drops them into a free online map, sees a pin on her unit. The timestamps show the photos were taken at 7:40 p.m. on a weekday, which suggests she's usually home at night. The camera model shows she uses a newer phone.</p>
+<p>The buyer may be perfectly honest. But the Drive link can be forwarded, and Ana has just told several strangers where she lives and when she's home. Cleaning the four photos first would have taken under a minute, and the buyer would have seen exactly the same pictures.</p>
+
+<h2>Check a photo on your phone</h2>
+<p>Before you clean anything, look at what's there. It takes a few seconds and it's a little alarming the first time.</p>
+<h3>iPhone</h3>
+<ol>
+<li>Open the photo in the Photos app.</li>
+<li>Swipe up on the photo, or tap the <b>i</b> button. If a small map appears, the photo has a location.</li>
+<li>When you share a photo, tap <b>Options</b> at the top of the share screen and switch off <b>Location</b>. This removes it from that shared copy only.</li>
+</ol>
+<h3>Android</h3>
+<ol>
+<li>Open the photo in Google Photos or your phone's Gallery app.</li>
+<li>Swipe up or tap the details button (often an <b>i</b> or three dots). Look for a map or an address.</li>
+<li>Google Photos lets you edit or remove the location in the details panel, and has a setting that removes location from photos you share by link.</li>
+</ol>
+<p>Menus differ between phone brands and app versions, so if you can't find these exact words, look for &quot;Details&quot;, &quot;Info&quot; or &quot;Location&quot; in the photo's menu.</p>
+
+<h2>Stop new photos from saving your location</h2>
+<p>If you rarely need location in your photos, turn it off at the camera. Your old photos keep their data, but new ones won't have any.</p>
+<ul>
+<li><b>iPhone:</b> Settings, then Privacy &amp; Security, then Location Services, then Camera. Choose Never.</li>
+<li><b>Android:</b> open the Camera app's settings and turn off the option called Location tags, Save location or something similar.</li>
+</ul>
+<p>Some people like location in their travel photos because it sorts them on a map. That's fine. Keep it on, and clean the specific photos you share with strangers.</p>
+
+<h2>Clean photos with Unpinned, step by step</h2>
+<p><a href="https://unpinned.useful-indeed.com">Unpinned</a> removes metadata in your browser. Nothing is uploaded, so it's safe for photos of your home, your ID or your kids. Here's the routine for a batch of listing photos:</p>
+<ol>
+<li><b>Open Unpinned</b> on your phone or computer and choose <b>Remove all</b> as the mode.</li>
+<li><b>Leave Keep colour profile on</b>, so colours look right on every screen. It contains no personal data.</li>
+<li><b>Leave Keep photos upright on</b>. It keeps only the rotation flag, so portrait photos don't appear sideways.</li>
+<li><b>Turn on Randomize file names</b>. Names like IMG_20261212_0931 show the date and time the photo was taken, even after the data inside is gone.</li>
+<li><b>Drop in the photos.</b> You can add many at once.</li>
+<li><b>Download</b> one by one or all as a zip. Each clean copy is scanned again before you can download it, so you can see the data is really gone.</li>
+<li><b>Post or send the clean copies</b>, not the originals. Keep the originals in your gallery if you want them.</li>
+</ol>
+<p>For JPEG, PNG and WebP, Unpinned cuts out the data blocks without re-saving the picture, so there's no quality loss. The buyer gets the same sharp photo, minus the pin on your house.</p>
+<p>Unpinned also has a mode that swaps the real data for decoy details, like a different city. That's meant for protecting your privacy in personal posts. Don't use decoys in a listing, a claim or a contest where the place or time matters. Use Remove all there.</p>
+
+<h2>What metadata cleaning can't hide</h2>
+<p>Removing GPS removes the pin. It doesn't change what's in the picture, and pictures give away a lot. Before you post, look at the photo the way a stranger would:</p>
+<ul>
+<li><b>Shipping labels and waybills:</b> a courier pouch in the background with your full name, address and phone number is one of the most common leaks in seller photos. Turn it over or move it out of the frame.</li>
+<li><b>House numbers, street signs and gate details:</b> a unique gate or a store sign across the street can be enough for someone who knows the area.</li>
+<li><b>School uniforms and IDs:</b> a child's uniform, logo or ID lace tells people where they spend every weekday.</li>
+<li><b>Car plates</b> in the driveway or in the street.</li>
+<li><b>The view from a window:</b> a landmark, a mall or a church tower narrows your location quickly.</li>
+<li><b>Reflections:</b> mirrors, TV screens, glass doors and even sunglasses can show you, your room or the street.</li>
+<li><b>Documents on the table:</b> bills, prescriptions or a bank card left beside the item.</li>
+</ul>
+<p>For a sale, the easy fix is to shoot the item against a plain wall or on a bedsheet, with nothing else in frame. It also makes the item look better.</p>
+
+<h2>For sellers and landlords</h2>
+<p>If you sell online often, build cleaning into your routine so it doesn't depend on remembering:</p>
+<ul>
+<li>Keep one album on your phone for &quot;to post&quot; photos. Clean that album in one batch before each round of posting.</li>
+<li>When a buyer asks for more photos, send cleaned copies. If you send a Drive link, put cleaned files in that folder, never your camera roll.</li>
+<li>Don't post the exact address. Meet-ups at a mall, a store or a well-lit public spot are safer than your gate.</li>
+<li>For a room or condo for rent, the unit's location is part of the listing, which is fine. But clean the photos of your own home, family and car the same way you would anything else.</li>
+</ul>
+
+<h2>For parents</h2>
+<p>Photos of kids are the ones people most often share widely, in family chats, school groups and public posts. They're also the ones where location matters most. A photo taken at home or outside the school gate can tell a stranger where a child sleeps or spends the day.</p>
+<p>Two habits cover most of the risk: turn off location in your camera, and before posting publicly, check the background for uniforms, school names and house details. For family group chats, sending photos the normal way (not as files) usually compresses them and drops most metadata, but cleaning first removes the doubt.</p>
+
+<h2>A quick checklist before you post</h2>
+<ol>
+<li>Is the location on in this photo? Check it once.</li>
+<li>Cleaned with Remove all, with random file names?</li>
+<li>Nothing in the background with an address, a name, a plate or a uniform?</li>
+<li>No reflections showing you or your street?</li>
+<li>Sending the clean copy, not the original?</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<h3>Does Facebook remove the location from my photos?</h3>
+<p>Large platforms generally remove location data from the public copy of a photo. But the platform itself may still read it when you upload, and the protection doesn't cover photos you send as files, by email or through a cloud link. Clean photos yourself if the location matters.</p>
+<h3>Does a screenshot remove the location?</h3>
+<p>A screenshot is a new image, so it doesn't carry the original photo's GPS. It does carry its own date and your phone model, and it's lower quality than the original. Cleaning keeps the full quality.</p>
+<h3>Is it illegal to remove metadata?</h3>
+<p>No. Removing metadata from your own photos to protect your privacy is normal. What matters is how you use photos. Don't pass off a photo as being from a different time or place in a claim, contest or legal matter.</p>
+<h3>Can someone recover the location after I clean the photo?</h3>
+<p>Not from the cleaned file. The data blocks are removed, not hidden. But if you already sent or posted the original, copies of that file may still exist.</p>
+<h3>Do I need to clean photos I keep only on my phone?</h3>
+<p>No. Metadata is useful for you: it sorts your gallery by place and date. The risk starts when a photo leaves your phone. Clean the copies you share, and keep the originals.</p>
+<h3>Should I clean photos of my ID before sending them?</h3>
+<p>Yes. An ID photo taken at home carries your home's location on top of everything printed on the ID. Clean it, and if the app or office allows it, add a note across the photo such as &quot;For [purpose] only&quot; so a copy can't easily be reused somewhere else.</p>
+<h3>What about videos?</h3>
+<p>Phone videos can also carry location. Unpinned works on photos. For videos, the simplest protection is to turn off location in your camera before recording.</p>
+
+<h2>Try it</h2>
+<p><a href="https://unpinned.useful-indeed.com">Unpinned</a> shows what's hidden in a photo and removes it in your browser, with no upload, no sign-up and no quality loss for JPEG, PNG and WebP. Clean your next listing photos before you post them. It takes less time than writing the caption.</p>
+<div class="cta"><img src="../logos/unpinned.svg" alt=""><div><b>Unpinned</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://unpinned.useful-indeed.com">Open Unpinned →</a></div><h2>More guides</h2><ul class="glist"><li><a href="shopee-lazada-tiktok-seller-fees.html"><b>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</b><span>One ₱499 product, followed through every fee on each platform: commission, payment, programmes, tax on fees, vouchers and ads. With the break-even price and when your own channel wins. · 10 min read</span></a></li><li><a href="buying-land-papers-to-check.html"><b>Buying land in the Philippines: the 10 papers to check first</b><span>The ten documents that tell you whether a lot is safe to buy, where to get each one, what to look for, and the red flags that mean stop. · 10 min read</span></a></li><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 3 min read</span></a></li></ul>
+</main>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href=".././">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="../useful-indeed/badge.js" defer></script>
+</body>
+</html>

@@ -110,7 +110,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 4 min read</div><h1>How to test a keyboard: dead keys, ghosting and key chatter</h1><p class="lead">A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to test a keyboard: dead keys, ghosting and key chatter</h1><p class="lead">A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
 <aside class="note"><b>From the maker</b><p>I built the Keyboard & Mouse Tester after buying a second-hand keyboard with a key that typed twice. A quick test before paying would have caught it.</p></aside>
 <p>Whether you just bought a keyboard, picked one up second-hand, or one key has started acting strange, a five-minute test tells you a lot. This guide explains what to check, what the common faults are called, and what you can fix yourself before you send anything back.</p>
 
@@ -156,6 +156,66 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 
 <h2>Buying second-hand? Test before you pay</h2>
 <p>Bring a laptop or ask the seller to open a tester. Press every key, hold a few combinations, and do twenty quick taps on the space bar. It takes five minutes and catches the faults that are expensive to fix later.</p>
+
+<h2>Reading the tester's event log</h2>
+<p>The keyboard picture tells you whether a key works. The event log tells you how it works. Each line is one key going down or coming back up, with the time it happened.</p>
+<ul>
+<li><b>A normal tap</b> shows one "down" and one "up", usually 50 to 150 milliseconds apart, depending on how hard and fast you type.</li>
+<li><b>Chatter</b> shows two "down" events from one tap, often less than 30 milliseconds apart. Nobody can tap a key twice that fast on purpose, so a gap that short points to the switch, not your finger.</li>
+<li><b>A sticky key</b> shows a "down" with a very late "up", or an "up" that never arrives until you press the key again.</li>
+<li><b>A wrong key</b> shows a different key name than the one you pressed. That is usually a layout setting, not a hardware fault.</li>
+</ul>
+<p>When you report a fault to a seller or a warranty desk, a screenshot of the log is much more convincing than "the E key sometimes types twice".</p>
+
+<h2>Laptop keyboards need a different plan</h2>
+<p>A laptop keyboard is tested the same way, but the fixes are different. You usually can't pull a single switch out. Many keyboards are riveted to the top case, so a "keyboard replacement" can mean replacing the whole palm rest.</p>
+<ul>
+<li><b>Check the Fn lock first.</b> If the top row changes volume instead of typing F1 to F12, or the other way around, the Fn lock is on. Most laptops toggle it with Fn plus Esc or a key with a small lock icon.</li>
+<li><b>Older small laptops</b> sometimes have a number pad hidden in the letter keys. If U, I, O, J, K and L type numbers, Num Lock is on.</li>
+<li><b>After a spill,</b> turn the laptop off, unplug it, tip it upside down and let it dry for at least a day before testing. Testing right away can short something that would have survived.</li>
+<li><b>A cheap workaround:</b> if only a few keys fail and the laptop is otherwise fine, a USB keyboard costs far less than a repair while you decide what to do.</li>
+</ul>
+
+<h2>Wireless problems that look like broken keys</h2>
+<p>Missed or late letters on a wireless keyboard are often not the keyboard's fault. Before you call it broken, rule these out:</p>
+<ul>
+<li><b>Low batteries.</b> Many wireless keyboards start dropping keys long before they stop working completely.</li>
+<li><b>Sleep mode.</b> Some keyboards sleep after a few minutes, so the first key you press only wakes them and never types.</li>
+<li><b>Distance and interference.</b> Keep the USB receiver in a port on the front or side, not behind the computer. USB 3 ports and cables can interfere with 2.4 GHz receivers when they sit close together, so try a USB 2 port or a short extension cable to move the receiver away.</li>
+<li><b>Bluetooth pairing.</b> If the keyboard is paired with a phone or tablet too, it may jump to the wrong device. Remove old pairings you don't use.</li>
+</ul>
+<p>Plug the keyboard in with a cable if it supports one. If the problem disappears on the cable, the keys are fine and the wireless link is the issue.</p>
+
+<h2>Keys that type the wrong character</h2>
+<p>If Shift+2 types " instead of @, or the key next to Enter types the wrong symbol, your operating system is set to a different layout, such as UK instead of US. On Windows, Alt+Shift or Windows key+Space can switch layouts by accident. Check the language bar near the clock. On a Mac, look under Keyboard settings for the input sources. Remove the layouts you don't use, so a stray shortcut can't switch them again.</p>
+
+<h2>Testing at a store or meetup</h2>
+<p>Buying at a mall stall or meeting a seller from an online marketplace? You can test without a laptop. Many Android phones accept a USB keyboard through a small OTG adapter. Plug the keyboard in, open the tester in your phone's browser, and press keys as usual. Bring the adapter yourself. It costs a little and saves you from buying a dud.</p>
+<p>For a mouse, ask to use the seller's laptop or the store's demo unit. A worn left button is the most common fault on used mice, and it takes a minute to spot in the click test.</p>
+
+<h2>Repair, replace or return?</h2>
+<ul>
+<li><b>New and under warranty:</b> don't open it or clean inside it. Save the tester screenshot and contact the seller or the brand. Opening it can void the warranty.</li>
+<li><b>Mechanical, out of warranty:</b> if the board is hot-swappable, replace the bad switch. If it isn't, a repair shop can desolder and replace one, which is usually cheaper than a new keyboard.</li>
+<li><b>Cheap membrane keyboard:</b> cleaning is worth a try. If keys still fail, replacing it usually costs less than fixing it.</li>
+<li><b>Laptop:</b> get a quote for the keyboard part and the labor before deciding. Sometimes the top case is the part, which costs more than you expect.</li>
+</ul>
+
+<h2>What the gaming box claims, tested</h2>
+<p>Gaming keyboards often print "100% anti-ghosting" or "26-key rollover" on the box. You can check it in a minute. Hold down as many keys as you can with both hands and count how many the tester shows at once. A board that claims n-key rollover should show every key you hold. A 26-key board should show up to 26.</p>
+<p>One catch: some keyboards only reach full rollover over a USB cable, or only after you switch a mode with a key combination listed in the manual. Over Bluetooth, many drop back to 6 keys. If the count looks low, check the manual for a rollover or gaming mode before you decide the claim is false.</p>
+<p>For most games, 6-key rollover is plenty. The test matters most for rhythm games, music software and anyone sharing one keyboard between two players.</p>
+
+<h2>A checklist to keep</h2>
+<ol>
+<li>Every key lights up once.</li>
+<li>Held keys stay down and release cleanly.</li>
+<li>Twenty fast taps on space, E and Backspace show no double presses in the log.</li>
+<li>Your usual combinations all register together.</li>
+<li>Left and right Shift, Ctrl and Alt both work.</li>
+<li>Mouse: every button, the wheel both ways, and no double-clicks from single clicks.</li>
+</ol>
+<p>If everything passes, the keyboard is fine. If one item fails, you now know what to ask for: a fix, a replacement or a lower price.</p>
 
 <h2>Run the test</h2>
 <p>The <a href="https://keytester.useful-indeed.com">Keyboard &amp; Mouse Tester</a> shows a full keyboard that lights up as you press, keeps an event log that makes chatter easy to spot, and tests mouse buttons, the scroll wheel, double-click faults and polling rate. It runs in your browser with nothing to install.</p>

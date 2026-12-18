@@ -338,6 +338,7 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "prankscreens",
+    "draft": true,
     "name": "Prank Screens",
     "repo": "prankscreens",
     "cat": "Fun",

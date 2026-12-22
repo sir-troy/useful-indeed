@@ -3,6 +3,20 @@ window.USEFUL_VERSION_LOG = {
   "app": "useful-indeed",
   "entries": [
     {
+      "version": "2.0",
+      "date": "2026-12-23",
+      "notes": [
+        "A new homepage: every section has its own space",
+        "The shelf is now a mail rack, with search beside it and filters by task",
+        "Featured tools with real screenshots, a new one every 10 seconds",
+        "Pick a situation and the memo pad turns to it",
+        "A Wi-Fi switch that shows where your files stay",
+        "Ring the bell for an answer",
+        "Pull the lamp cord for the dark theme",
+        "The dots in the jar, and their sound, now come to rest"
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-04",
       "notes": [

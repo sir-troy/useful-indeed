@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make a soundboard for streams, class or events · useful-indeed</title>
+<meta name="description" content="Plan a board, record clean clips, set levels so nothing hurts, get the sound into a call or stream, and stay clear of copyright trouble, with three ready-made board plans.">
+<link rel="canonical" href="https://useful-indeed.com/guides/make-a-soundboard.html">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Make a soundboard for streams, class or events · useful-indeed">
+<meta property="og:description" content="Plan a board, record clean clips, set levels so nothing hurts, get the sound into a call or stream, and stay clear of copyright trouble, with three ready-made board plans.">
+<meta property="og:url" content="https://useful-indeed.com/guides/make-a-soundboard.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="../logos/useful-indeed.svg">
+<link rel="apple-touch-icon" href="../logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&display=block" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="../useful-indeed/footer.css">
+<script src="../version-log.js"></script>
+<style>
+:root{--bg:#f1ebdd;--fg:#17140f;--muted:#6d6555;--acc:#17140f;--accfg:#f1ebdd;--card:#fffdf7;--line:#cfc5ad;--font:'Hanken Grotesk',system-ui,sans-serif;--head:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+/* scrollbar: paper track, ink thumb, highlighter yellow while dragging */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#e8e0cd;border-left:1px solid #cfc5ad}
+::-webkit-scrollbar-thumb{background:#17140f;border:4px solid #e8e0cd;border-radius:99px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#3a342a}
+::-webkit-scrollbar-thumb:active{background:#17140f;border-color:#ffd23f}
+::-webkit-scrollbar-corner{background:#e8e0cd}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#17140f #e8e0cd}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--muted)}
+nav.links a:hover{color:var(--fg);background:var(--card)}
+nav.links a[aria-current]{color:var(--accfg);background:var(--acc)}
+main{padding:46px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.why{display:grid;gap:12px}
+.why .card b{display:block;font-family:var(--head);font-weight:400;font-size:20px;line-height:1.25;margin-bottom:4px}
+.why .card p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin-top:8px}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+.cf label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.cf input,.cf select,.cf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf textarea{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cf-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cf .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--acc);font-weight:600}.cf-status.err{color:#e5484d;font-weight:600}
+@media (max-width:560px){.cf-row{grid-template-columns:1fr}}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}
+.tools a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tools img{width:36px;height:36px;border-radius:9px;flex:none}
+.tools b{display:block;font-size:15px;line-height:1.2}
+.tools span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px} main{padding-top:32px} nav.links{width:100%} nav.links a{padding:6px 9px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<style>
+.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
+.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
+.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
+.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Make a soundboard for streams, class or events", "description": "Plan a board, record clean clips, set levels so nothing hurts, get the sound into a call or stream, and stay clear of copyright trouble, with three ready-made board plans.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/make-a-soundboard.html", "image": "https://useful-indeed.com/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
+  <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Make a soundboard for streams, class or events</h1><p class="lead">Plan a board, record clean clips, set levels so nothing hurts, get the sound into a call or stream, and stay clear of copyright trouble, with three ready-made board plans.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
+<aside class="note"><b>From the maker</b><p>Voltboard makes its built-in sounds in your browser, so there's always something to play even before you add your own clips.</p></aside>
+<p>A good sound at the right second can wake up a class, save a flat joke or tell a room that time is up. A bad one is too loud, two seconds late, or the wrong button. The difference is preparation, not equipment. This guide shows how to plan a small soundboard, record clips that sound clean, and use them in a stream, a classroom or a live event.</p>
+
+<h2>What a soundboard is for</h2>
+<p>It's a page of buttons, and each one plays a sound right away. People use them for:</p>
+<ul>
+<li><b>Streams and podcasts:</b> intro stings, alerts, reactions, a drum roll before a reveal.</li>
+<li><b>Classes and training:</b> right and wrong answers, a timer, a quiet signal that doesn't need shouting.</li>
+<li><b>Events:</b> walk-up music for awards, applause, a buzzer for games, a raffle drum roll.</li>
+<li><b>Church, theatre and school plays:</b> thunder, a doorbell, a phone ringing, birds in the morning.</li>
+</ul>
+
+<h2>Plan the board before you touch it</h2>
+<p>The usual beginner's board has forty sounds. On the day, you can't find the one you need. Start on paper:</p>
+<ol>
+<li><b>List the moments, not the sounds.</b> &quot;Someone wins&quot;, &quot;time's up&quot;, &quot;dead air&quot;, &quot;we're starting&quot;.</li>
+<li><b>Give each moment one sound.</b> Eight to twelve in total is plenty.</li>
+<li><b>Put the most used ones in the first row,</b> where your eye goes first.</li>
+<li><b>Keep opposites apart.</b> Applause and the fail horn shouldn't be neighbours. You will press the wrong one someday.</li>
+<li><b>Make one board per event.</b> A quiz board and an awards board, rather than one that does both badly.</li>
+</ol>
+
+<h2>Three boards you can copy</h2>
+<h3>Classroom quiz</h3>
+<p>Correct, wrong, five-second countdown, time's up, drum roll, class wins, quiet please, break time. Keep every sound under two seconds except the countdown. Students will ask for the wrong-answer sound all day, so choose one you can live with.</p>
+<h3>Game or talk stream</h3>
+<p>Intro sting, new follower, laugh, crickets, air horn, sad trombone, &quot;be right back&quot; loop, outro. Use the loud ones rarely. A joke that plays every minute stops being one.</p>
+<h3>Company party or barangay event</h3>
+<p>Opening fanfare, applause, drum roll, winner, wrong-answer buzzer, soft music for walking to the stage, &quot;please find your seats&quot; chime, closing music. If you're drawing prizes too, <a href="run-a-fair-online-raffle.html">the guide on fair raffles</a> pairs well with this board.</p>
+
+<h2>Build it in Voltboard</h2>
+<ol>
+<li><b>Open <a href="https://voltboard.useful-indeed.com">Voltboard</a></b> and tap a few built-in pads. Air horns, drums, lasers and the sad trombone are made by the page itself, so they need no download.</li>
+<li><b>Add your own files.</b> Press <b>Upload</b> or drag audio files onto the page. MP3, WAV, OGG, M4A and other common types work. Each file becomes a pad.</li>
+<li><b>Record what you don't have.</b> Press <b>Record</b>, allow the microphone, and make the sound yourself.</li>
+<li><b>Shape it.</b> Volume, pitch, reverb and echo change how it sounds. A plain clap with some reverb sounds like a bigger room.</li>
+<li><b>Set Loop</b> for background music and leave it off for everything else.</li>
+<li><b>Turn on Solo</b> if you want a new sound to cut off the last one. For quizzes, that keeps things from piling up.</li>
+<li><b>Learn the keyboard shortcuts.</b> The Shortcuts button lists them. The one to remember is the space bar, which stops everything.</li>
+<li><b>Keep a copy.</b> Boards and clips are saved in that browser on that device. Clearing browser data deletes them. Open a pad's editor and use <b>Export</b> to download the clips you'd hate to lose.</li>
+</ol>
+
+<h2>Record clips that sound clean</h2>
+<p>You don't need a studio. You need a quiet corner and a little care.</p>
+<ul>
+<li><b>Choose a soft room.</b> A bedroom with curtains and a mattress beats a tiled kitchen. A closet full of clothes is even better.</li>
+<li><b>Turn off the fan and air-con</b> for the minute you're recording.</li>
+<li><b>Hold the phone or mic about a hand's length away,</b> slightly to the side of your mouth, so P and B don't pop.</li>
+<li><b>Leave half a second of silence</b> before and after. Then trim it.</li>
+<li><b>Record three takes.</b> The second is usually the best one.</li>
+<li><b>Trim the start tightly.</b> This is the most common fault. If there's a gap before the sound, the pad feels late, even though it's working fine.</li>
+</ul>
+<p>Homemade effects can be better than downloaded ones. A plastic folder shaken slowly makes thunder. Two coconut shells make a horse. Crumpled chip bags make fire. Students enjoy making them, and you own the result.</p>
+<p>Not sure your microphone is okay? <a href="test-your-microphone-before-a-call.html">Test it first</a>.</p>
+
+<h2>Set the levels so nothing hurts</h2>
+<p>Clips from different places have different loudness. An air horn right after a soft chime can hurt people wearing headphones.</p>
+<ol>
+<li>Pick one clip as your reference, normally your voice or the applause.</li>
+<li>Play it at a comfortable volume. Leave the main volume there.</li>
+<li>Play every other pad and move its own volume until it feels equal.</li>
+<li>Set music lower than you think. If you have to raise your voice over it, it's too loud.</li>
+<li>Put the loudest effect just a little above the rest. Surprise comes from timing, not from pain.</li>
+</ol>
+<p>For an event, do this again in the real room with the real speakers. An empty hall sounds louder than a full one.</p>
+
+<h2>Get the sound to your audience</h2>
+<h3>In a room</h3>
+<p>Connect the laptop to the speaker with a cable. Bluetooth works, but it adds a short delay, and a buzzer that comes late ruins a quiz. Turn off notifications too, or the whole hall will hear your messages.</p>
+<h3>In a video call</h3>
+<p>By default, people hear your microphone and not your computer. Look for an option such as <b>share sound</b> or <b>include computer audio</b> when you share your screen. In Google Meet, share the browser tab where the board is open and keep tab audio on. Test with one other person before the class starts.</p>
+<h3>On a stream</h3>
+<p>In OBS and similar programs, desktop audio is normally captured on its own track. Watch the meter while you press a pad. If the meter moves, viewers can hear it. Record a one-minute test and play it back, because what you hear in your headphones isn't what they get.</p>
+
+<h2>Worked example: a 30-minute review game</h2>
+<p>Teacher Bea has 40 Grade 7 students and one laptop. She makes eight pads. The countdown is a five-second clip, and the &quot;class wins&quot; sound is the class itself, recorded the day before, cheering for three seconds.</p>
+<p>She puts Correct and Wrong at the two ends of the first row. Solo is on, so pressing Time's Up cuts the countdown. She sets the wrong-answer sound softer than the correct one, so nobody feels shouted at.</p>
+<p>During the test with the speaker, the countdown is lost under the noise of the class. She raises only that pad. In the game itself, she uses five of the eight sounds. The next week she removes the three she never touched.</p>
+<p>That last step is what makes a board good. Use it, then cut it.</p>
+
+<h2>Timing: when to press</h2>
+<p>The board is ready. The rest is performance, and it improves quickly with a few rules.</p>
+<ul>
+<li><b>Let the moment land first.</b> For a joke, wait until the last word is finished. Half a second of silence makes the sound funnier.</li>
+<li><b>For answers and buzzers, be instant.</b> Keep a finger over the pad while the student is speaking. Any delay feels like doubt.</li>
+<li><b>Fade music, don't cut it.</b> Lower the volume over two or three seconds when someone starts to talk. Pressing stop in the middle of a song sounds like a mistake.</li>
+<li><b>Once is enough.</b> If a sound got a laugh, leave it alone for ten minutes.</li>
+<li><b>Never play over a person who is talking seriously.</b> Awards, prayers, apologies and questions from shy students all deserve silence.</li>
+</ul>
+<h3>Share the job</h3>
+<p>At a live event, the host shouldn't also be pressing pads. Give the board to one person who can see the stage, and agree on simple signals: a raised hand for applause, a circle in the air for the drum roll, a flat palm for stop. Run through the programme once together, from the opening to the last song. Write the sounds in the margin of the programme, in order, so the operator reads down the page and doesn't have to remember.</p>
+<p>In a classroom, a student can do it. It's a good task for the one who finishes early or can't sit still, and it lets you watch the class.</p>
+
+<h2>Copyright, in plain words</h2>
+<p>A short clip isn't automatically free to use. There's no rule that says seven seconds of a song are safe. Platforms such as YouTube and Twitch scan streams, and even a few seconds of a known song can mute your video or bring a claim.</p>
+<ul>
+<li><b>Safest:</b> sounds you made, and the synthesized pads.</li>
+<li><b>Good:</b> libraries that give a clear licence. Read whether it allows commercial use and whether you must credit the maker.</li>
+<li><b>Risky:</b> songs, film lines, TV jingles and game audio.</li>
+</ul>
+<p>Voices need care as well. Ask before you record a friend or a student, and never use someone's voice to make fun of them. For minors, ask the school or the parents.</p>
+<p>A private class and a public stream are different situations, but a video of that class posted online is public. Choose sounds you'd be fine with in both.</p>
+
+<h2>On the day</h2>
+<ul>
+<li>Open the board early and press every pad once.</li>
+<li>Plug in the charger and turn off sleep mode.</li>
+<li>Close other tabs that might play audio.</li>
+<li>Know your stop key. Practise it.</li>
+<li>Have one backup sound on your phone in case the laptop fails.</li>
+</ul>
+
+<h2>Questions people ask</h2>
+<h3>Why is there a delay when I press a pad?</h3>
+<p>Usually it's Bluetooth or silence at the start of the clip. Try a cable first, then trim the file.</p>
+<h3>Can I use it on a phone?</h3>
+<p>Yes, the pads work with touch. Recording may be limited in some phone browsers, so build the board on a computer if you can. Boards don't move between devices by themselves.</p>
+<h3>Do I need internet at the venue?</h3>
+<p>The page has to load first. The built-in sounds are made in the browser after that, and your clips are stored on the device. Open the page before you leave a place with good internet, and don't close the tab.</p>
+<h3>Are my recordings uploaded?</h3>
+<p>No. They stay in your browser on your device.</p>
+<h3>What file type should I use for my clips?</h3>
+<p>MP3 is fine for nearly everything and keeps files small. WAV is larger and starts cleanly, which helps with short effects like buzzers and claps. Don't convert the same clip back and forth, because each MP3 save loses a little quality.</p>
+<h3>How many sounds should I have?</h3>
+<p>As many as you can find without looking. For most people that's about ten.</p>
+
+<h2>Start with four</h2>
+<p>Yes, no, time's up and applause. Those four cover most classes and parties. Open <a href="https://voltboard.useful-indeed.com">Voltboard</a>, pick them, set the volumes and use them once. You'll know what the fifth one should be.</p>
+<div class="cta"><img src="../logos/voltboard.svg" alt=""><div><b>Voltboard</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://voltboard.useful-indeed.com">Open Voltboard →</a></div><h2>More guides</h2><ul class="glist"><li><a href="how-to-read-crypto-stock-charts.html"><b>How to read crypto and stock charts without getting fooled</b><span>What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot. · 9 min read</span></a></li><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 3 min read</span></a></li><li><a href="true-cost-of-a-loan.html"><b>Before you take a loan: how to see the real cost</b><span>Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign. · 3 min read</span></a></li></ul>
+</main>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href=".././">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="../useful-indeed/badge.js" defer></script>
+</body>
+</html>

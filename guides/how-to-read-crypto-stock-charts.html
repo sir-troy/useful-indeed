@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to read crypto and stock charts without getting fooled · useful-indeed</title>
+<meta name="description" content="What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.">
+<link rel="canonical" href="https://useful-indeed.com/guides/how-to-read-crypto-stock-charts.html">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="How to read crypto and stock charts without getting fooled · useful-indeed">
+<meta property="og:description" content="What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.">
+<meta property="og:url" content="https://useful-indeed.com/guides/how-to-read-crypto-stock-charts.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="../logos/useful-indeed.svg">
+<link rel="apple-touch-icon" href="../logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&display=block" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="../useful-indeed/footer.css">
+<script src="../version-log.js"></script>
+<style>
+:root{--bg:#f1ebdd;--fg:#17140f;--muted:#6d6555;--acc:#17140f;--accfg:#f1ebdd;--card:#fffdf7;--line:#cfc5ad;--font:'Hanken Grotesk',system-ui,sans-serif;--head:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+/* scrollbar: paper track, ink thumb, highlighter yellow while dragging */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#e8e0cd;border-left:1px solid #cfc5ad}
+::-webkit-scrollbar-thumb{background:#17140f;border:4px solid #e8e0cd;border-radius:99px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#3a342a}
+::-webkit-scrollbar-thumb:active{background:#17140f;border-color:#ffd23f}
+::-webkit-scrollbar-corner{background:#e8e0cd}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#17140f #e8e0cd}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--muted)}
+nav.links a:hover{color:var(--fg);background:var(--card)}
+nav.links a[aria-current]{color:var(--accfg);background:var(--acc)}
+main{padding:46px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.why{display:grid;gap:12px}
+.why .card b{display:block;font-family:var(--head);font-weight:400;font-size:20px;line-height:1.25;margin-bottom:4px}
+.why .card p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin-top:8px}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+.cf label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.cf input,.cf select,.cf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf textarea{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cf-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cf .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--acc);font-weight:600}.cf-status.err{color:#e5484d;font-weight:600}
+@media (max-width:560px){.cf-row{grid-template-columns:1fr}}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}
+.tools a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tools img{width:36px;height:36px;border-radius:9px;flex:none}
+.tools b{display:block;font-size:15px;line-height:1.2}
+.tools span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px} main{padding-top:32px} nav.links{width:100%} nav.links a{padding:6px 9px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<style>
+.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
+.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
+.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
+.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read crypto and stock charts without getting fooled", "description": "What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/how-to-read-crypto-stock-charts.html", "image": "https://useful-indeed.com/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
+  <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to read crypto and stock charts without getting fooled</h1><p class="lead">What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
+<aside class="note"><b>From the maker</b><p>Pulse Markets shows prices and mood on one page. It doesn't tell you what to buy, and neither does this guide. It's about not being misled by a line.</p></aside>
+<p>Someone in a group chat posts a chart. The line goes from the bottom left to the top right, and the message says it's not too late. The chart may be completely accurate and still leave you with the wrong idea. Charts are easy to read and easy to bend. This guide explains the parts, then shows the tricks, so you can look at any price chart and ask better questions.</p>
+
+<h2>The three things every chart has</h2>
+<ul>
+<li><b>Price, up the side.</b> Check the lowest number. If the axis starts at 58,000 and ends at 60,000, a small move fills the whole picture.</li>
+<li><b>Time, along the bottom.</b> A day, a week, a year or ten years. The same asset can look like a disaster in one and a success in another.</li>
+<li><b>The unit.</b> Dollars or pesos? A coin can fall in dollars and stay flat in pesos in a week when the peso weakens. Compare like with like.</li>
+</ul>
+<p>Read these before you look at the line. It takes three seconds, and people who post misleading charts are counting on you to skip it.</p>
+
+<h2>Line charts and candles</h2>
+<p>A <b>line chart</b> joins one price per period, usually the closing price. It's clean and good for seeing the general direction. It hides what happened in between.</p>
+<p>A <b>candle chart</b> shows four prices for each period:</p>
+<ul>
+<li><b>Open and close</b> form the thick body.</li>
+<li><b>High and low</b> are the thin lines above and below, called wicks.</li>
+<li><b>Colour</b> shows direction. Green commonly means it closed higher than it opened, and red means lower. Some countries and apps reverse this, so check.</li>
+</ul>
+<p>Here's one candle in words. A stock opens at ₱100, drops to ₱92 at lunch, climbs to ₱107 and closes at ₱104. The body runs from 100 to 104 and is green. The lower wick reaches 92 and the upper wick 107. A line chart would show 104 and nothing about the scare at lunch.</p>
+<p>Long wicks mean the price travelled far and came back. That tells you the day was unsettled. It doesn't tell you what tomorrow will do, whatever name the pattern has.</p>
+
+<h2>Volume: how many people agreed</h2>
+<p>Volume is how much was traded during the period. It's usually drawn as bars at the bottom.</p>
+<p>Think of a house price. If one house in a street sells for ₱10 million, you've learned something. If thirty houses sell near ₱10 million, you've learned much more. Price with high volume has more people behind it.</p>
+<p>A big jump on tiny volume deserves suspicion, above all in small coins. A few buyers can push the price up, take a screenshot and sell to those who arrive because of it. Reported crypto volume can also be inflated by traders buying and selling to themselves, so treat it as a hint and not as proof.</p>
+
+<h2>Percentages play tricks</h2>
+<p>This is the part that costs people the most money.</p>
+<h3>Down 50% and up 50% isn't even</h3>
+<p>You have ₱100. It falls 50% and you have ₱50. It then rises 50%. You have ₱75, not ₱100. To recover from a 50% loss, you need a gain of 100%. After an 80% loss you need 400%.</p>
+<p>So &quot;up 50% this month&quot; can describe something that's still far below where most holders bought it.</p>
+<h3>A big percentage of a small number</h3>
+<p>A coin that goes from ₱0.02 to ₱0.04 has doubled. It's also moved two centavos. If it can double on very little money, it can halve just as easily.</p>
+<h3>Price per unit says nothing about cheap</h3>
+<p>A coin at ₱1 isn't cheaper than one at ₱5 million. What matters is price times the number of coins, which is the <b>market cap</b>. If a ₱1 coin has a trillion units, &quot;what if it reaches ₱5,000?&quot; would make it worth more than the whole world's economy. The same applies to shares.</p>
+
+<h2>Seven ways a chart fools you</h2>
+<ol>
+<li><b>The cut axis.</b> Price goes from ₱58,000 to ₱60,000 on an axis that covers only that range. It looks like a rocket. It's 3.4%.</li>
+<li><b>The chosen start date.</b> Begin at the lowest day of the year and anything looks brilliant. Begin at the top and it looks dead. Ask why it starts there.</li>
+<li><b>The missing before.</b> &quot;Up 300% since March&quot; doesn't mention that it fell 90% before March.</li>
+<li><b>The winners only.</b> You see the coin that made it. The fifty that went to zero don't have fans posting charts.</li>
+<li><b>Two lines on two scales.</b> Put any two rising lines on separate axes and they seem connected. You can do it with rice prices and football scores.</li>
+<li><b>The normal scale over many years.</b> When a price has grown a hundred times, early moves look flat and recent ones look huge. Long charts are fairer on a <b>log scale</b>, where equal distances mean equal percentages.</li>
+<li><b>The drawn line into the future.</b> Everything to the right of today is decoration.</li>
+</ol>
+
+<h2>Worked example: one coin, three stories</h2>
+<p>Take an invented coin. In January it was at ₱200. In June it fell to ₱40. Today, in December, it's ₱60, and last week it was ₱50.</p>
+<ul>
+<li><b>Seven-day chart:</b> up 20%. &quot;It's moving!&quot;</li>
+<li><b>Six-month chart:</b> up 50%. &quot;Strong recovery.&quot;</li>
+<li><b>One-year chart:</b> down 70%. &quot;It's a disaster.&quot;</li>
+</ul>
+<p>All three are true. None is the whole truth. Someone who bought in January needs the price to go up 233% from here just to get back to even. Many of those people may sell as soon as it gets close, and no seven-day chart will tell you that.</p>
+<p>This is why the first question to ask about a screenshot is always: what does it look like over a longer time?</p>
+
+<h2>Look for yourself</h2>
+<p><a href="https://pulsemarkets.useful-indeed.com">Pulse Markets</a> shows the top 50 coins and main exchange rates on one page, free and without an account. Use it to practise:</p>
+<ol>
+<li><b>Set the currency.</b> The markets table can show pesos. Decide if you're thinking in dollars or pesos and stay with one.</li>
+<li><b>Click a coin</b> to open its chart. It's a line chart, so remember what lines hide.</li>
+<li><b>Start with 1Y, then go down</b> to 90D, 30D, 7D and 24H. Going from long to short keeps the small moves in proportion.</li>
+<li><b>Read the period high and low</b> under the chart. Where is today between them?</li>
+<li><b>Check the volume column</b> and compare it with coins of similar size.</li>
+<li><b>Look at the heatmap.</b> If almost everything is red, your coin's fall is probably about the whole market and not about the coin.</li>
+<li><b>See the Fear &amp; Greed index</b> for the general mood. It describes how people feel. It isn't a signal to act.</li>
+</ol>
+<p>Pulse Markets covers crypto and currencies, not Philippine stocks. For shares, use the PSE's own site or your broker's charts. Everything above works the same way there.</p>
+
+<h2>Words you'll see on charts</h2>
+<ul>
+<li><b>Support and resistance:</b> price areas where buying or selling showed up before. They're places to watch, not floors or walls. Every support level holds until the day it doesn't.</li>
+<li><b>Moving average:</b> the average price of the last so many days, drawn as a smooth line. It makes the direction easier to see, and it's always late, because it's built from the past.</li>
+<li><b>RSI:</b> a number from 0 to 100 that compares recent gains with recent losses. People call it overbought above 70 and oversold below 30. A price can stay in either zone for weeks.</li>
+<li><b>All-time high:</b> the highest price ever recorded. &quot;Down 80% from its high&quot; doesn't mean it's cheap. It may never go back.</li>
+<li><b>Volatility:</b> how widely the price swings. An asset that moves 8% a day can cost you a month's salary while you sleep.</li>
+<li><b>Dominance:</b> bitcoin's share of the total crypto market. When it rises, money is moving toward bitcoin compared with smaller coins.</li>
+</ul>
+<p>You don't need all of these to read a chart well. Adding five indicators to a screen makes it look more scientific, but they're nearly all made from the same two ingredients, price and volume. If a person explains a trade using only the names of indicators, ask them to say it again in ordinary words.</p>
+
+<h2>What a chart can't tell you</h2>
+<ul>
+<li><b>Why the price moved.</b> The news story is often attached afterwards.</li>
+<li><b>Whether the company is healthy.</b> That's in its financial reports.</li>
+<li><b>Who's holding.</b> A coin where a few wallets own most of the supply can collapse on one decision.</li>
+<li><b>If you can sell.</b> The price on screen is for small amounts. In a thinly traded coin, selling pushes the price down against you.</li>
+<li><b>What happens next.</b> If chart patterns were dependable, everyone would use them and they'd stop working.</li>
+</ul>
+
+<h2>A checklist before you believe a chart</h2>
+<ol>
+<li>What's the lowest number on the axis?</li>
+<li>What's the time range, and what happened just before it?</li>
+<li>Is it in dollars or pesos?</li>
+<li>How much was traded?</li>
+<li>What is the total market cap?</li>
+<li>Who posted it, and what do they gain if I buy?</li>
+<li>Can I find the same chart on a site that isn't theirs?</li>
+</ol>
+<p>The sixth question does the most work. Someone who already owns a coin benefits when you buy. That doesn't make them a liar, but it does make them an advertiser.</p>
+
+<h2>Signs that it's a scam and not a trade</h2>
+<ul>
+<li>Guaranteed returns, or a fixed percentage per day.</li>
+<li>A &quot;mentor&quot; who trades for you, or an app you can only get from a link.</li>
+<li>You can deposit in a minute, but withdrawing needs a &quot;tax&quot; or an &quot;unlock fee&quot;.</li>
+<li>Pressure: the group closes tonight, only five slots left.</li>
+<li>Profit screenshots. Anyone can make one in a few minutes.</li>
+</ul>
+<p>In the Philippines, check the SEC website for advisories and registrations before sending money to anyone. If they aren't allowed to take investments from the public, the chart doesn't matter.</p>
+
+<h2>Questions people ask</h2>
+<h3>Which timeframe should I use?</h3>
+<p>One that fits your plan. If you're thinking about years, a five-minute chart only gives you stress. Look at the longest view first either way.</p>
+<h3>Are candles better than lines?</h3>
+<p>They show more. For a general idea of direction, a line is easier to read. For one particular day, a candle is more honest.</p>
+<h3>Why is the price different on each site?</h3>
+<p>Each exchange has its own buyers and sellers, and some sites average several. Small differences are normal. A big one means old data or a coin that hardly trades.</p>
+<h3>Do patterns like head and shoulders work?</h3>
+<p>People see them clearly after they've happened. Studies disagree, and the results shrink once fees are counted. Don't risk money on a shape.</p>
+<h3>Is this advice to buy or avoid something?</h3>
+<p>No. It's general information about reading charts. Prices can fall to zero, so never use money you need, and speak with a licensed adviser about your own situation.</p>
+
+<h2>One habit</h2>
+<p>Whenever a chart excites you, change the time range before you do anything else. Open <a href="https://pulsemarkets.useful-indeed.com">Pulse Markets</a>, press 1Y, and see if you still feel the same.</p>
+<div class="cta"><img src="../logos/pulsemarkets.svg" alt=""><div><b>Pulse Markets</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://pulsemarkets.useful-indeed.com">Open Pulse Markets →</a></div><h2>More guides</h2><ul class="glist"><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 3 min read</span></a></li><li><a href="true-cost-of-a-loan.html"><b>Before you take a loan: how to see the real cost</b><span>Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign. · 3 min read</span></a></li><li><a href="is-your-salary-fair.html"><b>Is your salary fair? How to benchmark your pay</b><span>A practical way to check whether you&#x27;re paid fairly: convert to an hourly rate, compare with official wage data, and adjust for role, experience and location. · 3 min read</span></a></li></ul>
+</main>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href=".././">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="../useful-indeed/badge.js" defer></script>
+</body>
+</html>

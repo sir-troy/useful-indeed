@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sari-sari store inventory: a simple system that stops losses · useful-indeed</title>
+<meta name="description" content="A notebook system for counting stock, pricing tingi, controlling the utang list and finding where the money goes, with a worked example and signs that it&#x27;s time for a POS.">
+<link rel="canonical" href="https://useful-indeed.com/guides/sari-sari-store-inventory.html">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Sari-sari store inventory: a simple system that stops losses · useful-indeed">
+<meta property="og:description" content="A notebook system for counting stock, pricing tingi, controlling the utang list and finding where the money goes, with a worked example and signs that it&#x27;s time for a POS.">
+<meta property="og:url" content="https://useful-indeed.com/guides/sari-sari-store-inventory.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="../logos/useful-indeed.svg">
+<link rel="apple-touch-icon" href="../logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&display=block" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="../useful-indeed/footer.css">
+<script src="../version-log.js"></script>
+<style>
+:root{--bg:#f1ebdd;--fg:#17140f;--muted:#6d6555;--acc:#17140f;--accfg:#f1ebdd;--card:#fffdf7;--line:#cfc5ad;--font:'Hanken Grotesk',system-ui,sans-serif;--head:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+/* scrollbar: paper track, ink thumb, highlighter yellow while dragging */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#e8e0cd;border-left:1px solid #cfc5ad}
+::-webkit-scrollbar-thumb{background:#17140f;border:4px solid #e8e0cd;border-radius:99px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#3a342a}
+::-webkit-scrollbar-thumb:active{background:#17140f;border-color:#ffd23f}
+::-webkit-scrollbar-corner{background:#e8e0cd}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#17140f #e8e0cd}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--muted)}
+nav.links a:hover{color:var(--fg);background:var(--card)}
+nav.links a[aria-current]{color:var(--accfg);background:var(--acc)}
+main{padding:46px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.why{display:grid;gap:12px}
+.why .card b{display:block;font-family:var(--head);font-weight:400;font-size:20px;line-height:1.25;margin-bottom:4px}
+.why .card p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin-top:8px}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+.cf label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.cf input,.cf select,.cf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf textarea{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cf-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cf .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--acc);font-weight:600}.cf-status.err{color:#e5484d;font-weight:600}
+@media (max-width:560px){.cf-row{grid-template-columns:1fr}}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}
+.tools a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tools img{width:36px;height:36px;border-radius:9px;flex:none}
+.tools b{display:block;font-size:15px;line-height:1.2}
+.tools span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px} main{padding-top:32px} nav.links{width:100%} nav.links a{padding:6px 9px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<style>
+.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
+.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
+.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
+.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sari-sari store inventory: a simple system that stops losses", "description": "A notebook system for counting stock, pricing tingi, controlling the utang list and finding where the money goes, with a worked example and signs that it's time for a POS.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/sari-sari-store-inventory.html", "image": "https://useful-indeed.com/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
+  <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>Sari-sari store inventory: a simple system that stops losses</h1><p class="lead">A notebook system for counting stock, pricing tingi, controlling the utang list and finding where the money goes, with a worked example and signs that it&#x27;s time for a POS.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
+<aside class="note"><b>From the maker</b><p>VentaCo is the tool I sell for this, but a small store doesn't need software on day one. Start with the notebook in this guide.</p></aside>
+<p>The store is busy all day. People buy, coins pile up, and at the end of the month there's not enough to restock. Nobody stole anything, as far as you know. This is the most common problem in a sari-sari store, and it's usually not low sales. It's small losses that nobody writes down: the utang that was forgotten, the snacks the family ate, the tingi that was priced too low. You can find them with a notebook and about fifteen minutes a day.</p>
+
+<h2>Where the money goes</h2>
+<ul>
+<li><b>Unpaid utang.</b> It feels like a sale, but the money hasn't arrived and the item is gone.</li>
+<li><b>Family use.</b> One soft drink and one pack of noodles a day at ₱35 is about ₱1,050 a month.</li>
+<li><b>Wrong tingi prices.</b> You sell every piece and still earn nothing.</li>
+<li><b>Expired and damaged goods.</b> They sit at the back because new stock goes in front.</li>
+<li><b>Wrong change</b> during the evening rush.</li>
+<li><b>Mixed money.</b> The store pays for the electric bill, school baon and tricycle fare, and nobody can say what the store earned.</li>
+</ul>
+<p>The fix isn't to be strict with everybody. It's to make each of these visible.</p>
+
+<h2>Start with one full count</h2>
+<p>Choose a quiet time, like early Sunday. Count everything once. It's boring, and you'll only do the full count about once a month.</p>
+<ol>
+<li><b>Divide the store into zones:</b> snacks, canned goods, drinks, toiletries, cooking items, others.</li>
+<li><b>Work one zone at a time,</b> top shelf to bottom, left to right. One person counts, another writes.</li>
+<li><b>Write the item, the quantity and the cost of each one.</b> Use what you paid, not what you sell it for.</li>
+<li><b>Count opened packs by piece.</b> A box with 17 sachets left is 17, not &quot;one box&quot;.</li>
+<li><b>Take out anything expired</b> and write it down as a loss. Check the dates again on what's close.</li>
+<li><b>Add it all up.</b> Quantity times cost. This is how much of your money is sitting on the shelves.</li>
+</ol>
+<p>Many owners are surprised by the total. That's the capital you're protecting.</p>
+
+<h2>The notebook: four pages</h2>
+<p>Any notebook works. Give each of these its own page and use it every day.</p>
+<h3>1. Money in and out</h3>
+<p>Date, cash at opening, cash sales, utang collected, money taken out and why, cash at closing. Money you take for the house is written here too, even ₱20.</p>
+<h3>2. Purchases</h3>
+<p>Date, supplier, item, quantity, total paid. Keep the receipts in an envelope for the month.</p>
+<h3>3. Utang</h3>
+<p>One page per person. Date, items, amount, running balance, payments. More about this below.</p>
+<h3>4. Losses</h3>
+<p>Expired, broken, eaten, given away. Nobody has to be blamed. You just need the number.</p>
+
+<h2>You don't have to count everything every day</h2>
+<p>A small store can have 200 different items, but around twenty of them make most of the money. Those are your <b>fast movers</b>: often coffee sachets, noodles, eggs, rice, load, soft drinks, bread and cigarettes if you sell them.</p>
+<ul>
+<li><b>Fast movers:</b> count these two or three times a week. It takes ten minutes.</li>
+<li><b>Everything else:</b> count one zone a week. After six weeks you've been through the whole store.</li>
+<li><b>Items that haven't moved in a month:</b> stop buying them. Sell what's left in a bundle and use the shelf for something people ask for.</li>
+</ul>
+<p>Keep a list by the window of things customers asked for that you didn't have. If three people ask in one week, buy a small quantity and try it.</p>
+
+<h2>The check that finds missing stock</h2>
+<p>For one item, this is all you need:</p>
+<p><b>Stock at the start + bought − stock at the end = pieces that left the store</b></p>
+<p>Multiply that by the selling price. That's how much money you should have received. Compare it with what was sold and what went to utang.</p>
+<h3>Worked example</h3>
+<p>Aling Nena checks 3-in-1 coffee for one week. She had 60 sachets on Monday. She bought 120 on Wednesday. On Sunday night 48 are left.</p>
+<p>60 + 120 − 48 = <b>132 sachets left the store</b>. At ₱10 each, that should be ₱1,320.</p>
+<p>Her notebook shows ₱1,050 in coffee sales and ₱150 in utang. That's ₱1,200. The missing ₱120 is 12 sachets, almost two a day.</p>
+<p>She asks around without accusing anyone. Her husband has been making two cups for himself and a neighbour each morning. Nobody is stealing. But for one item it's about ₱480 a month, and before this she only knew that money was short. Now family coffee goes on the losses page, and she buys them a cheaper jar for the kitchen.</p>
+
+<h2>Price tingi so you earn</h2>
+<p>Selling by the piece is the strength of a sari-sari store. Customers accept a slightly higher price per piece because they only pay for what they need today. But you have to count the hidden parts.</p>
+<ol>
+<li><b>Start with the full cost.</b> Include your fare or delivery, split over what you bought.</li>
+<li><b>Divide by the pieces you'll really get.</b> When you repack sugar or oil, some is lost in the scoop and the container.</li>
+<li><b>Add the packaging.</b> Plastic and rubber bands cost money too.</li>
+<li><b>Add your margin.</b> Then round to a price that's easy to pay in coins.</li>
+</ol>
+<p>Example: you buy 5 kilos of sugar for ₱400 and spend ₱20 on fare. You repack it in quarter kilos. On paper that's 20 packs, but you get 19. Plastic is ₱0.50 each.</p>
+<p>₱420 ÷ 19 = ₱22.11, plus ₱0.50 is <b>₱22.61 per pack</b>. If you sell at ₱23 because the store across the street does, you earn 39 centavos. At ₱26 you earn ₱3.39 a pack, or about ₱64 for the batch.</p>
+<p>Margin and markup are easy to mix up. If something costs ₱20 and sells for ₱25, you added 25% to the cost, but your profit is 20% of the selling price. Pick one way to say it and use it everywhere.</p>
+<p>Some goods have a suggested retail price or a price limit set by the government, especially basic necessities and during calamities. Check the DTI list before you raise those.</p>
+
+<h2>The utang list, without losing friends</h2>
+<p>Utang keeps customers loyal. It also closes stores. Set the rules while things are calm:</p>
+<ul>
+<li><b>Set a limit per person.</b> For example ₱300. When it's reached, they pay something before adding more.</li>
+<li><b>Set a payday.</b> Every 15th and 30th, or every Saturday.</li>
+<li><b>Write it down in front of them.</b> They see the item and the amount, and initial it. This prevents most arguments.</li>
+<li><b>Set a limit for the whole store.</b> If your stock is worth ₱20,000, don't let total utang pass about ₱3,000. Beyond that you're lending your restocking money.</li>
+<li><b>No utang for cigarettes, alcohol and load.</b> The margin is thin and the risk is all yours.</li>
+</ul>
+<p>When someone is late, be direct and private: &quot;Pasensya na po, kailangan ko nang mamili bukas. Kahit kalahati po muna.&quot; Asking for half works better than waiting for everything.</p>
+
+<h2>Buying stock without tying up your cash</h2>
+<p>Overbuying is a quiet kind of loss. The money isn't gone, but it's sleeping on a shelf when you need it for rice and eggs.</p>
+<p>For each fast mover, work out how much to keep:</p>
+<p><b>Pieces sold per day × days until your next buying trip + a small extra</b></p>
+<p>If you sell 18 coffee sachets a day and go to the wholesaler every four days, you need 72. Add a day's worth in case you can't go, and you get 90. When you're down to that number, it's time to buy. Keeping 300 doesn't make people drink more coffee.</p>
+<ul>
+<li><b>Be careful with promos.</b> &quot;Buy 10, get 1 free&quot; is good for noodles that sell out in a week. It's bad for a shampoo variant nobody asks for.</li>
+<li><b>Compare the cost per piece,</b> not per box. Bigger boxes are normally cheaper per piece, but not always.</li>
+<li><b>Plan for the calendar.</b> School opening, fiestas, payday weekends and the rainy season change what people buy. Look at last year's notebook page for the same month.</li>
+<li><b>Buy with a list and a limit.</b> Decide the total before you leave the house, and bring only that.</li>
+</ul>
+<p>A useful target is to have most fast movers sell out and get replaced every week. The same ₱1,000 that turns four times a month earns four times, while ₱1,000 of slow stock earns once, if it sells at all.</p>
+
+<h2>Five habits that hold it together</h2>
+<ul>
+<li><b>First in, first out.</b> New stock goes behind the old. Do it while you unpack.</li>
+<li><b>Two containers for money.</b> One for the store, one for the house. Pay yourself a fixed amount every week and take nothing else.</li>
+<li><b>Same opening cash every day.</b> Say ₱500 in small bills and coins. Closing cash is then easy to check.</li>
+<li><b>Restock from the list,</b> not from memory. Buy fast movers first and new items last.</li>
+<li><b>Close the day in writing.</b> Five minutes, even when you're tired.</li>
+</ul>
+
+<h2>When a notebook isn't enough</h2>
+<p>A notebook is fine for a small store with one person at the window. It gets hard when:</p>
+<ul>
+<li>two or more people sell and you can't tell who sold what,</li>
+<li>you have several hundred items or sell packaged goods with barcodes,</li>
+<li>you spend an hour every night adding numbers,</li>
+<li>you want to know your profit per item, not just total sales.</li>
+</ul>
+<p>That's when a point of sale system starts to pay for itself. <a href="https://ventaco.useful-indeed.com">VentaCo POS</a> runs on a Windows laptop without internet. You scan or tap items, the stock goes down by itself, each cashier has a PIN, and the dashboard shows sales. It's a paid program with a one-time price, and the page has a live demo you can try for free before deciding.</p>
+<p>One honest limit: VentaCo isn't a BIR-accredited cash register or POS. If your business has to issue official receipts from an accredited machine, talk to your accountant or your Revenue District Office first. And if your store doesn't own a computer yet, stay with the notebook. Buying a laptop to count sardines isn't a saving.</p>
+
+<h2>Questions people ask</h2>
+<h3>How much profit does a sari-sari store make?</h3>
+<p>It depends on what you sell. Many packaged goods leave roughly 10 to 20% of the selling price, while repacked and cooked items can leave more. Load and cigarettes leave less. Your own notebook will tell you more than any average.</p>
+<h3>How often should I do a full count?</h3>
+<p>Once a month is enough for most stores, plus the quick checks on fast movers. Do it on the same date each month so you can compare.</p>
+<h3>Can I use a spreadsheet?</h3>
+<p>Yes. Make one sheet each for stock, purchases, utang and losses. It does the adding for you. It only works if someone types the numbers in daily.</p>
+<h3>Do I need to register a small store?</h3>
+<p>Businesses generally need a barangay clearance, a mayor's permit, a business name with DTI and BIR registration. Very small ones may qualify for lighter rules. Ask at your barangay and city hall, since requirements differ.</p>
+<h3>How do I tell family to stop taking items?</h3>
+<p>Don't ban it. Write it down and show the total at the end of the month. ₱1,050 on paper explains itself.</p>
+
+<h2>Do this first</h2>
+<p>Tonight, count one item: your best seller. Write the number. Count it again in a week and use the formula. If the money matches, good. If it doesn't, you've just found the first leak. If you sell online too, <a href="shopee-lazada-tiktok-seller-fees.html">the guide on marketplace fees</a> covers what platforms take from each sale.</p>
+<div class="cta"><img src="../logos/ventaco.svg" alt=""><div><b>VentaCo POS</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://ventaco.useful-indeed.com">Open VentaCo POS →</a></div><h2>More guides</h2><ul class="glist"><li><a href="make-a-soundboard.html"><b>Make a soundboard for streams, class or events</b><span>Plan a board, record clean clips, set levels so nothing hurts, get the sound into a call or stream, and stay clear of copyright trouble, with three ready-made board plans. · 9 min read</span></a></li><li><a href="how-to-read-crypto-stock-charts.html"><b>How to read crypto and stock charts without getting fooled</b><span>What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot. · 9 min read</span></a></li><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 3 min read</span></a></li></ul>
+</main>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href=".././">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="../useful-indeed/badge.js" defer></script>
+</body>
+</html>

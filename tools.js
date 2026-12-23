@@ -666,5 +666,22 @@ window.USEFUL_TOOLS = [
     "added": "2026-12-22",
     "why": "Five countries on one board, with what is missing for each, and nothing to sign up for.",
     "badge": ""
+  },
+  {
+    "id": "pocketoffice",
+    "draft": true,
+    "hidden": true,
+    "name": "Pocket Office",
+    "repo": "pocketoffice",
+    "cat": "Docs & Dev",
+    "tags": ["Documents and sheets"],
+    "tag": "Office suite",
+    "d": "Documents, spreadsheets and presentations in your browser. Opens and saves Word, Excel and PowerPoint files.",
+    "c": "#2f6bff",
+    "on": "#ffffff",
+    "dot": "#ffd84d",
+    "added": "2026-12-24",
+    "why": "A whole office with no account: 30 templates, works offline, and your files stay on your device.",
+    "badge": ""
   }
 ];

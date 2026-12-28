@@ -481,7 +481,7 @@ window.USEFUL_TOOLS = [
     "c": "#3a2313",
     "on": "#ffd98a",
     "dot": "#6b4528",
-    "added": "2026-12-11",
+    "added": "2026-12-29",
     "why": "Practise organ with stops, pedals and several MIDI keyboards without owning an organ.",
     "badge": ""
   },

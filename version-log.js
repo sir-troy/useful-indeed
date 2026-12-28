@@ -3,6 +3,13 @@ window.USEFUL_VERSION_LOG = {
   "app": "useful-indeed",
   "entries": [
     {
+      "version": "2.1",
+      "date": "2026-12-29",
+      "notes": [
+        "Download every tool as a bookmarks folder and import it in your browser"
+      ]
+    },
+    {
       "version": "2.0",
       "date": "2026-12-23",
       "notes": [

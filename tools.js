@@ -453,7 +453,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "ondellepiano",
-    "draft": true,
     "hidden": true,
     "name": "Ondelle Piano",
     "repo": "ondellepiano",
@@ -470,7 +469,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "ondelleorgan",
-    "draft": true,
     "hidden": true,
     "name": "Ondelle Organ Hall",
     "repo": "ondelleorgan",
@@ -577,7 +575,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "beef",
-    "draft": true,
     "hidden": true,
     "name": "BEEF",
     "repo": "beef",
@@ -669,14 +666,13 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "pocketoffice",
-    "draft": true,
     "hidden": true,
     "name": "Pocket Office",
     "repo": "pocketoffice",
     "cat": "Docs & Dev",
     "tags": ["Documents and sheets"],
     "tag": "Office suite",
-    "d": "Documents, spreadsheets and presentations in your browser. Opens and saves Word, Excel and PowerPoint files.",
+    "d": "Documents, spreadsheets, presentations and PDF tools in your browser. Opens and saves Word, Excel and PowerPoint files.",
     "c": "#2f6bff",
     "on": "#ffffff",
     "dot": "#ffd84d",
@@ -716,7 +712,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "hymnmonizer",
-    "draft": true,
     "hidden": true,
     "name": "HymnMonizer",
     "repo": "hymnmonizer",
@@ -733,7 +728,6 @@ window.USEFUL_TOOLS = [
   },
   {
     "id": "tutti",
-    "draft": true,
     "hidden": true,
     "name": "Tutti",
     "repo": "tutti",

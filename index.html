@@ -244,7 +244,7 @@ const fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",d
 $("receipt").innerHTML=`<div class="rh"><span>useful-indeed</span><span>shelf notes</span></div>`+LOG.map(e=>`<div class="en"><div class="vh"><span>v${esc(e.version)}</span><span>${esc(fmt(e.date))}</span></div><ul>${e.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")+`<div class="thx">thank you for visiting</div>`;
 addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/input/i.test(e.target.tagName))return;if(e.key==="/"){e.preventDefault();$("q").focus()}});
 
-const SOON=(window.USEFUL_TOOLS||[]).filter(t=>t.draft&&t.id!=="prankscreens").length,seeIt=(els,f,th=.2)=>{if(reduce||!window.IntersectionObserver){els.forEach(f);return}const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);f(x.target)}}),{threshold:th});els.forEach(e=>o.observe(e))};
+const SOON=(window.USEFUL_TOOLS||[]).filter(t=>t.hidden&&t.id!=="prankscreens").length,seeIt=(els,f,th=.2)=>{if(reduce||!window.IntersectionObserver){els.forEach(f);return}const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);f(x.target)}}),{threshold:th});els.forEach(e=>o.observe(e))};
 // flap counters
 const fw=[...document.querySelectorAll(".fw")];fw[0].dataset.v=N;fw[1].dataset.v=SOON;
 fw.forEach(w=>{const v=w.dataset.v;w.nextElementSibling.insertAdjacentHTML("afterbegin",`<span style="position:absolute;clip-path:inset(50%)">${v} </span>`);w.textContent=v});

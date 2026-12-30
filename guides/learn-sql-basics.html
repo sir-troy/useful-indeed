@@ -102,7 +102,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 .glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
 .note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
 .glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY", "description": "A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/learn-sql-basics.html", "image": "https://useful-indeed.com/og.png"}</script>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY", "description": "A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/learn-sql-basics.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -110,7 +110,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 2 min read</div><h1>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</h1><p class="lead">A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.</p><p class="meta-line">By Sir Troy · December 2, 2026</p>
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</h1><p class="lead">A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
 <aside class="note"><b>From the maker</b><p>SQL Playground is the sandbox I wanted for practicing: real queries, sample tables, and no way to break a real database.</p></aside>
 <p>SQL is the language used to ask questions of databases, and it is useful far beyond programming jobs — in analytics, operations, finance and support. The good news: a handful of commands covers most everyday questions. This guide teaches them with a tiny example you can type into a browser playground.</p>
 
@@ -152,9 +152,133 @@ ORDER BY total DESC;</code></pre>
 <li>Running <code>UPDATE</code> or <code>DELETE</code> without a <code>WHERE</code> — it changes every row. Practice these in a sandbox first.</li>
 </ul>
 
+<h2>Five rows you can check by hand</h2>
+<p>The best way to trust a query is to run it on data small enough to count with your fingers. Paste this into a playground:</p>
+<pre><code>CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER,
+                     amount INTEGER, order_date TEXT);
+
+INSERT INTO customers VALUES
+ (1,'Ana','Cebu'), (2,'Ben','Davao'), (3,'Carla','Cebu'), (4,'Dino',NULL);
+INSERT INTO orders VALUES
+ (101,1,1200,'2026-01-05'), (102,1,800,'2026-01-20'),
+ (103,2,2500,'2026-02-03'), (104,3,400,'2026-02-14'),
+ (105,2,1500,'2026-03-01');</code></pre>
+<p>Look at the data for a moment before you go on. Dino has no city and has never ordered anything. Those two gaps are there on purpose, because gaps are where most wrong answers come from.</p>
+
+<h2>The missing city</h2>
+<p>Try to list everyone who is not from Cebu:</p>
+<pre><code>SELECT name FROM customers WHERE city &lt;&gt; 'Cebu';</code></pre>
+<p>You might expect Ben and Dino. You get only Ben. <code>NULL</code> means "unknown", and SQL refuses to say that an unknown city is different from Cebu. If you want Dino too, ask for him: <code>WHERE city &lt;&gt; 'Cebu' OR city IS NULL</code>.</p>
+<p>Counting has the same trap. On this table, <code>COUNT(*)</code> returns 4 because it counts rows, and <code>COUNT(city)</code> returns 3 because it skips the empty one.</p>
+
+<h2>Customers who never ordered</h2>
+<p>This is one of the most useful questions in any business, and a plain join cannot answer it, because a plain join throws those customers away. Use a <code>LEFT JOIN</code> and look for the rows with nothing on the right:</p>
+<pre><code>SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;</code></pre>
+<p>The answer is Dino. Now a report with one line for every customer, including him:</p>
+<pre><code>SELECT c.name, COUNT(o.id) AS orders, COALESCE(SUM(o.amount), 0) AS total
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY total DESC;</code></pre>
+<p>You should see Ben with 2 orders and 4,000, Ana with 2 and 2,000, Carla with 1 and 400, and Dino with 0 and 0. Two details make this work. <code>COUNT(o.id)</code> gives Dino a zero, while <code>COUNT(*)</code> would give him a 1. And <code>COALESCE</code> replaces an empty total with 0.</p>
+
+<h2>The filter that breaks a LEFT JOIN</h2>
+<p>Suppose you want all customers, with only their orders above 1,000. This looks right and is wrong:</p>
+<pre><code>SELECT c.name, o.id
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.amount &gt; 1000;</code></pre>
+<p>Carla and Dino disappear, because their amount is too small or empty and <code>WHERE</code> removes the whole row. Move the condition into the join instead: <code>LEFT JOIN orders o ON o.customer_id = c.id AND o.amount &gt; 1000</code>. Now everybody stays, and the orders that don't qualify are simply blank.</p>
+
+<h2>WHERE or HAVING?</h2>
+<p><code>WHERE</code> removes rows before they are grouped. <code>HAVING</code> removes groups after they are added up. For cities with more than 3,000 in sales:</p>
+<pre><code>SELECT c.city, SUM(o.amount) AS total
+FROM orders o
+JOIN customers c ON c.id = o.customer_id
+GROUP BY c.city
+HAVING SUM(o.amount) &gt; 3000;</code></pre>
+<p>Only Davao survives, with 4,000. Cebu has more orders, three against two, but they add up to 2,400. If your condition talks about a single order, use <code>WHERE</code>. If it talks about a total, a count or an average, use <code>HAVING</code>.</p>
+
+<h2>The order SQL really works in</h2>
+<p>You write <code>SELECT</code> first, but the database thinks about it almost last. The real order is:</p>
+<ol>
+<li><code>FROM</code> and <code>JOIN</code>: collect the rows.</li>
+<li><code>WHERE</code>: drop rows.</li>
+<li><code>GROUP BY</code>: make groups.</li>
+<li><code>HAVING</code>: drop groups.</li>
+<li><code>SELECT</code>: calculate the columns.</li>
+<li><code>ORDER BY</code> and <code>LIMIT</code>: sort and trim.</li>
+</ol>
+<p>This explains a common error message. In most databases, a name you invent in <code>SELECT</code>, such as <code>AS total</code>, cannot be used in <code>WHERE</code>, because it does not exist yet at that step. It works in <code>ORDER BY</code>, which comes later.</p>
+
+<h2>Labels with CASE</h2>
+<p><code>CASE</code> is an if-then inside a query. It turns numbers into words that a manager can read:</p>
+<pre><code>SELECT id, amount,
+  CASE WHEN amount &gt;= 2000 THEN 'big'
+       WHEN amount &gt;= 1000 THEN 'medium'
+       ELSE 'small' END AS size
+FROM orders;</code></pre>
+<p>The first condition that fits wins, so go from the strictest to the loosest. If you wrote the 1,000 line first, no order would ever be called big.</p>
+
+<h2>A question inside a question</h2>
+<p>Which orders are above average? You need the average first, so put that query in brackets:</p>
+<pre><code>SELECT * FROM orders
+WHERE amount &gt; (SELECT AVG(amount) FROM orders);</code></pre>
+<p>The inner part gives 1,280, and the outer part returns orders 103 and 105. When a query like this confuses you, run the inner part alone and look at what it returns. That habit solves most problems with long queries too.</p>
+
+<h2>Dates are the part that changes</h2>
+<p>Almost everything above runs the same way in SQLite, PostgreSQL and MySQL. Dates don't. To group by month, SQLite uses <code>strftime('%Y-%m', order_date)</code>, PostgreSQL uses <code>date_trunc('month', order_date)</code>, and MySQL uses <code>DATE_FORMAT(order_date, '%Y-%m')</code>. If a date query fails after you copied it from the internet, check which database it was written for before you check anything else.</p>
+<p>One more date trap: <code>BETWEEN '2026-02-01' AND '2026-02-28'</code> misses most of the last day when the column also stores a time. The safer pattern is <code>&gt;= '2026-02-01' AND &lt; '2026-03-01'</code>.</p>
+
+<h2>Practice questions</h2>
+<p>Use the five orders above. The answers are below, so write yours first.</p>
+<ol>
+<li>How much did each city spend, highest first?</li>
+<li>Which customers have a name that ends in "a"?</li>
+<li>Which orders were placed in February 2026?</li>
+<li>What happens if you write <code>SELECT COUNT(*) FROM customers, orders</code>?</li>
+</ol>
+<p><b>Answers.</b> (1) Davao 4,000, then Cebu 2,400. (2) <code>WHERE name LIKE '%a'</code> gives Ana and Carla. (3) Orders 103 and 104. (4) You get 20, because without a join condition every one of the 4 customers is paired with every one of the 5 orders. If a total in your report is suddenly far too large, look for this first.</p>
+
+<h2>Building a longer query in steps</h2>
+<p>Nobody writes a twenty-line query in one go. Start with the table that has the thing you are counting, check it, and add one piece at a time. For the question "how much did each customer spend in February?", the steps look like this:</p>
+<ol>
+<li><code>SELECT * FROM orders</code> gives five rows. Good, that is all of them.</li>
+<li>Add the dates. Two rows are left, 103 and 104. You can check that with your eyes.</li>
+<li>Join to <code>customers</code>. Still two rows. If the number had grown, the join would be wrong.</li>
+<li>Now group and add up. Ben has 2,500 and Carla has 400.</li>
+</ol>
+<p>The habit in step three saves the most time. A join to a table where the key appears twice quietly doubles your totals, and the result looks perfectly reasonable. Count the rows before and after every join.</p>
+
+<h2>Give a step a name</h2>
+<p>When a query needs a result as an ingredient, <code>WITH</code> lets you name it first. It reads from top to bottom like a recipe:</p>
+<pre><code>WITH spent AS (
+  SELECT customer_id, SUM(amount) AS total
+  FROM orders
+  GROUP BY customer_id
+)
+SELECT c.name, s.total
+FROM spent s
+JOIN customers c ON c.id = s.customer_id
+WHERE s.total &gt;= 2000;</code></pre>
+<p>This returns Ana with 2,000 and Ben with 4,000. You could write it with <code>HAVING</code> too. The named version becomes much easier to read once there are three or four steps, and you can test each one alone.</p>
+
+<h2>Changing data without regret</h2>
+<p>Reading is safe. <code>UPDATE</code> and <code>DELETE</code> are not, and there is no undo button in most tools. Before you change anything, write the same condition as a <code>SELECT</code> and look at the rows it returns. If you see exactly the rows you meant, replace the first line:</p>
+<pre><code>SELECT * FROM orders WHERE id = 104;
+UPDATE orders SET amount = 450 WHERE id = 104;</code></pre>
+<p>In databases that support transactions, start with <code>BEGIN</code>, make the change, check it, and only then type <code>COMMIT</code>. If something looks wrong, <code>ROLLBACK</code> puts everything back.</p>
+
+<h2>What to learn next</h2>
+<p>When these feel comfortable, go in this order: more joins, including a table joined to itself, then window functions such as <code>ROW_NUMBER()</code> and running totals, then indexes, which explain why some queries are slow. You don't need any of them to be useful at work this week. Filtering, joining and grouping already answer most questions people bring to you.</p>
+
 <h2>Practice safely</h2>
 <p><a href="https://sqlplayground.useful-indeed.com">SQL Playground</a> runs a real SQL database inside your browser with sample tables, so you can try every query above, break things and reset — nothing is sent to a server and nothing you do can affect a real database.</p>
-<div class="cta"><img src="../logos/sqlplayground.svg" alt=""><div><b>SQL Playground</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://sqlplayground.useful-indeed.com">Open SQL Playground →</a></div><h2>More guides</h2><ul class="glist"><li><a href="focus-sessions-that-work.html"><b>Focus sessions that work: a simple system for deep work</b><span>How to use timed focus sessions and breaks to get meaningful work done, with tips on session length, distractions and planning. · 2 min read</span></a></li><li><a href="raffle-excel-vs-name-wheel.html"><b>Raffle in Excel or a name wheel: which is fairer?</b><span>How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice. · 3 min read</span></a></li><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 3 min read</span></a></li></ul>
+<div class="cta"><img src="../logos/sqlplayground.svg" alt=""><div><b>SQL Playground</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://sqlplayground.useful-indeed.com">Open SQL Playground →</a></div><h2>More guides</h2><ul class="glist"><li><a href="focus-sessions-that-work.html"><b>Focus sessions that work: a simple system for deep work</b><span>How to use timed focus sessions and breaks to get meaningful work done, with tips on session length, distractions and planning. · 9 min read</span></a></li><li><a href="raffle-excel-vs-name-wheel.html"><b>Raffle in Excel or a name wheel: which is fairer?</b><span>How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice. · 9 min read</span></a></li><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 9 min read</span></a></li></ul>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

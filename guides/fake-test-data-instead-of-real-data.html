@@ -102,7 +102,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 .glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
 .note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
 .glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why you should test with fake data, not real customer records", "description": "The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fake-test-data-instead-of-real-data.html", "image": "https://useful-indeed.com/og.png"}</script>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why you should test with fake data, not real customer records", "description": "The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fake-test-data-instead-of-real-data.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -110,7 +110,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 2 min read</div><h1>Why you should test with fake data, not real customer records</h1><p class="lead">The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Why you should test with fake data, not real customer records</h1><p class="lead">The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
 <aside class="note"><b>From the maker</b><p>I built the Random Data Generator for my own data engineering work: I needed big, realistic CSVs to test pipelines without touching anyone's real records.</p></aside>
 <p>When you're building a report, a database, or a data pipeline, you need data to test it with. The easiest option is often to copy a slice of real customer data. It's also one of the riskiest habits in software and data work. Here's why, and what to use instead.</p>
 
@@ -142,9 +142,90 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <h2>When you really must use real data</h2>
 <p>Sometimes a bug only happens with real records. If so, follow your organization's data policy, use the smallest sample that reproduces the problem, mask or remove names and contact details, keep it in an approved place, and delete it when you're done.</p>
 
+<h2>A story that happens every week</h2>
+<p>A small company is building a new delivery app. The developer asks for "some orders to test with", and somebody in operations exports last month's orders into a spreadsheet: 4,200 rows with names, mobile numbers and home addresses. The file goes into a chat group. From there it lands on three laptops, one personal phone and a shared folder. A freelancer downloads it, finishes the job, and leaves. Two years later nobody knows where the copies are.</p>
+<p>No one in this story was careless in a dramatic way. Each step was convenient. That is how most leaks begin, and it is why the answer has to be convenient as well. If a realistic fake file takes five minutes to make, people will use it. If the policy only says "don't", they will not.</p>
+
+<h2>Is it still personal data without the names?</h2>
+<p>Often, yes. Removing the name column feels safe, but a birthday, a barangay and a job title together can point to exactly one person. The same is true for a mobile number, an employee number, or a delivery address. If somebody who knows the person could recognise them from the row, treat it as personal data.</p>
+<p>There are three levels, and people mix up the words:</p>
+<ul>
+<li><b>Masked:</b> parts are hidden, for example <code>0917 *** **42</code>. Better than nothing, and the row still belongs to a real person.</li>
+<li><b>Pseudonymised:</b> names are replaced with codes, and somewhere a list exists that connects the two. It can be reversed.</li>
+<li><b>Synthetic:</b> the row never belonged to anybody. Nothing can be reversed, because there is nothing behind it.</li>
+</ul>
+<p>Only the last one can be passed around without worry.</p>
+
+<h2>Design the file before you make it</h2>
+<p>Take a sheet of paper and write one line for each column: name, type, rule, and what could go wrong. For a table of customers, it might look like this:</p>
+<ul>
+<li><code>customer_id</code>: number, never empty, never repeated. This is the key.</li>
+<li><code>full_name</code>: text, never empty. Include a few names with ñ, hyphens, apostrophes and more than 40 letters.</li>
+<li><code>email</code>: text, no duplicates, and about 3% missing.</li>
+<li><code>city</code>: from a list of ten cities, with more in Manila than in the others.</li>
+<li><code>signup_date</code>: between January 2023 and today. No future dates.</li>
+<li><code>credit_limit</code>: 0 to 100,000 in steps of 500, with many zeros.</li>
+</ul>
+<p>This sheet is worth keeping even after the test. It is the first honest description of what your system expects, and a new colleague will understand it in two minutes.</p>
+
+<h2>Make the boring parts realistic too</h2>
+<p>Evenly random data looks real from far away and behaves strangely up close. In real life, a few customers place most of the orders, some cities are much bigger than others, and nobody buys anything at 4 AM. If every customer in your test has exactly three orders, your "top customers" report will look fine and mean nothing.</p>
+<p>You can fake this simply. If a list of choices is picked at random, repeat the popular ones: <code>Manila, Manila, Manila, Cebu, Cebu, Davao</code>. About half of the rows will now say Manila. For amounts, mix two groups, for example many small orders between 200 and 1,500, and a few large ones up to 50,000.</p>
+
+<h2>Edge cases worth adding by hand</h2>
+<p>Ten special rows find more bugs than ten million ordinary ones. Add these to every test file:</p>
+<ol>
+<li>A name with one letter, and a name with sixty.</li>
+<li>Names such as O'Brien, Dela Peña and Anne-Marie.</li>
+<li>A person whose surname is <code>Null</code> or <code>Test</code>. They exist.</li>
+<li>An address with a comma, a quotation mark and a line break inside it. This breaks badly written CSV readers.</li>
+<li>A phone number that starts with 0. Spreadsheets love to remove that zero.</li>
+<li>The date February 29, 2024.</li>
+<li>An amount of 0, a negative amount, and one with many decimals.</li>
+<li>Two customers with the same name and different IDs.</li>
+<li>Text with an emoji or with letters from another alphabet.</li>
+<li>A row that is completely empty except for its ID.</li>
+</ol>
+
+<h2>Never send test messages to real people</h2>
+<p>Many companies have sent "TEST TEST 123" to thousands of customers. It happens when a test system holds real email addresses. With invented data you must still be careful, because an address such as <code>juan@gmail.com</code> may belong to someone.</p>
+<p>Use the domains that are reserved for this purpose: <code>example.com</code>, <code>example.org</code> and <code>example.net</code>. No one can receive mail there. For phone numbers, there is no such safe list in most countries, so switch off text messages completely in the test system and don't rely on the numbers being fake.</p>
+
+<h2>Several tables that fit together</h2>
+<p>If you test a database, the tables have to agree. Create the parents first, for example 500 customers with IDs from 1 to 500. Then create the children, for example 4,000 orders, where the customer number is a random number from 1 to 500. Every order now has a real owner, and some customers have none, which is exactly the situation you want to test.</p>
+<p>Check it with one query that looks for orders without a customer. If it returns zero rows, your data is consistent. Then break it on purpose. Add three orders with customer number 999 and see whether your system complains, hides them, or crashes.</p>
+
+<h2>Keep the recipe, not only the file</h2>
+<p>Write down the settings you used: columns, rules, number of rows, share of blanks. Then anybody can create the same kind of file again next month, with fresh rows. When a bug appears, save the small piece of data that caused it and add it to your special rows. After a year you will have a test file that knows all your old mistakes.</p>
+<p>Give the file an obvious name as well, such as <code>FAKE_customers_10k.csv</code>. Somebody will find it in a folder one day, and the name should answer their first question.</p>
+
+<h2>When fake data is not enough</h2>
+<p>Synthetic data can't tell you what your customers are really like. Don't use it for business decisions, for training a model that will judge real people, or as proof that a report is correct. Its job is to test the machine and not the market. Before a launch, one careful final check with real data, in a protected place and by a person who is allowed to see it, is still a good idea.</p>
+
+<h2>A short policy you can use</h2>
+<ul>
+<li>Test systems contain only invented data.</li>
+<li>If a real record is needed to find a bug, the data owner agrees in writing, and we use as few rows as possible.</li>
+<li>The copy has an end date, and one named person deletes it.</li>
+<li>No customer data in chat groups, tickets or screenshots.</li>
+</ul>
+<p>Four lines that people read are better than forty that they don't.</p>
+
+<h2>Before you share the file</h2>
+<p>Even invented data deserves a quick check, since a mistake here is copied into every test that follows. Open the file and answer these questions:</p>
+<ul>
+<li>Does the number of rows match what you asked for, without the heading?</li>
+<li>Is the key column really unique? Count the values and count the different values. The two numbers must be equal.</li>
+<li>Are blanks only in the columns where you allowed them?</li>
+<li>What are the smallest and largest dates and amounts? Sort each column once and look at both ends.</li>
+<li>Do letters such as ñ and é still look right after you save and open the file again? If not, the encoding is wrong. Choose UTF-8.</li>
+<li>Did the spreadsheet change anything by itself? Long numbers may turn into 1.23E+15, and codes such as 1-2 may turn into dates. Import these columns as text.</li>
+</ul>
+<p>Five minutes here can save a day of searching for a bug that lives in the test file and not in your program. And if you find a mistake, correct the recipe and create the file again. Repairing single cells by hand means that the next version will have the same problem.</p>
+
 <h2>Create a sample file</h2>
 <p>The <a href="https://randomdata.useful-indeed.com">Random Data Generator</a> builds realistic CSV files step by step, up to 10 million rows, with Unique, Required and Key rules and an option for clean or messy data. It runs entirely in your browser, so nothing is uploaded.</p>
-<div class="cta"><img src="../logos/randomdata.svg" alt=""><div><b>Random Data Generator</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://randomdata.useful-indeed.com">Open Random Data Generator →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 3 min read</span></a></li><li><a href="arrange-a-balanced-choir.html"><b>How to arrange a balanced choir lineup and seat plan</b><span>How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances. · 3 min read</span></a></li><li><a href="cafe-drinks-explained.html"><b>Latte, cappuccino or flat white? Café drinks explained</b><span>What&#x27;s actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering. · 3 min read</span></a></li></ul>
+<div class="cta"><img src="../logos/randomdata.svg" alt=""><div><b>Random Data Generator</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://randomdata.useful-indeed.com">Open Random Data Generator →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 9 min read</span></a></li><li><a href="arrange-a-balanced-choir.html"><b>How to arrange a balanced choir lineup and seat plan</b><span>How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances. · 9 min read</span></a></li><li><a href="cafe-drinks-explained.html"><b>Latte, cappuccino or flat white? Café drinks explained</b><span>What&#x27;s actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering. · 9 min read</span></a></li></ul>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

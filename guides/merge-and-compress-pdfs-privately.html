@@ -102,7 +102,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 .glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
 .note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
 .glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to merge, split and compress PDFs without uploading them", "description": "Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/merge-and-compress-pdfs-privately.html", "image": "https://useful-indeed.com/og.png"}</script>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to merge, split and compress PDFs without uploading them", "description": "Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/merge-and-compress-pdfs-privately.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -110,7 +110,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 2 min read</div><h1>How to merge, split and compress PDFs without uploading them</h1><p class="lead">Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.</p><p class="meta-line">By Sir Troy · December 2, 2026</p>
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to merge, split and compress PDFs without uploading them</h1><p class="lead">Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
 <aside class="note"><b>From the maker</b><p>myPDF exists because I didn't want to upload IDs and payslips to random converter sites. Everything happens on your own device, so the files never leave it.</p></aside>
 <p>Payslips, IDs, contracts, medical results, school records — the PDFs we need to merge or shrink are often the ones we least want to share. Yet most free online PDF tools work by uploading your file to their server, processing it there, and sending back the result. This guide explains the alternative and how to get good results.</p>
 
@@ -143,9 +143,83 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <h2>Signing and numbering</h2>
 <p>Adding page numbers helps when a document will be printed or discussed in a meeting. A drawn or image signature placed on a PDF is fine for many everyday forms, but legally binding contracts may need a proper digital signature — check what the receiving office accepts.</p>
 
+<h2>First, find out why the file is big</h2>
+<p>Two PDFs with ten pages each can be 90 KB and 60 MB. Before you compress, open the file and try to select a word with your mouse. That one test tells you which kind you have:</p>
+<ul>
+<li><b>You can select the text.</b> It is a real document. Its size comes from pictures, embedded fonts or a big logo repeated on every page. Compressing may save little.</li>
+<li><b>The cursor draws a box over the page.</b> It is a photo of a page. The whole thing is image data, so compression can make it many times smaller.</li>
+<li><b>You can select text, but the page looks like a scan.</b> Someone ran text recognition on it. Be careful with tools that turn pages into pictures, because the hidden text will be lost and searching will stop working.</li>
+</ul>
+<p>The numbers explain the difference. An A4 page scanned at 300 DPI is about 2,480 by 3,508 pixels. At 150 DPI it is 1,240 by 1,754, which is only a quarter of the pixels. On a phone or laptop screen you will hardly see a change.</p>
+
+<h2>Better scans make smaller files</h2>
+<p>The best compression happens before the PDF exists. If you are photographing documents with your phone, a little care saves a lot of trouble:</p>
+<ul>
+<li>Use the scan mode in your notes or files app and not the normal camera. It straightens the page, removes the table around it, and cleans the background.</li>
+<li>Choose black and white or greyscale for text. Colour is needed for IDs, stamps and signatures, and rarely for the rest.</li>
+<li>Stand by a window, with the light coming from the side. Shadows and yellow light turn into noise, and noise is expensive to store.</li>
+<li>Lay the paper on something dark and plain so that the edges are found correctly.</li>
+</ul>
+
+<h2>A real example: an application with a 2 MB limit</h2>
+<p>A job portal wants one PDF with your resume, diploma, transcript and two IDs, up to 2 MB. You have a Word file and six phone photos, and together they are 21 MB. This order works well:</p>
+<ol>
+<li>Turn the resume into a PDF directly from Word. Don't print and scan it. It will stay tiny and searchable.</li>
+<li>Put the six photos into one PDF, with the page size set to A4.</li>
+<li>Compress <i>only</i> the photo file. Start with the lightest setting and check the size.</li>
+<li>Merge the resume in front, then the compressed scans, in the order the portal lists them.</li>
+<li>Open the final file on your phone. Zoom in on the smallest text, such as the ID number and the grades. If you can read it, so can they.</li>
+</ol>
+<p>If you merge first and compress everything together, a tool that works on whole pages may turn your clean resume into a picture. Then the software that reads applications can no longer read it. Order matters more than settings.</p>
+
+<h2>How to check that nothing was uploaded</h2>
+<p>Any website can write "your files are safe". You can test it in one minute, and the test works on every tool, including ours:</p>
+<ol>
+<li>Open the page and wait until it has fully loaded.</li>
+<li>Turn on airplane mode, or switch off your Wi-Fi.</li>
+<li>Now add a file and run the tool.</li>
+</ol>
+<p>If it still works, the job is being done on your device, because there is no way for the file to leave. If it stops with an error, the tool needs a server. That is not always bad, since some tasks are too heavy for a browser, but you now know, and you can decide which files deserve that trust.</p>
+<p>One exception: a tool may download an extra part the first time you use a certain feature. Try the feature once with a harmless file while you are online, and then do the test.</p>
+
+<h2>What travels with the file</h2>
+<p>A PDF can carry more than the pages you see. Before you send one to a stranger, think about these:</p>
+<ul>
+<li><b>Document properties.</b> The author name, the original title and the program are often stored inside. A file named <code>Quotation_ClientB.pdf</code> can still have "Quotation Client A" as its title. In most readers, look under File, then Properties.</li>
+<li><b>Black boxes that hide nothing.</b> Drawing a black rectangle over an account number does not remove the number. Anyone can select the text under it and copy it. To truly remove it, delete the text in the original document and make a new PDF, or turn that page into an image after covering it.</li>
+<li><b>Comments and form fields.</b> Notes from a review stay in the file unless you delete them.</li>
+</ul>
+
+<h2>Passwords: what they do and don't do</h2>
+<p>A PDF can have two different locks. An <b>open password</b> encrypts the file, so nobody can read it without the password. This is real protection, as long as the password is long and you send it another way, for example by text message and not in the same email.</p>
+<p>A <b>permission lock</b> lets anyone open the file and asks programs not to print or copy. It is a polite request, and some programs ignore it. Use it to discourage casual copying, never to protect a secret.</p>
+
+<h2>Sending IDs safely</h2>
+<p>When an office asks for a copy of your ID, write the purpose across the copy before you send it, for example "For bank application at XYZ, December 2026". Place it so that it crosses the photo and the details without hiding them. If the copy leaks, it is much harder to reuse for something else. A watermark tool can put the same line on every page of a PDF in one step.</p>
+<p>Then send only what was asked for. If they need the front of one ID, don't send the folder with all of them.</p>
+
+<h2>Common problems and quick answers</h2>
+<ul>
+<li><b>The compressed file is bigger than the original.</b> It was already efficient. Keep the original.</li>
+<li><b>Pages are sideways after merging.</b> Rotate them in a page organizer and save, because rotating only the view in your reader does not change the file.</li>
+<li><b>The portal says the file is invalid.</b> It may have a password or permission lock. Remove it with your password and try again. Also check that the file name has no unusual symbols.</li>
+<li><b>Letters look wrong after converting.</b> The font was not embedded. Export again from the original program with fonts included, or choose a common font.</li>
+<li><b>The browser runs out of memory.</b> Close other tabs, or do a large job in two halves and merge the results.</li>
+</ul>
+
+<h2>Keep an original, always</h2>
+<p>Compression is a one-way street. The detail that was thrown away does not come back. Keep the full-size version in a folder named "originals" and work on a copy. In five years, somebody will ask for a clear print of that certificate, and the 200 KB version will not be enough.</p>
+
+<h2>Page size, margins and printing</h2>
+<p>Mixed page sizes are a common surprise after merging. A photo becomes a page as large as a poster, the next one is Letter, and the certificate is A4. On a screen nobody cares, but a printer will cut or shrink some of them. Before you merge, decide on one size. Offices in the Philippines often use A4, and some still ask for Letter or for the longer "folio" size of 8.5 by 13 inches. When you turn images into a PDF, choose that size and a small margin, because most printers can't print right up to the edge.</p>
+<p>Then look at the page count. If the instructions say "maximum of five pages" and you have six, combine the front and the back of an ID on one page instead of making the letters smaller.</p>
+
+<h2>Working on a phone</h2>
+<p>You can do all of this in a phone browser. Save the scans to the Files app and not only to your photos, since they are easier to find and to name there. Work with fewer pages at once, because phones have less memory than laptops. When you are done, open the finished file from your downloads folder and not from the preview, attach <i>that</i> one, and delete the scans of your IDs from the photo gallery. Many people protect the PDF carefully and leave the pictures in an album that is copied to three other devices.</p>
+
 <h2>Try it</h2>
 <p><a href="https://mypdf.useful-indeed.com">myPDF</a> merges, splits, compresses, numbers and signs PDFs, and converts between PDF and Office formats, all inside your browser. Your files stay on your device.</p>
-<div class="cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF →</a></div><h2>More guides</h2><ul class="glist"><li><a href="test-your-microphone-before-a-call.html"><b>How to test your microphone before an important call</b><span>A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes. · 2 min read</span></a></li><li><a href="practice-with-a-metronome.html"><b>How to practice with a metronome (and actually get better)</b><span>A practical metronome routine for musicians and singers: finding your starting tempo, slow practice, speed building and subdivisions. · 2 min read</span></a></li><li><a href="run-a-fair-online-raffle.html"><b>How to run a fair online raffle or giveaway</b><span>Practical steps for a transparent raffle: clean entry lists, true randomness, live draws and keeping a record people can trust. · 2 min read</span></a></li></ul>
+<div class="cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF →</a></div><h2>More guides</h2><ul class="glist"><li><a href="test-your-microphone-before-a-call.html"><b>How to test your microphone before an important call</b><span>A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes. · 9 min read</span></a></li><li><a href="practice-with-a-metronome.html"><b>How to practice with a metronome (and actually get better)</b><span>A practical metronome routine for musicians and singers: finding your starting tempo, slow practice, speed building and subdivisions. · 9 min read</span></a></li><li><a href="run-a-fair-online-raffle.html"><b>How to run a fair online raffle or giveaway</b><span>Practical steps for a transparent raffle: clean entry lists, true randomness, live draws and keeping a record people can trust. · 9 min read</span></a></li></ul>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

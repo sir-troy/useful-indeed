@@ -102,7 +102,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 .glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
 .note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
 .glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Raffle in Excel or a name wheel: which is fairer?", "description": "How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/raffle-excel-vs-name-wheel.html", "image": "https://useful-indeed.com/og.png"}</script>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Raffle in Excel or a name wheel: which is fairer?", "description": "How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/raffle-excel-vs-name-wheel.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -110,7 +110,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 3 min read</div><h1>Raffle in Excel or a name wheel: which is fairer?</h1><p class="lead">How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Raffle in Excel or a name wheel: which is fairer?</h1><p class="lead">How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
 <aside class="note"><b>From the maker</b><p>I made FairSpin because spreadsheet raffles can look suspicious even when they are fair. One big, visible spin settles that.</p></aside>
 <p>Two of the most common ways to pick a raffle winner today are a spreadsheet formula and an online name wheel. Both can be perfectly fair. Both can also <i>look</i> unfair if you don't know their quirks. Here's how each one works and how to avoid the classic mistakes.</p>
 
@@ -156,9 +156,66 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>Many organizers do both: they clean and count the list in a spreadsheet, then run the live draw on a wheel and save a screen recording.</p>
 
+<h2>The spreadsheet draw, click by click</h2>
+<p>Here is the whole thing for 150 people and 5 prizes, in a way that you can do in front of an audience without a surprise.</p>
+<ol>
+<li>Put the names in column A, starting in A2, with a heading in A1. Give each person a fixed number in column B, from 1 to 150. The number never changes, so anybody can find themselves later.</li>
+<li>In C2, type <code>=RAND()</code> and fill it down to the last name. Check that the last row has a value.</li>
+<li>Say aloud: "I will freeze the numbers now." Select column C, copy, and paste as values only.</li>
+<li>Select all three columns, including the headings, and sort by column C, from smallest to largest.</li>
+<li>Rows 2 to 6 are the winners, in order. Row 7 is the first reserve.</li>
+<li>Save the file with the date and time in its name, and make a PDF copy.</li>
+</ol>
+<p>The order of steps 3 and 4 is what matters. If you sort first, Excel calculates new random numbers straight after sorting. The names on top are still a fair result, but the numbers beside them are no longer in order, and it looks as if you moved something.</p>
+
+<h2>One formula in newer versions</h2>
+<p>If you have Microsoft 365 or a recent Excel, one cell can shuffle the whole list:</p>
+<pre><code>=TAKE(SORTBY(A2:A151, RANDARRAY(150)), 5)</code></pre>
+<p>This gives five different names, never the same one twice. In Google Sheets, a similar result comes from:</p>
+<pre><code>=ARRAY_CONSTRAIN(SORT(A2:A151, RANDARRAY(150), TRUE), 5, 1)</code></pre>
+<p>In Sheets you can also right-click a selected range and choose <b>Randomize range</b>. It shuffles once and does not recalculate, which makes it the calmest option for a live draw. The formulas above still change with every edit, so copy the result as values immediately.</p>
+
+<h2>Why drawing numbers can pick someone twice</h2>
+<p>Many people use <code>=RANDBETWEEN(1,150)</code> in five cells and hope for the best. Each cell knows nothing about the others. For 5 numbers out of 150, the chance that at least two are the same is about 6.5%. For 10 numbers, it is about 26%, so one draw in four has a duplicate. It is not a bug. It is the same effect as two people in a small class sharing a birthday.</p>
+<p>Sorting by a random number avoids this completely, because each name exists only once in the list.</p>
+
+<h2>Weighted entries without mistakes</h2>
+<p>Suppose every ₱500 of purchases gives one entry. Ana has three entries, and Ben has one. In a wheel, type Ana three times. In a spreadsheet, give her three rows. Both are correct, and both are easy to explain.</p>
+<p>What you should not do is multiply. A formula such as <code>=RAND()*3</code> for Ana looks reasonable, and it is wrong. When you choose the highest number, she wins about 83% of the time against Ben, and not the 75% that three entries out of four should give her. If you want weights, use rows.</p>
+<p>Then decide what happens after Ana wins the first prize. Do her other two entries stay in? If each person can win once, delete all her rows and not only the one that was drawn. On a wheel, remove the name completely. This is the most common mistake in raffles with several prizes, and the audience notices it before you do.</p>
+
+<h2>Is the randomness good enough?</h2>
+<p>Computers use two kinds. <b>Ordinary random numbers</b>, such as those behind <code>RAND</code>, are made by a formula. They are evenly spread and perfectly fine for a raffle among friends. In theory, somebody who knew the exact state of the formula could predict the next value.</p>
+<p><b>Cryptographic random numbers</b> are designed so that nobody can predict them, even with a lot of knowledge. Browsers have had them for years, because passwords and secure connections need them. For a prize of a rice cooker, both are fair. For a car, or for a public promo, use the second kind, because then you can answer the question "could anybody have known?" with a simple no.</p>
+<p>There is a quieter problem in badly written tools. If a program takes a large random number and squeezes it into 150 places carelessly, a few places come up slightly more often. The difference is tiny, and it is still nice when a tool states that its selection is unbiased.</p>
+
+<h2>How to test any wheel yourself</h2>
+<p>You don't have to believe a website, including ours. Put in four names and spin many times, or use a button that spins quickly. After 40 spins, each name should have come up about 10 times. "About" is the important word. Results such as 13, 7, 11 and 9 are completely normal. Something like 22, 6, 6 and 6 deserves a second test.</p>
+<p>Also look at the wheel itself. Are all the slices the same size? Does the pointer agree with the name that is announced? And does closing and opening the page give you a different first winner? A tool that always starts with the same result is not random.</p>
+
+<h2>Which one for your event?</h2>
+<ul>
+<li><b>Christmas party, 80 people, 20 small prizes.</b> A wheel for the three big ones. For the rest, one full random order on the screen. Twenty spins take longer than you think.</li>
+<li><b>Class recitation.</b> A wheel that removes each name, so that everybody gets a turn before anybody goes twice.</li>
+<li><b>Store promo with receipts.</b> A spreadsheet for the entries, because you have to keep records, and a live draw at the end. Check the permit rules first.</li>
+<li><b>Choosing who speaks first in a meeting.</b> Anything at all. A coin is fine.</li>
+<li><b>Selecting people for something serious,</b> such as an audit sample or a scholarship. A spreadsheet with frozen numbers, two witnesses, and a written procedure that you agreed on before the list was final.</li>
+</ul>
+
+<h2>The mistakes that people see</h2>
+<p>From the audience's side, these are the moments when trust breaks. The host pastes the list while the screen share is off. A name appears, and the host spins again "because that person is not here". The total on the wheel is not the total that was announced. The spreadsheet has hidden rows, and somebody notices that the row numbers jump from 41 to 58.</p>
+<p>None of these mean cheating, and all of them look like it. You avoid every one by doing three things: keep the screen shared from the first click, say each step before you do it, and never touch the keyboard between the spin and the announcement.</p>
+
+<h2>Keep this for your records</h2>
+<p>One small folder is enough: the cleaned list, the frozen spreadsheet or a picture of the final wheel, the recording, the rules as they were posted, and the names of the winners with the date they received the prize. Keep it until the last prize has been claimed and nobody has questions. Then delete the personal details.</p>
+
+<h2>The odds, in one line</h2>
+<p>If somebody asks about their chance, divide their entries by all entries, and multiply by the number of prizes. One entry among 150 with 5 prizes is about 3.3%. It is exact when each person has one entry and can win once, and it is close enough for everything else. Say it before the draw. People accept a loss more easily when they knew from the start that 145 others would lose as well.</p>
+<p>If the numbers are on the screen while you say them, even better. A visible total, a visible number of prizes and a visible draw leave very little room for a rumour.</p>
+
 <h2>Try a fair wheel</h2>
 <p><a href="https://fairspin.useful-indeed.com">FairSpin</a> lets you paste names straight from a spreadsheet, spins a big 3D wheel that's easy to see on a projector, and has a fair mode that picks everyone once before anyone repeats. Names stay on your device.</p>
-<div class="cta"><img src="../logos/fairspin.svg" alt=""><div><b>FairSpin</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://fairspin.useful-indeed.com">Open FairSpin →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 3 min read</span></a></li><li><a href="suit-and-tie-colors.html"><b>Suit and tie colors: how to choose a combination that works</b><span>Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work. · 3 min read</span></a></li><li><a href="test-your-keyboard-ghosting-chatter.html"><b>How to test a keyboard: dead keys, ghosting and key chatter</b><span>A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first. · 9 min read</span></a></li></ul>
+<div class="cta"><img src="../logos/fairspin.svg" alt=""><div><b>FairSpin</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://fairspin.useful-indeed.com">Open FairSpin →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 9 min read</span></a></li><li><a href="suit-and-tie-colors.html"><b>Suit and tie colors: how to choose a combination that works</b><span>Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work. · 9 min read</span></a></li><li><a href="test-your-keyboard-ghosting-chatter.html"><b>How to test a keyboard: dead keys, ghosting and key chatter</b><span>A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first. · 9 min read</span></a></li></ul>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

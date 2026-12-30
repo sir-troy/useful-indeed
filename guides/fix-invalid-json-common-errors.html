@@ -102,7 +102,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 .glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
 .note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
 .glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
-</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Invalid JSON? The 8 most common errors and how to fix them", "description": "Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fix-invalid-json-common-errors.html", "image": "https://useful-indeed.com/og.png"}</script>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Invalid JSON? The 8 most common errors and how to fix them", "description": "Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fix-invalid-json-common-errors.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -110,7 +110,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
 <main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 3 min read</div><h1>Invalid JSON? The 8 most common errors and how to fix them</h1><p class="lead">Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
+<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Invalid JSON? The 8 most common errors and how to fix them</h1><p class="lead">Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
 <aside class="note"><b>From the maker</b><p>Most of my own JSON errors were a single trailing comma in a long file. I built the Code Formatter to point at the exact line and column instead of making me hunt.</p></aside>
 <p>JSON is everywhere: API responses, config files, exported data, app settings. It's also strict. One misplaced character and the whole file is rejected, often with an error message that's hard to read. The good news is that almost every JSON error comes from a short list of mistakes.</p>
 
@@ -148,9 +148,98 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Be careful with sensitive data. Pasting tokens, passwords or customer records into random online tools sends them to someone else's server.</li>
 </ul>
 
+<h2>One broken file, repaired step by step</h2>
+<p>Here is a small settings file with five mistakes. Try to find them before you read on.</p>
+<pre><code>{
+  "app": "Orders",
+  'version': "2.1",
+  "limits": { "daily": 0500, "monthly": 9000, }
+  "admins": ["ana", "ben"],
+  "debug": True
+}</code></pre>
+<p>A strict parser never tells you about all five. It stops at the first one, you fix it, and it shows you the next. This is what the conversation looks like:</p>
+<ol>
+<li>It complains about line 3. The key <code>'version'</code> uses single quotes. Change them to double quotes.</li>
+<li>Next is line 4. The number <code>0500</code> has a zero in front, and JSON does not allow that. Write <code>500</code>. If it is a code and not an amount, write it as text: <code>"0500"</code>.</li>
+<li>Line 4 again. There is a comma after <code>9000</code> with nothing behind it. Remove it.</li>
+<li>Now it points at line 5, although line 5 is fine. The comma is missing at the <i>end of line 4</i>.</li>
+<li>Finally line 6. <code>True</code> is how Python writes it. JSON wants <code>true</code>, in small letters.</li>
+</ol>
+<p>Five errors, five rounds. It feels slow, but it is quicker than staring at the whole file. Fix the first message only, run the check again, and don't try to be clever about the rest.</p>
+
+<h2>What common messages mean</h2>
+<p>The words depend on the program, and the meaning is nearly always one of these:</p>
+<ul>
+<li><b>Unexpected token ' in JSON.</b> Single quotes where double ones should be.</li>
+<li><b>Unexpected token } or ].</b> There is a comma just before it.</li>
+<li><b>Unexpected string.</b> A comma is missing between two items.</li>
+<li><b>Unexpected end of JSON input.</b> The file stops too early. A bracket was never closed, or the download was cut off, or the text is completely empty.</li>
+<li><b>Unexpected token &lt; at position 0.</b> This is not JSON at all. The server sent you a web page, usually an error page or a login page. Look at the address and the status code and not at the brackets.</li>
+<li><b>Unexpected non-whitespace character after JSON.</b> There are two complete values, one after the other. You may be reading a log file with one object per line.</li>
+<li><b>Expecting property name enclosed in double quotes.</b> Python's way of saying single quotes, a missing quote, or a trailing comma.</li>
+<li><b>Extra data.</b> Python's version of two values in one file.</li>
+</ul>
+
+<h2>Problems you can't see</h2>
+<p>Sometimes the line looks perfect, and the parser still refuses it. Three invisible characters cause most of these cases:</p>
+<ul>
+<li><b>Curly quotes.</b> Word processors, chat apps and some websites change <code>"</code> into <code>“</code> and <code>”</code>. They look nearly the same on a screen and mean nothing to a parser. Never edit JSON in a word processor.</li>
+<li><b>Special spaces.</b> Text copied from a web page may contain a non-breaking space. Delete the empty area and type a normal space.</li>
+<li><b>A byte order mark.</b> Some Windows programs put an invisible mark at the very beginning of a file. If the error is at position 0 and the first character looks right, save the file again as "UTF-8" and not "UTF-8 with BOM".</li>
+</ul>
+
+<h2>Valid JSON can still be wrong</h2>
+<p>A validator checks grammar and not meaning. All of these pass, and all of them cause trouble later:</p>
+<ul>
+<li><b>Numbers as text.</b> <code>"price": "499"</code> is valid. Add two such prices in JavaScript and you get <code>499499</code>.</li>
+<li><b>Very long numbers.</b> Many programs lose accuracy above 9,007,199,254,740,991. Order numbers and social media IDs can be longer than that, so send them as text.</li>
+<li><b>The same key twice.</b> <code>{"a": 1, "a": 2}</code> is accepted by most parsers, and the last one usually wins, without any warning.</li>
+<li><b>Money with decimals.</b> <code>0.1 + 0.2</code> is not exactly <code>0.3</code> in most languages. Many systems send amounts in centavos, as whole numbers.</li>
+<li><b>Dates without a zone.</b> <code>"2026-12-31T09:00"</code> is nine o'clock somewhere. Add the zone, for example <code>+08:00</code> or <code>Z</code>.</li>
+<li><b>Empty in three ways.</b> A missing key, <code>null</code> and <code>""</code> are three different things. Agree on which one means "we don't know".</li>
+</ul>
+<p>If a file must follow fixed rules, a <b>JSON Schema</b> can check them: which keys are required, which are numbers, and which values are allowed. It is worth learning once more than two people edit the same file.</p>
+
+<h2>Finding one error in ten thousand lines</h2>
+<p>When the message gives no useful position, cut the problem in half. Copy the file. Remove the second half of the list, close the brackets, and check. If the first half is valid, the mistake is in the part that you removed. Take that part and halve it again. Ten thousand lines need about fourteen rounds, and each one takes a few seconds.</p>
+<p>If the data came from another program, look for the row that is different from the others: a name with a quotation mark, an address with a line break, or an empty amount. The program that wrote the file probably glued pieces of text together, and it broke on the first unusual customer.</p>
+
+<h2>Never build JSON by hand in code</h2>
+<p>That brings us to the real cure. If you write JSON with text pieces such as <code>'{"name": "' + name + '"}'</code>, it works until somebody is called <code>Jo "JJ" Cruz</code>. Every language has a function that does it properly:</p>
+<ul>
+<li>JavaScript: <code>JSON.stringify(data, null, 2)</code></li>
+<li>Python: <code>json.dumps(data, ensure_ascii=False, indent=2)</code></li>
+<li>PHP: <code>json_encode($data, JSON_PRETTY_PRINT)</code></li>
+<li>Command line: <code>jq . file.json</code> formats a file and reports errors.</li>
+</ul>
+<p>These functions put the quotes, commas and backslashes in the right place each time. One line of code replaces the entire list of mistakes above.</p>
+
+<h2>Relatives that look like JSON</h2>
+<ul>
+<li><b>JSONC</b> allows comments and is used by some editors for their settings. Remove the comments before you send the file anywhere else.</li>
+<li><b>JSON5</b> is more relaxed. Single quotes, trailing commas and keys without quotes are all fine there.</li>
+<li><b>JSON Lines</b> has one complete object on each line and no outer brackets. It is common in logs and large exports. Check the lines one at a time.</li>
+<li><b>A Python dictionary</b> that was printed looks very similar, with single quotes, <code>True</code> and <code>None</code>. Print it with <code>json.dumps</code> instead.</li>
+</ul>
+<p>If a file "should" be valid and fails on the first comment, you probably have one of these, and nothing is broken. You only need the right reader.</p>
+
+<h2>A checklist to keep beside you</h2>
+<ol>
+<li>Format the file first.</li>
+<li>Fix only the first error, then check again.</li>
+<li>Look one line above the reported place.</li>
+<li>If the first character is <code>&lt;</code>, it is a web page.</li>
+<li>If the last line is the problem, count your brackets.</li>
+<li>If the line looks perfect, delete it and type it again.</li>
+<li>Take out passwords and tokens before you share the file with anybody.</li>
+</ol>
+
+<h2>When it is valid here and invalid there</h2>
+<p>Sometimes your editor says the file is fine, and the server says it isn't. First check that both are reading the same thing. The server may still have the old version, or the text may have been changed on the way. JSON inside a shell command is a typical case, because the shell removes quotes before the program sees them. Put the JSON in a file and send the file instead. In the same way, JSON stored inside another JSON value needs its quotes escaped, and that is a job for a function and never for your fingers.</p>
+
 <h2>Format and validate privately</h2>
 <p><a href="https://codeformatter.useful-indeed.com">Code Formatter</a> formats, minifies and validates JSON and 45 other languages, and points to the exact line and column of an error. Everything runs in your browser, so your code and data never leave your device.</p>
-<div class="cta"><img src="../logos/codeformatter.svg" alt=""><div><b>Code Formatter</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://codeformatter.useful-indeed.com">Open Code Formatter →</a></div><h2>More guides</h2><ul class="glist"><li><a href="fake-test-data-instead-of-real-data.html"><b>Why you should test with fake data, not real customer records</b><span>The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file. · 2 min read</span></a></li><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 3 min read</span></a></li><li><a href="arrange-a-balanced-choir.html"><b>How to arrange a balanced choir lineup and seat plan</b><span>How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances. · 3 min read</span></a></li></ul>
+<div class="cta"><img src="../logos/codeformatter.svg" alt=""><div><b>Code Formatter</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://codeformatter.useful-indeed.com">Open Code Formatter →</a></div><h2>More guides</h2><ul class="glist"><li><a href="fake-test-data-instead-of-real-data.html"><b>Why you should test with fake data, not real customer records</b><span>The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file. · 9 min read</span></a></li><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 9 min read</span></a></li><li><a href="arrange-a-balanced-choir.html"><b>How to arrange a balanced choir lineup and seat plan</b><span>How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances. · 9 min read</span></a></li></ul>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

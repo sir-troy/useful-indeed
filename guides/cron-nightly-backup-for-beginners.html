@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cron for beginners: set up a nightly backup that you can trust · useful-indeed</title>
+<meta name="description" content="A complete first cron job, step by step: write the script, test it by hand, schedule it, keep only the last two weeks, find out when it fails, and practise the restore.">
+<link rel="canonical" href="https://useful-indeed.com/guides/cron-nightly-backup-for-beginners.html">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="Cron for beginners: set up a nightly backup that you can trust · useful-indeed">
+<meta property="og:description" content="A complete first cron job, step by step: write the script, test it by hand, schedule it, keep only the last two weeks, find out when it fails, and practise the restore.">
+<meta property="og:url" content="https://useful-indeed.com/guides/cron-nightly-backup-for-beginners.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="icon" type="image/svg+xml" href="../logos/useful-indeed.svg">
+<link rel="apple-touch-icon" href="../logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600;700&display=block" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=block">
+<link rel="stylesheet" href="../useful-indeed/footer.css">
+<script src="../version-log.js"></script>
+<style>
+:root{--bg:#f1ebdd;--fg:#17140f;--muted:#6d6555;--acc:#17140f;--accfg:#f1ebdd;--card:#fffdf7;--line:#cfc5ad;--font:'Hanken Grotesk',system-ui,sans-serif;--head:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+/* scrollbar: paper track, ink thumb, highlighter yellow while dragging */
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:#e8e0cd;border-left:1px solid #cfc5ad}
+::-webkit-scrollbar-thumb{background:#17140f;border:4px solid #e8e0cd;border-radius:99px;min-height:48px}
+::-webkit-scrollbar-thumb:hover{background:#3a342a}
+::-webkit-scrollbar-thumb:active{background:#17140f;border-color:#ffd23f}
+::-webkit-scrollbar-corner{background:#e8e0cd}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:#17140f #e8e0cd}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:400;font-size:19px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;font-size:14px}
+nav.links a{text-decoration:none;padding:6px 10px;border-radius:99px;color:var(--muted)}
+nav.links a:hover{color:var(--fg);background:var(--card)}
+nav.links a[aria-current]{color:var(--accfg);background:var(--acc)}
+main{padding:46px 0 30px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(34px,7vw,52px);line-height:1.08;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:640px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(22px,4.5vw,28px);line-height:1.2;margin:40px 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:16px 0}
+.why{display:grid;gap:12px}
+.why .card b{display:block;font-family:var(--head);font-weight:400;font-size:20px;line-height:1.25;margin-bottom:4px}
+.why .card p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--muted);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted)}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;margin-top:8px}
+.btn:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+.cf label{display:block;font-size:14px;font-weight:600;margin:0 0 14px}
+.cf input,.cf select,.cf textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.cf textarea{resize:vertical;min-height:130px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cf-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cf .btn{border:0;cursor:pointer;font:inherit;font-weight:700;margin-top:0}
+.cf .btn:disabled{opacity:.6;cursor:wait}
+.cf-status{font-size:14px}.cf-status.ok{color:var(--acc);font-weight:600}.cf-status.err{color:#e5484d;font-weight:600}
+@media (max-width:560px){.cf-row{grid-template-columns:1fr}}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0}
+.tools a{display:flex;gap:10px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tools img{width:36px;height:36px;border-radius:9px;flex:none}
+.tools b{display:block;font-size:15px;line-height:1.2}
+.tools span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px} main{padding-top:32px} nav.links{width:100%} nav.links a{padding:6px 9px}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-4427223480429053">
+<style>
+.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
+.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
+.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
+.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cron for beginners: set up a nightly backup that you can trust", "description": "A complete first cron job, step by step: write the script, test it by hand, schedule it, keep only the last two weeks, find out when it fails, and practise the restore.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/cron-nightly-backup-for-beginners.html", "image": "https://useful-indeed.com/og.png"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
+  <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>Cron for beginners: set up a nightly backup that you can trust</h1><p class="lead">A complete first cron job, step by step: write the script, test it by hand, schedule it, keep only the last two weeks, find out when it fails, and practise the restore.</p><p class="meta-line">By Sir Troy · December 31, 2026</p>
+<aside class="note"><b>From the maker</b><p>My first cron backup ran every night for two months and saved an empty file each time. Every step in this guide is there because of that.</p></aside>
+<p>Everybody agrees that backups are important, and most people make one on the day after they needed it. A computer is better at this, since it doesn't forget and it doesn't mind waking up at half past two. On Linux and macOS, the tool that starts things at a certain time is called cron, and it has done this job for decades.</p>
+<p>In this guide you build one real backup, from nothing to finished. You need a Linux server or a Linux computer that is switched on at night, and a terminal. If you want to understand the five stars in more detail, read <a href="cron-expressions-explained.html">Cron expressions explained</a> afterwards. For today you only need one line.</p>
+<h2>Decide three things first</h2>
+<ul>
+<li><b>What</b> would hurt to lose? Be specific. "My website" usually means a folder with files and a database. "My work" may be one folder with documents.</li>
+<li><b>Where</b> will the copy live? A second folder on the same disk protects you from your own mistakes. It does not protect you from a broken disk or a stolen laptop. In the end, you want one copy in another place.</li>
+<li><b>How much</b> can you afford to lose? If one day of work is acceptable, a nightly backup is enough. If it isn't, you need one every hour, or something more serious than this guide.</li>
+</ul>
+<p>In the examples, we save the folder <code>/home/ana/projects</code> into <code>/home/ana/backups</code>. Change these two paths to your own.</p>
+<h2>Step 1: Write a small script</h2>
+<p>Don't put a long command directly into cron. Put it in a script, which you can read, test and improve. Create a file called <code>backup.sh</code> in your home folder:</p>
+<pre><code>#!/bin/bash
+set -euo pipefail
+SOURCE="/home/ana/projects"
+TARGET="/home/ana/backups"
+STAMP=$(date +%Y-%m-%d_%H%M)
+FILE="$TARGET/projects_$STAMP.tar.gz"
+mkdir -p "$TARGET"
+echo "[$(date)] start"
+tar -czf "$FILE" -C "$SOURCE" .
+echo "[$(date)] done: $(du -h "$FILE" | cut -f1)"</code></pre>
+<p>Line by line, this is what it does. The second line tells the script to stop at the first problem and not to continue as if nothing had happened. <code>STAMP</code> holds the date and time, so that every file gets its own name. <code>tar</code> packs the folder into one compressed file. The two <code>echo</code> lines write a small diary, and the last one also shows the size, which will be useful later.</p>
+<h2>Step 2: Run it by hand</h2>
+<p>Make the script executable, and start it yourself:</p>
+<pre><code>chmod +x /home/ana/backup.sh
+/home/ana/backup.sh
+ls -lh /home/ana/backups</code></pre>
+<p>You should see one file with today's date and a believable size. If your folder has 300 MB and the backup has 45 bytes, stop here and find out why. This is the moment that I skipped.</p>
+<p>Then look inside, without unpacking anything:</p>
+<pre><code>tar -tzf /home/ana/backups/projects_*.tar.gz | head</code></pre>
+<p>You should recognise your own files. If you already have more than one backup, write the full name of one file and don't use the star.</p>
+<h2>Step 3: Give it a time</h2>
+<p>Open your list of jobs with <code>crontab -e</code>. If it asks you to choose an editor, take nano, because it shows its commands at the bottom of the screen. Add this at the end of the file:</p>
+<pre><code>30 2 * * * /home/ana/backup.sh &gt;&gt; /home/ana/backup.log 2&gt;&amp;1</code></pre>
+<p>Read it from the left: at minute 30, of hour 2, on every day, of every month, on every weekday. So every night at 2:30. The part after the script sends its diary, and any error message, into a file called <code>backup.log</code>.</p>
+<p>Save, close, and check with <code>crontab -l</code> that the line is really there.</p>
+<h2>Step 4: Don't wait until tomorrow</h2>
+<p>A script that works in your terminal can still fail in cron, because cron starts it with fewer settings. So test it in cron today. Look at the clock, and change the line for a moment to a time three minutes from now. If it is 15:42, write <code>45 15 * * *</code>. Save it, wait, and then read the log:</p>
+<pre><code>cat /home/ana/backup.log</code></pre>
+<p>If you see "start" and "done", change the time back to 2:30. If the log is empty, or if it says that a command was not found, the usual reason is a missing full path. In this script, all folders have full paths already, and that is why they look so long.</p>
+<h2>Step 5: Check the time zone</h2>
+<p>Type <code>date</code>. If the answer ends with UTC, your server lives eight hours behind the Philippines, and 2:30 there is 10:30 in the morning in Manila, in the middle of your working day. You can choose another hour. For 2:30 AM in Manila, a server on UTC needs <code>30 18 * * *</code>. Write a comment above the line, so that nobody "corrects" it next year:</p>
+<pre><code># 02:30 Manila = 18:30 UTC (this server runs on UTC)
+30 18 * * * /home/ana/backup.sh &gt;&gt; /home/ana/backup.log 2&gt;&amp;1</code></pre>
+<h2>Step 6: Delete old backups, carefully</h2>
+<p>If you keep every backup, the disk will be full one day, and a full disk breaks much more than the backup. Two weeks are enough for most small projects. Add this at the end of the script:</p>
+<pre><code>find "$TARGET" -name "projects_*.tar.gz" -mtime +14 -print</code></pre>
+<p>This version only <i>prints</i> the files that are older than fourteen days. Let it run like this for a while and look at the list. When you are sure that it names the right files, replace <code>-print</code> with <code>-delete</code>.</p>
+<p>Notice that this line comes after the new backup. Because the script stops at the first error, old files are never removed on a night when the new one failed. The order is a safety belt.</p>
+<h2>Step 7: Find out when it fails</h2>
+<p>This is the step that almost everybody leaves out. A backup can stop working in March, and you find out in August. You need something that complains when there is <i>no</i> news.</p>
+<p>The simple way is a second small script, <code>check.sh</code>, that runs in the morning:</p>
+<pre><code>#!/bin/bash
+NEW=$(find /home/ana/backups -name "projects_*.tar.gz" -mmin -1560 -size +100k | wc -l)
+if [ "$NEW" -eq 0 ]; then
+  echo "No good backup in the last 26 hours" &gt;&gt; /home/ana/BACKUP-PROBLEM.txt
+fi</code></pre>
+<p>It looks for a file that is newer than 26 hours and larger than 100 KB. If there is none, it writes a note in a place where you will see it. Change 100 KB to about half of your normal size. If your server can send email or a chat message, put that command in place of the note.</p>
+<p>There are also free services that expect a small signal from your script each night, and write to you when it doesn't arrive. They have one advantage: they still work when your whole server is down.</p>
+<h2>Step 8: Send a copy somewhere else</h2>
+<p>A copy on the same disk is only half a backup. If you have a second computer, or a server that you can reach with SSH keys, one more line at the end of the script is enough:</p>
+<pre><code>rsync -a "$TARGET/" ana@second-server:/home/ana/backups/</code></pre>
+<p>Test the connection by hand first, because cron cannot type a password for you. If you use cloud storage, use the tool of that provider, and encrypt files that contain private information before they leave your machine.</p>
+<p>A good rule to remember is 3-2-1: three copies, on two different kinds of storage, with one of them in another place.</p>
+<h2>Step 9: Practise the restore</h2>
+<p>A backup that you have never restored is a hope and not a backup. Do this today, while nothing is on fire:</p>
+<pre><code>mkdir /home/ana/restore-test
+tar -xzf /home/ana/backups/projects_2027-01-15_0230.tar.gz \
+    -C /home/ana/restore-test
+ls /home/ana/restore-test</code></pre>
+<p>Use the name of one of your own files. Open two or three documents and see whether they are complete. Write these commands into a text file and keep it next to the backups. When you need it one day, you will be nervous, and you will be glad that you don't have to think.</p>
+<p>Then put a reminder in your calendar and repeat the test every three months.</p>
+<h2>What about a database?</h2>
+<p>Don't copy the files of a running database. They change while you copy them, and the result may be broken. Ask the database for an export first, and pack that. For PostgreSQL, this line goes before <code>tar</code>:</p>
+<pre><code>pg_dump mydb &gt; "$SOURCE/mydb.sql"</code></pre>
+<p>For MySQL or MariaDB, the command is <code>mysqldump</code>. Both may ask for a password, which cron can't answer, so use the password file that each database supports and make it readable only for you. For SQLite, use its own <code>.backup</code> command.</p>
+<h2>What to leave out</h2>
+<p>A backup of everything sounds safe, and it is slow and hard to use. Folders with downloaded packages, caches and temporary files can be created again at any time, and they are often larger than your real work. You can skip them with one option for each folder:</p>
+<pre><code>tar -czf "$FILE" --exclude="node_modules" --exclude=".cache" -C "$SOURCE" .</code></pre>
+<p>Run the script before and after this change and compare the size and the time in the log. Then look inside once more, to be sure that nothing important had the same name.</p>
+<p>Think about secrets as well. If your project contains passwords or keys, they are now inside every backup file. Keep the backup folder closed to other users with <code>chmod 700 /home/ana/backups</code>, and encrypt the copy that leaves the machine.</p>
+<h2>Reading your log like a doctor</h2>
+<p>Once a week, take ten seconds and look at the last lines with <code>tail backup.log</code>. You are looking for changes and not for single numbers. The size should grow slowly. If it suddenly drops by half, somebody deleted a folder, or a disk was not connected. If it suddenly doubles, there may be a forgotten video or a log file that has gone wild. If the time between "start" and "done" becomes longer every week, choose an earlier hour before the job runs into the morning.</p>
+<p>These small signs appear days before a real problem. A person who looks at the log for ten seconds a week will notice them. A person who only looks when something is broken will not.</p>
+<h2>Five common problems</h2>
+<ul>
+<li><b>Nothing happens at all.</b> Check that the machine was awake. Cron does not catch up on jobs that it missed while the computer slept. On a laptop, look at <code>anacron</code>, or choose an hour when you are working.</li>
+<li><b>"Permission denied".</b> The script is not executable, or the folder belongs to another user.</li>
+<li><b>The log says "done" and the file is tiny.</b> The source path is wrong, or the folder is empty on this machine.</li>
+<li><b>It works, and the server is slow at 2:30.</b> Choose another minute, such as 2:47. Many jobs in the world start on the half hour.</li>
+<li><b>It ran twice.</b> There may be the same line in your crontab and in root's. Look at both.</li>
+</ul>
+<h2>The whole thing on one card</h2>
+<ol>
+<li>Script first, by hand, with a look inside the file.</li>
+<li>Then cron, with a test three minutes from now.</li>
+<li>Time zone checked, comment written.</li>
+<li>Old files deleted only after a new one exists.</li>
+<li>Something that complains when there is no news.</li>
+<li>A copy in another place.</li>
+<li>A restore, practised with your own hands.</li>
+</ol>
+<p>It takes about an hour, once. After that, every night at half past two, a very patient machine does the boring part for you.</p>
+<h2>Check the line before you save it</h2>
+<p>The <a href="https://cronbuilder.useful-indeed.com">Cron Expression Builder</a> reads an expression back to you in plain English and lists the next runs in the time zone that you choose. Paste <code>30 18 * * *</code>, set the zone to Manila, and see whether it says what you meant.</p>
+<div class="cta"><img src="../logos/cronbuilder.svg" alt=""><div><b>Cron Expression Builder</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://cronbuilder.useful-indeed.com">Open Cron Expression Builder →</a></div><h2>More guides</h2><ul class="glist"><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 9 min read</span></a></li><li><a href="true-cost-of-a-loan.html"><b>Before you take a loan: how to see the real cost</b><span>Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign. · 9 min read</span></a></li><li><a href="is-your-salary-fair.html"><b>Is your salary fair? How to benchmark your pay</b><span>A practical way to check whether you&#x27;re paid fairly: convert to an hourly rate, compare with official wage data, and adjust for role, experience and location. · 9 min read</span></a></li></ul>
+</main>
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href=".././">Home</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script src="../useful-indeed/badge.js" defer></script>
+</body>
+</html>

@@ -3,6 +3,13 @@ window.USEFUL_VERSION_LOG = {
   "app": "useful-indeed",
   "entries": [
     {
+      "version": "3.1",
+      "date": "2026-12-31",
+      "notes": [
+        "Phones and tablets: drawings no longer cover text, and every number and name fits its place"
+      ]
+    },
+    {
       "version": "3.0",
       "date": "2026-12-31",
       "notes": [

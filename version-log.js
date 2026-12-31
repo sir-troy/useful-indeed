@@ -3,6 +3,27 @@ window.USEFUL_VERSION_LOG = {
   "app": "useful-indeed",
   "entries": [
     {
+      "version": "3.0",
+      "date": "2026-12-31",
+      "notes": [
+        "The whole page dresses up for 31 occasions, worldwide and Philippine, five days each: colours, background, drawings and the jar",
+        "Tap the jar: every occasion has its own surprise. On the other days the page has its usual look",
+        "A start-up animation: one ball plays the letters, falls into the jar, and the occasion arrives",
+        "The fifty logos are drawn in one colour. Point at one and it shows its own",
+        "Six guides from six different tools",
+        "Lighter to scroll: whatever is not on the screen stands still"
+      ]
+    },
+    {
+      "version": "2.2",
+      "date": "2026-12-31",
+      "notes": [
+        "Fifty tools on the shelf, every one of them open",
+        "New on the shelf: Ondelle Piano, Ondelle Organ Hall, Pocket Office, HymnMonizer, Tutti, BEEF, Prank Screens, Alaala and Who Sits Where",
+        "21 tools got new features inside: look for the second part of the page"
+      ]
+    },
+    {
       "version": "2.1",
       "date": "2026-12-29",
       "notes": [

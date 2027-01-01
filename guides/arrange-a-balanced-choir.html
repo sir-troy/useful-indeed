@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to arrange a balanced choir lineup and seat plan", "description": "How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/arrange-a-balanced-choir.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,15 +187,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to arrange a balanced choir lineup and seat plan</h1><p class="lead">How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I made Choir Arranger after too many Sunday mornings spent redrawing seat plans on paper because a few singers couldn't come.</p></aside>
-<p>A choir can have strong voices and still sound unbalanced if the sections are uneven or people stand in the wrong places. Whether you lead a church choir, a school group or a community chorus, a little planning before each performance makes a big difference.</p>
+<main class="gd-page" style="--k:#ff94a8;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Music and sound · 9 min read</div><h1>How to arrange a balanced choir lineup and seat plan</h1><p class="gd-hook">23 singers, one rainy Sunday, and nobody in the wrong place.</p><p class="gd-by">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="62" cy="102" r="24" fill="#c98a62"/><path d="M37 98a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M54 104h.1M70 104h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="62" cy="115" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M36 144q26-20 52 0v44h-52z" fill="#e5484d"/><circle cx="131" cy="93" r="24" fill="#f0c9a0"/><path d="M106 89a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M123 95h.1M139 95h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="131" cy="106" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M105 135q26-20 52 0v44h-52z" fill="#e5484d"/><circle cx="200" cy="84" r="24" fill="#a86a48"/><path d="M175 80a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M192 86h.1M208 86h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="200" cy="97" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M174 126q26-20 52 0v44h-52z" fill="#ffd23f"/><circle cx="269" cy="93" r="24" fill="#c98a62"/><path d="M244 89a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M261 95h.1M277 95h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="269" cy="106" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M243 135q26-20 52 0v44h-52z" fill="#16a34a"/><circle cx="338" cy="102" r="24" fill="#f0c9a0"/><path d="M313 98a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M330 104h.1M346 104h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="338" cy="115" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M312 144q26-20 52 0v44h-52z" fill="#5b8cff"/><circle cx="96" cy="189.5" r="24" fill="#a86a48"/><path d="M71 185.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M88 191.5h.1M104 191.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="96" cy="202.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M70 231q26-20 52 0v60h-52z" fill="#e5484d"/><circle cx="165" cy="180.5" r="24" fill="#c98a62"/><path d="M140 176.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M157 182.5h.1M173 182.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="165" cy="193.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M139 222q26-20 52 0v60h-52z" fill="#ffd23f"/><circle cx="234" cy="180.5" r="24" fill="#f0c9a0"/><path d="M209 176.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M226 182.5h.1M242 182.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="234" cy="193.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M208 222q26-20 52 0v60h-52z" fill="#16a34a"/><circle cx="303" cy="189.5" r="24" fill="#a86a48"/><path d="M278 185.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M295 191.5h.1M311 191.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="303" cy="202.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M277 231q26-20 52 0v60h-52z" fill="#5b8cff"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Start with who's available</a></li><li><a href="#s2">Balance the sections</a></li><li><a href="#s3">Choose a formation</a></li><li><a href="#s4">Place people within the rows</a></li><li><a href="#s5">A simple sign-off routine</a></li><li><a href="#s6">A worked example: 23 singers on a rainy Sunday</a></li><li><a href="#s7">How many of each?</a></li><li><a href="#s8">Drawing the rows</a></li><li><a href="#s9">Who stands beside whom</a></li><li><a href="#s10">Fair rotation when not everybody can sing</a></li><li><a href="#s11">Musicians, microphones and monitors</a></li><li><a href="#s12">The day itself</a></li><li><a href="#s13">When somebody cancels at the last minute</a></li><li><a href="#s14">What to write down afterwards</a></li><li><a href="#s15">Planning a whole season on one page</a></li><li><a href="#s16">Plan your next lineup</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Start with who's available</a></li><li><a href="#s2">Balance the sections</a></li><li><a href="#s3">Choose a formation</a></li><li><a href="#s4">Place people within the rows</a></li><li><a href="#s5">A simple sign-off routine</a></li><li><a href="#s6">A worked example: 23 singers on a rainy Sunday</a></li><li><a href="#s7">How many of each?</a></li><li><a href="#s8">Drawing the rows</a></li><li><a href="#s9">Who stands beside whom</a></li><li><a href="#s10">Fair rotation when not everybody can sing</a></li><li><a href="#s11">Musicians, microphones and monitors</a></li><li><a href="#s12">The day itself</a></li><li><a href="#s13">When somebody cancels at the last minute</a></li><li><a href="#s14">What to write down afterwards</a></li><li><a href="#s15">Planning a whole season on one page</a></li><li><a href="#s16">Plan your next lineup</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Plan from the people who can come, not from the full roster.</span></li><li><span>Balance what you hear, not the number of heads.</span></li><li><span>Put the leaders in the middle of each section, where the others can hear them.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I made Choir Arranger after too many Sunday mornings spent redrawing seat plans on paper because a few singers couldn't come.</p></aside>
+<span class="gd-start" hidden></span><p>A choir can have strong voices and still sound unbalanced if the sections are uneven or people stand in the wrong places. Whether you lead a church choir, a school group or a community chorus, a little planning before each performance makes a big difference.</p>
 
-<h2>Start with who's available</h2>
+<h2 id="s1">Start with who's available</h2>
 <p>Attendance changes every week, so plan from the actual list for this performance, not from the full roster. For each singer, note their voice part, and any limits such as "can only stay for the first service" or "needs an aisle seat".</p>
-
-<h2>Balance the sections</h2>
+<h2 id="s2">Balance the sections</h2>
 <p>In a four-part SATB choir, the goal is for each part to be heard about equally. A few practical rules:</p>
 <ul>
 <li><b>Lower parts need a little more help.</b> The melody, usually in the sopranos, carries easily. Altos, tenors and basses are harder to hear, so slightly more singers on inner and lower parts often sounds more even.</li>
@@ -125,16 +202,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Move flexible singers.</b> Mezzo-sopranos and baritones can often help whichever neighbouring section is short that week.</li>
 <li><b>Don't leave a part with one singer</b> if you can avoid it. A single voice on a part is exposed and nervous; pair them with a stronger singer or adjust the music.</li>
 </ul>
-
-<h2>Choose a formation</h2>
+<h2 id="s3">Choose a formation</h2>
 <p>There's no single right layout. Common ones are:</p>
 <ul>
 <li><b>Sectional blocks</b>, from left to right S A T B or S T B A, facing the director. Easiest for new choirs, because singers can lean on their own section.</li>
 <li><b>Men in the middle rows</b>, with sopranos and altos on either side. Helps the lower parts blend into the center of the sound.</li>
 <li><b>Mixed or quartet formation</b>, where singers stand in small SATB groups. Gives a very blended sound, but only works when everyone knows their part well.</li>
 </ul>
-
-<h2>Place people within the rows</h2>
+<h2 id="s4">Place people within the rows</h2>
 <ul>
 <li><b>Height:</b> shorter singers in front, taller at the back, so everyone can see the director and be seen.</li>
 <li><b>Leaders in the middle</b> of each section, so weaker singers on both sides can hear them.</li>
@@ -142,8 +217,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Soloists near the front or an end of a row</b>, so they can step forward without squeezing past others.</li>
 <li><b>Musicians</b> placed where the choir can hear them clearly and the director can see them. A piano behind the choir is much harder to follow than one beside it.</li>
 </ul>
-
-<h2>A simple sign-off routine</h2>
+<h2 id="s5">A simple sign-off routine</h2>
 <p>For important services and performances, a short checklist avoids last-minute confusion:</p>
 <ol>
 <li>Confirm attendance two or three days before.</li>
@@ -152,8 +226,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Get a quick sign-off from whoever approves the lineup, such as the choir head or music ministry coordinator.</li>
 <li>Keep the plan, so next time you can start from what worked.</li>
 </ol>
-
-<h2>A worked example: 23 singers on a rainy Sunday</h2>
+<h2 id="s6">A worked example: 23 singers on a rainy Sunday</h2>
 <p>Your list has 34 names. This week 23 can come: 9 sopranos, 7 altos, 3 tenors and 4 basses. On paper the women's parts have twice as many voices, and that is a very common situation. What can you do with it?</p>
 <ul>
 <li><b>Find the flexible people.</b> Two of the sopranos also read the alto line comfortably. Ask one of them to sing alto today. Now you have 8 and 8.</li>
@@ -162,8 +235,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Choose the music to fit.</b> If one song divides the tenors into two parts, three tenors cannot carry it. Swap it for another week. This is the most powerful tool a director has, and the one that people use last.</li>
 </ul>
 <p>Notice that nobody was asked to sing louder. Loud is not the same as balanced, and tired tenors go flat.</p>
-
-<h2>How many of each?</h2>
+<h2 id="s7">How many of each?</h2>
 <p>There is no law, but these mixes usually work in a church or community choir, where voices are not trained:</p>
 <ul>
 <li><b>12 singers:</b> 4 sopranos, 3 altos, 2 tenors, 3 basses.</li>
@@ -171,8 +243,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>30 singers:</b> 9 sopranos, 8 altos, 6 tenors, 7 basses.</li>
 </ul>
 <p>With fewer than eight people, stop counting sections and listen to individuals. Two on each part is a double quartet, and everyone must be able to hold a line alone. If you only have one man, look for three-part music with a single men's line. Many good hymns and folk songs exist in that form.</p>
-
-<h2>Drawing the rows</h2>
+<figure class="gd-fig"><h3>Mixes that usually work</h3><div class="gd-fb gd-pic" tabindex="0" role="group" aria-label="Mixes that usually work"><svg class="gd-art" viewBox="0 0 760 300" role="img" aria-label="Mixes that usually work. For church and community choirs. Start here, then trust your ears." stroke="#17140f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><text x="140" y="52" font-size="26" text-anchor="end" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">12 singers</text><circle cx="170" cy="44" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="188" cy="44" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="207" cy="44" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="225" cy="44" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="252" cy="44" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="271" cy="44" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="289" cy="44" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="316" cy="44" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="334" cy="44" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="361" cy="44" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="380" cy="44" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="398" cy="44" r="8.500" fill="#5b8cff" stroke-width="3"/><text x="140" y="130" font-size="26" text-anchor="end" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">20 singers</text><circle cx="170" cy="122" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="188" cy="122" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="207" cy="122" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="225" cy="122" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="244" cy="122" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="263" cy="122" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="289" cy="122" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="308" cy="122" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="326" cy="122" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="345" cy="122" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="364" cy="122" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="390" cy="122" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="409" cy="122" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="427" cy="122" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="446" cy="122" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="473" cy="122" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="491" cy="122" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="510" cy="122" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="528" cy="122" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="547" cy="122" r="8.500" fill="#5b8cff" stroke-width="3"/><text x="140" y="208" font-size="26" text-anchor="end" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">30 singers</text><circle cx="170" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="188" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="207" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="225" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="244" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="263" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="281" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="300" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="318" cy="200" r="8.500" fill="#e5484d" stroke-width="3"/><circle cx="345" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="364" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="382" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="401" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="419" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="438" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="457" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="475" cy="200" r="8.500" fill="#ffd23f" stroke-width="3"/><circle cx="502" cy="200" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="520" cy="200" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="539" cy="200" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="558" cy="200" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="576" cy="200" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="595" cy="200" r="8.500" fill="#16a34a" stroke-width="3"/><circle cx="621" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="640" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="659" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="677" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="696" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="714" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="733" cy="200" r="8.500" fill="#5b8cff" stroke-width="3"/><circle cx="176" cy="268" r="9" fill="#e5484d"/><text x="194" y="276" font-size="22" text-anchor="start" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Soprano</text><circle cx="316" cy="268" r="9" fill="#ffd23f"/><text x="334" y="276" font-size="22" text-anchor="start" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Alto</text><circle cx="456" cy="268" r="9" fill="#16a34a"/><text x="474" y="276" font-size="22" text-anchor="start" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Tenor</text><circle cx="596" cy="268" r="9" fill="#5b8cff"/><text x="614" y="276" font-size="22" text-anchor="start" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Bass</text></svg></div><figcaption><span class="gd-sw">Swipe the picture sideways to see all of it.</span>For church and community choirs. Start here, then trust your ears.</figcaption></figure>
+<h2 id="s8">Drawing the rows</h2>
 <p>Start with the room and not with the people. Measure how wide the space is, and give each standing singer about 60 centimetres, or a little more if they hold folders. A six-metre space holds about ten people in a row. For 23 singers, three rows of about eight look better than two crowded ones.</p>
 <p>Then place the sections. With few men, this shape is hard to beat, seen from the director's side:</p>
 <pre><code>back     S S S  T T T  A A
@@ -180,8 +252,7 @@ middle   S S S  B B B  A A A
 front    S S    B      A A A</code></pre>
 <p>The piano stands on the right, beside the altos. Each section is a column and not a row, so every voice part has somebody in front, and the sound of the men comes from the middle. Put a slightly curved line on the floor. In a straight row, the two ends cannot hear each other.</p>
 <p>Leave small windows. A singer should stand between the shoulders of the two people in front and not directly behind a head. If there are no steps, a line of chairs with the front row seated does the same work.</p>
-
-<h2>Who stands beside whom</h2>
+<h2 id="s9">Who stands beside whom</h2>
 <p>Two voices can be good alone and bad together. During a rehearsal, take three or four singers from one section, let them sing the same phrase, and change the order. You will hear that one order suddenly sounds like a single voice. Write that order down. It takes ten minutes for each section, and it improves the sound more than a new song would.</p>
 <p>Some practical rules for difficult cases:</p>
 <ul>
@@ -190,16 +261,13 @@ front    S S    B      A A A</code></pre>
 <li>Good friends who talk stand in different rows. You know who they are.</li>
 <li>Someone who cannot stand for long gets an end seat with a chair, decided in advance, without a public discussion.</li>
 </ul>
-
-<h2>Fair rotation when not everybody can sing</h2>
+<h2 id="s10">Fair rotation when not everybody can sing</h2>
 <p>If the space holds 16 and you have 30 members, somebody will stay out each week, and feelings get involved. A visible system helps. Keep a simple table with names on the left and dates on top. Mark S for sang, R for rested, and X for not available. Then use two rules that everyone knows: nobody rests twice in a row if they were available, and new members sing at least once in their first month.</p>
 <p>Keep a core of two reliable voices for each part in every lineup, and rotate the rest around them. A team that is completely new each week never gets better, and a team that never changes slowly loses its other members.</p>
-
-<h2>Musicians, microphones and monitors</h2>
+<h2 id="s11">Musicians, microphones and monitors</h2>
 <p>The pianist needs to see your hands and hear the basses. The guitar and drums need to be far enough from the front row, because singers beside a loud instrument begin to push. If there are only two microphones for the whole choir, put them in front and slightly above head height, two to three metres apart, and pointing at the second row. Do not give one microphone to each section, as that turns a choir into four small groups.</p>
 <p>A soloist needs a plan too. Decide who takes the soloist's place in the row, how they walk to the microphone, and where they go afterwards. Practise the walk once. It is the part that goes wrong.</p>
-
-<h2>The day itself</h2>
+<h2 id="s12">The day itself</h2>
 <ol>
 <li><b>One hour before:</b> put tape or numbers on the floor. Check the light on the director's face.</li>
 <li><b>Forty-five minutes:</b> warm up together, already in the seating order.</li>
@@ -207,21 +275,24 @@ front    S S    B      A A A</code></pre>
 <li><b>Fifteen minutes:</b> two people are missing. Close the gaps from the outside to the inside, and never leave a hole in the middle.</li>
 <li><b>Five minutes:</b> water, folders in the correct hand, phones off.</li>
 </ol>
-
-<h2>When somebody cancels at the last minute</h2>
+<h2 id="s13">When somebody cancels at the last minute</h2>
 <p>It will happen, and usually it is a tenor. Prepare a small ladder of answers beforehand. First, call the reserve singer you agreed on. If that fails, move the flexible baritone. If the part still has only one voice, let the instrument play the line softly with him. And if even that is not possible, sing the piece in unison for the first verse and in harmony only for the last. A congregation will find that beautiful, and only you will know why.</p>
-
-<h2>What to write down afterwards</h2>
+<h2 id="s14">What to write down afterwards</h2>
 <p>Take three minutes while you still remember: who sang, the seating, what the listener at the back said, and one thing to change. After two months you will have your own rules, and they will be better than the general ones on this page, because they are about your people and your room.</p>
-
-<h2>Planning a whole season on one page</h2>
+<h2 id="s15">Planning a whole season on one page</h2>
 <p>Weekly lineups are easier when you can see the year. Draw a table with one row for each service or concert, and mark the days that always hurt: long weekends, exam weeks, fiestas, and the Sunday after Christmas. On those dates, choose easy music now, months ahead, and not in a panic on Thursday night. For the big celebrations, ask people for their promise early and write down only the ones who said yes, because "maybe" has never sung a note.</p>
 <p>Try to have at least one trained substitute for every key role: the accompanist, the soloist, and the person who gives the first note. Give each substitute one real service every two months. A reserve who has never done it is only a name on a list.</p>
 <p>Finally, put a rest week in the plan after every large concert. Voices recover, families are happy, and more people come back to the next rehearsal than if you had sung without a break.</p>
-
-<h2>Plan your next lineup</h2>
+<h2 id="s16">Plan your next lineup</h2>
 <p><a href="https://choirarranger.useful-indeed.com">Choir Arranger</a> builds a balanced lineup from who's available, draws a visual seat plan you can adjust, and prints a sign-off sheet for performances and worship services. It runs entirely in your browser.</p>
-<div class="cta"><img src="../logos/choirarranger.svg" alt=""><div><b>Choir Arranger</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://choirarranger.useful-indeed.com">Open Choir Arranger →</a></div><h2>More guides</h2><ul class="glist"><li><a href="cafe-drinks-explained.html"><b>Latte, cappuccino or flat white? Café drinks explained</b><span>What&#x27;s actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering. · 9 min read</span></a></li><li><a href="remove-location-from-photos.html"><b>Remove GPS and hidden data from your photos before you post them</b><span>What your photos quietly reveal, how to check them on Android and iPhone, how to clean them in a minute, and the clues no metadata cleaner can remove. · 10 min read</span></a></li><li><a href="shopee-lazada-tiktok-seller-fees.html"><b>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</b><span>One ₱499 product, followed through every fee on each platform: commission, payment, programmes, tax on fees, vouchers and ads. With the break-even price and when your own channel wins. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/choirarranger.svg" alt=""><div><b>Choir Arranger</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://choirarranger.useful-indeed.com">Open Choir Arranger</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="music" data-t="hum music and sound"><a class="gd-c" style="--k:#ff94a8" href="tune-guitar-ukulele-by-ear.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M150 290V176q-36-12-36-50V36q0-16 16-16h140q16 0 16 16v90q0 38-36 50v114z" fill="#8a5a34"/><path d="M168 290V126" fill="none" stroke="#fffdf7" stroke-width="3"/><path d="M189 290V90" fill="none" stroke="#fffdf7" stroke-width="3"/><path d="M210 290V54" fill="none" stroke="#fffdf7" stroke-width="3"/><path d="M231 290V126" fill="none" stroke="#fffdf7" stroke-width="3"/><rect x="290" y="40" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="260" cy="52" r="10" fill="#fffdf7"/><rect x="74" y="40" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="140" cy="52" r="10" fill="#fffdf7"/><rect x="290" y="76" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="260" cy="88" r="10" fill="#fffdf7"/><rect x="74" y="76" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="140" cy="88" r="10" fill="#fffdf7"/><rect x="290" y="112" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="260" cy="124" r="10" fill="#fffdf7"/><rect x="74" y="112" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="140" cy="124" r="10" fill="#fffdf7"/><circle cx="346" cy="222" r="38" fill="#fffdf7"/><path d="M346 234l-14-28M322 222h6M364 222h6" fill="none" stroke="#e5484d" stroke-width="5"/></svg></span><span class="tx"><b>How to tune a guitar or ukulele, with a tuner and by ear</b><em>Six strings, one quiet room, and the electric fan turned off.</em><small>11 min read · Hum</small></span></a></li><li data-c="music" data-t="voltboard music and sound"><a class="gd-c" style="--k:#ff94a8" href="make-a-soundboard.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="40" width="288" height="220" rx="20" fill="#2b2f3a"/><rect x="78" y="64" width="52" height="48" rx="9" fill="#e5484d"/><rect x="142" y="64" width="52" height="48" rx="9" fill="#ffd23f"/><rect x="206" y="64" width="52" height="48" rx="9" fill="#5b8cff"/><rect x="270" y="64" width="52" height="48" rx="9" fill="#16a34a"/><rect x="78" y="126" width="52" height="48" rx="9" fill="#c6a9ff"/><rect x="142" y="126" width="52" height="48" rx="9" fill="#ffb14a"/><rect x="206" y="126" width="52" height="48" rx="9" fill="#7fd3d6"/><rect x="270" y="126" width="52" height="48" rx="9" fill="#ff94a8"/><rect x="78" y="188" width="52" height="48" rx="9" fill="#fffdf7"/><rect x="142" y="188" width="52" height="48" rx="9" fill="#5b8cff"/><rect x="206" y="188" width="52" height="48" rx="9" fill="#e5484d"/><rect x="270" y="188" width="52" height="48" rx="9" fill="#ffd23f"/><path d="M356 92q20 20 0 44M374 76q34 36 0 78" fill="none" stroke="#17140f" stroke-width="6"/></svg></span><span class="tx"><b>Make a soundboard for streams, class or events</b><em>Twelve good buttons beat forty funny ones.</em><small>9 min read · Voltboard</small></span></a></li><li data-c="music" data-t="choir voice trainer music and sound"><a class="gd-c" style="--k:#ff94a8" href="choir-vocal-warm-up-10-minutes.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="160" cy="156" r="100" fill="#f0c9a0"/><path d="M62 140a100 100 0 0 1 196 0q-40-50-98-50t-98 50z" fill="#17140f"/><path d="M118 138q12-12 24 0M178 138q12-12 24 0" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="160" cy="198" rx="30" ry="36" fill="#e5484d"/><path d="M138 216q22-16 44 0-8 18-22 18t-22-18z" fill="#ff94a8"/><path d="M280 190q18-16 0-36M306 208q36-34 0-72" fill="none" stroke="#17140f" stroke-width="7"/><circle cx="338" cy="70" r="38" fill="#ffd23f"/><path d="M338 48v22l14 10" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>A 10-minute vocal warm-up for choir, minute by minute</b><em>The first song always sounds the worst. Ten minutes fix that.</em><small>10 min read · Choir Voice Trainer</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

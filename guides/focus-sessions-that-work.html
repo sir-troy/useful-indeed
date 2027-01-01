@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Focus sessions that work: a simple system for deep work", "description": "How to use timed focus sessions and breaks to get meaningful work done, with tips on session length, distractions and planning.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/focus-sessions-that-work.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,15 +187,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Focus sessions that work: a simple system for deep work</h1><p class="lead">How to use timed focus sessions and breaks to get meaningful work done, with tips on session length, distractions and planning.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>Stilldusk is the timer I use for my own deep-work blocks. I wanted something calm, not another app full of streaks and badges.</p></aside>
-<p>Most of us don't lack time so much as uninterrupted time. Notifications, tabs and "quick" messages chop the day into pieces too small for real work. Timed focus sessions are a simple way to win some of that time back. Here is a system that works without any special app or method name.</p>
+<main class="gd-page" style="--k:#8fb4ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Papers and office · 9 min read</div><h1>Focus sessions that work: a simple system for deep work</h1><p class="gd-hook">One thing. Written down. Then the timer.</p><p class="gd-by">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 40h140v20q0 46-46 86 46 40 46 86v20H130v-20q0-46 46-86-46-40-46-86z" fill="#fffdf7"/><path d="M150 72h100q-8 32-50 66-42-34-50-66z" fill="#ffd23f"/><path d="M146 236q8-34 54-50 46 16 54 50z" fill="#ffd23f"/><path d="M200 140v46" fill="none" stroke="#17140f" stroke-width="4"/><path d="M112 40h176M112 252h176" fill="none" stroke="#17140f" stroke-width="10"/><rect x="318" y="168" width="50" height="88" rx="9" fill="#17140f" transform="rotate(14 343 212)"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Decide the one thing first</a></li><li><a href="#s2">Choose a session length that fits you</a></li><li><a href="#s3">Remove the easy distractions</a></li><li><a href="#s4">Take real breaks</a></li><li><a href="#s5">Make it calm</a></li><li><a href="#s6">Review at the end of the day</a></li><li><a href="#s7">One real morning, session by session</a></li><li><a href="#s8">Why switching costs so much</a></li><li><a href="#s9">When you can't start</a></li><li><a href="#s10">Dealing with people</a></li><li><a href="#s11">Match the work to the hour</a></li><li><a href="#s12">What to do in a break</a></li><li><a href="#s13">Sessions for studying</a></li><li><a href="#s14">Working with sound</a></li><li><a href="#s15">Signs that you are overdoing it</a></li><li><a href="#s16">A one-week experiment</a></li><li><a href="#s17">When the job is made of interruptions</a></li><li><a href="#s18">Tired, or only bored?</a></li><li><a href="#s19">Quick answers</a></li><li><a href="#s20">Start a session</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">How to use timed focus sessions and breaks to get meaningful work done, with tips on session length, distractions and planning.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Decide the one thing first</a></li><li><a href="#s2">Choose a session length that fits you</a></li><li><a href="#s3">Remove the easy distractions</a></li><li><a href="#s4">Take real breaks</a></li><li><a href="#s5">Make it calm</a></li><li><a href="#s6">Review at the end of the day</a></li><li><a href="#s7">One real morning, session by session</a></li><li><a href="#s8">Why switching costs so much</a></li><li><a href="#s9">When you can't start</a></li><li><a href="#s10">Dealing with people</a></li><li><a href="#s11">Match the work to the hour</a></li><li><a href="#s12">What to do in a break</a></li><li><a href="#s13">Sessions for studying</a></li><li><a href="#s14">Working with sound</a></li><li><a href="#s15">Signs that you are overdoing it</a></li><li><a href="#s16">A one-week experiment</a></li><li><a href="#s17">When the job is made of interruptions</a></li><li><a href="#s18">Tired, or only bored?</a></li><li><a href="#s19">Quick answers</a></li><li><a href="#s20">Start a session</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Write one sentence about what this session is for.</span></li><li><span>Put the phone in another room, not face down beside you.</span></li><li><span>Breaks are part of the work. Take real ones.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>Stilldusk is the timer I use for my own deep-work blocks. I wanted something calm, not another app full of streaks and badges.</p></aside>
+<span class="gd-start" hidden></span><p>Most of us don't lack time so much as uninterrupted time. Notifications, tabs and "quick" messages chop the day into pieces too small for real work. Timed focus sessions are a simple way to win some of that time back. Here is a system that works without any special app or method name.</p>
 
-<h2>Decide the one thing first</h2>
+<h2 id="s1">Decide the one thing first</h2>
 <p>Before starting the timer, write down exactly what this session is for: "draft the intro of the report", "fix the login bug", "review chapter 3". A vague goal like "work on the project" invites drifting. One clear task per session.</p>
-
-<h2>Choose a session length that fits you</h2>
+<h2 id="s2">Choose a session length that fits you</h2>
 <p>The classic pattern is 25 minutes of work and a 5-minute break, but it is only a starting point.</p>
 <ul>
 <li><b>25 minutes</b> works well for tasks you've been avoiding, or on low-energy days.</li>
@@ -125,25 +202,21 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>90 minutes</b> is the upper end for most people; beyond that, quality usually drops.</li>
 </ul>
 <p>Try different lengths for a week and keep the one where you finish sessions feeling productive rather than drained.</p>
-
-<h2>Remove the easy distractions</h2>
+<figure class="gd-fig"><h3>A morning in blocks of 25</h3><div class="gd-fb gd-pic" tabindex="0" role="group" aria-label="A morning in blocks of 25"><svg class="gd-art" viewBox="0 0 760 300" role="img" aria-label="A morning in blocks of 25. 25 minutes is a starting point. Writing and coding often like 45 to 50." stroke="#17140f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="60" width="164" height="92" rx="0" fill="#ffd23f"/><text x="102" y="116" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">25</text><rect x="184" y="60" width="33" height="92" rx="0" fill="#16a34a"/><text x="200" y="116" font-size="22" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">5</text><rect x="216" y="60" width="164" height="92" rx="0" fill="#ffd23f"/><text x="298" y="116" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">25</text><rect x="380" y="60" width="33" height="92" rx="0" fill="#16a34a"/><text x="396" y="116" font-size="22" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">5</text><rect x="412" y="60" width="164" height="92" rx="0" fill="#ffd23f"/><text x="494" y="116" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">25</text><rect x="576" y="60" width="131" height="92" rx="0" fill="#16a34a"/><text x="641" y="116" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">15 to 30</text><circle cx="36" cy="208" r="12" fill="#ffd23f"/><text x="60" y="217" font-size="26" text-anchor="start" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">One task, written down before you start</text><circle cx="36" cy="252" r="12" fill="#16a34a"/><text x="60" y="261" font-size="26" text-anchor="start" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Stand up, look far away, no messages</text></svg></div><figcaption><span class="gd-sw">Swipe the picture sideways to see all of it.</span>25 minutes is a starting point. Writing and coding often like 45 to 50.</figcaption></figure>
+<h2 id="s3">Remove the easy distractions</h2>
 <ul>
 <li>Put your phone face down, in another room, or on Do Not Disturb.</li>
 <li>Close tabs that aren't needed for the task.</li>
 <li>Silence chat notifications for the session; most messages can wait 25–50 minutes.</li>
 <li>Keep a notepad nearby. When a stray thought appears ("I need to reply to Ana"), write it down and get back to work.</li>
 </ul>
-
-<h2>Take real breaks</h2>
+<h2 id="s4">Take real breaks</h2>
 <p>A break is not checking email. Stand up, stretch, drink water, look out a window. After three or four sessions, take a longer break of 15–30 minutes. Breaks are what make the next session possible.</p>
-
-<h2>Make it calm</h2>
+<h2 id="s5">Make it calm</h2>
 <p>A quiet visual and soft background sound can make starting easier. Many people find that ambient sound — rain, a café, white noise — masks distracting noises without pulling attention the way music with lyrics can.</p>
-
-<h2>Review at the end of the day</h2>
+<h2 id="s6">Review at the end of the day</h2>
 <p>Count the sessions you completed and note what you finished. It's motivating to see "6 sessions: report drafted, bug fixed", and it helps you plan realistic days: if you usually manage six good sessions, don't plan twelve sessions of work.</p>
-
-<h2>One real morning, session by session</h2>
+<h2 id="s7">One real morning, session by session</h2>
 <p>Advice about focus often sounds neat and lives badly. Here is an ordinary morning for somebody who has a report to finish, a full inbox and a phone.</p>
 <ul>
 <li><b>8:45.</b> Before opening email, she writes three lines on paper. "1. Results section of the report. 2. Reply to the client about the date. 3. Pay the internet bill." Only the first one needs real focus.</li>
@@ -153,12 +226,10 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>10:50 to 11:30.</b> Email, the client and the bill. All the small things, together.</li>
 </ul>
 <p>That is two sessions, less than two hours, and the most important thing of the day is almost done before lunch. The rest of the day can be as messy as it likes.</p>
-
-<h2>Why switching costs so much</h2>
+<h2 id="s8">Why switching costs so much</h2>
 <p>When you leave a task to answer a message, part of your mind stays with the message for a while. You come back to the document, read the same line twice, and need a few minutes to rebuild the picture in your head. Ten small interruptions do not cost ten small moments. They cost the deep part of the hour.</p>
 <p>That is why a session protects you even when you don't feel focused. For fifty minutes there is only one door, and it is closed. You are not using willpower for each message. You decided once.</p>
-
-<h2>When you can't start</h2>
+<h2 id="s9">When you can't start</h2>
 <p>Not starting is usually a sign that the task is unclear, too big or a little frightening. There is a different answer for each.</p>
 <ul>
 <li><b>Unclear:</b> spend the first session finding the next step. Write questions and not answers. "What does my boss actually need to decide with this?"</li>
@@ -166,8 +237,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Frightening:</b> give yourself permission to do it badly. A bad draft can be corrected. An empty page can't.</li>
 </ul>
 <p>If nothing helps, set the timer to ten minutes and promise yourself that you may stop. You will often continue. And if you do stop, ten minutes is still more than you had this morning.</p>
-
-<h2>Dealing with people</h2>
+<h2 id="s10">Dealing with people</h2>
 <p>The phone is easy to put in another room. Colleagues and family are not. What works is to be reachable at known times and not at all times:</p>
 <ul>
 <li>Tell your team: "I check messages at 10, 12 and 4. If something is urgent, call me." Almost nothing is urgent once a phone call is needed.</li>
@@ -175,51 +245,48 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>With children, use the timer itself. "When the ring is empty, I am yours" is easier to accept than "later". Then keep the promise, exactly on time.</li>
 <li>When somebody interrupts, write down where you were before you look up. Three words are enough to find the way back.</li>
 </ul>
-
-<h2>Match the work to the hour</h2>
+<h2 id="s11">Match the work to the hour</h2>
 <p>Most people have two or three good hours a day, and they come at about the same time. For many it is the middle of the morning, and for some it is late at night. Watch yourself for one week and write a number from 1 to 5 beside each session. You will see a pattern quickly.</p>
 <p>Put the hardest task in your best hour and defend it. Put forms, invoices and cleaning up files in the sleepy hour after lunch. If your best hour is full of meetings, moving one weekly meeting can be worth more than any app.</p>
-
-<h2>What to do in a break</h2>
+<h2 id="s12">What to do in a break</h2>
 <p>A good break uses a different part of you from the one that was working. If you were sitting and looking at a screen, then stand and look far away. Some ideas for five minutes: walk to the end of the street and back, wash the cups, stretch your hands and neck, water a plant, or stare at the ceiling. The last one is underrated.</p>
 <p>A bad break feeds you new things to think about. News, short videos and group chats all come back to the desk with you. If you want those, save them for the long break, and enjoy them without guilt.</p>
-
-<h2>Sessions for studying</h2>
+<h2 id="s13">Sessions for studying</h2>
 <p>Reading a chapter for fifty minutes feels like studying, and a day later most of it is gone. Use the session differently. Read for twenty minutes. Close the book. Write down everything you remember, in your own words, for ten. Open the book and check what you missed. Then answer practice questions until the timer ends. It feels harder, because it is, and that effort is what makes the memory last.</p>
 <p>Spread subjects over the week as well. Three sessions on three different days beat three sessions on Sunday night.</p>
-
-<h2>Working with sound</h2>
+<h2 id="s14">Working with sound</h2>
 <p>Silence is best for some people, and for others it is uncomfortable, because then every small noise stands out. Steady sounds such as rain, a fan or a café hide the small ones. Music with words competes with reading and writing, since both use language. If you love music while you work, choose something you know very well, without words, and keep it low.</p>
-
-<h2>Signs that you are overdoing it</h2>
+<h2 id="s15">Signs that you are overdoing it</h2>
 <p>A timer can become another whip. If you feel guilty during breaks, count sessions late at night, or work through lunch to reach a number, the tool has turned around. The number of sessions is information and not a grade. Three good ones on a difficult day are worth more than eight with an empty head.</p>
 <p>Some work should not have a timer at all: talking with a friend who needs you, thinking on a walk, or the rare hour when everything flows. If the chime rings in the middle of that hour, ignore it.</p>
-
-<h2>A one-week experiment</h2>
+<h2 id="s16">A one-week experiment</h2>
 <ol>
 <li><b>Monday and Tuesday:</b> two sessions of 25 minutes each day. Nothing more. Learn the habit first.</li>
 <li><b>Wednesday and Thursday:</b> try 50 minutes with a 10-minute break, at your best hour.</li>
 <li><b>Friday:</b> choose the length that left you with some energy, and use it for the task you have been avoiding all week.</li>
 <li><b>Sunday:</b> look at your notes. Which hour was best? What interrupted you most often? Change one thing for next week, and only one.</li>
 </ol>
-
-<h2>When the job is made of interruptions</h2>
+<h2 id="s17">When the job is made of interruptions</h2>
 <p>Some jobs can't close the door. If you answer phones, serve customers or support a team, fifty quiet minutes may never come. Then work with smaller pieces. Look at last week and find the two calmest quarters of an hour in your day, for example just after opening and just before lunch. Give each one a single task that fits inside it, such as one page, one reply that needs thinking, or one row of numbers to check.</p>
 <p>You can also trade. Agree with a colleague that you take all the calls from 10:00 to 10:30, and they take them from 10:30 to 11:00. Both of you get half an hour, and no customer waits longer than before. A team that does this every day gains more than a person who hides alone.</p>
-
-<h2>Tired, or only bored?</h2>
+<h2 id="s18">Tired, or only bored?</h2>
 <p>They feel the same at three in the afternoon, and they need different answers. If you are <b>bored</b>, a harder goal helps: "finish this page before the ring is empty". If you are <b>tired</b>, a harder goal makes it worse. Take a short walk or a twenty-minute nap, or change to something easy with your hands. Ask yourself whether you would feel awake if a good friend walked in now. If yes, you were bored.</p>
-
-<h2>Quick answers</h2>
+<h2 id="s19">Quick answers</h2>
 <ul>
 <li><b>What if I finish early?</b> Use the rest to check your work or to write down the next step. Don't start something new with six minutes left.</li>
 <li><b>What if I am interrupted for real?</b> Stop the timer, deal with it, and start a fresh session. Don't try to save a broken one.</li>
 <li><b>How many sessions are normal?</b> For demanding work, three to five long ones on a good day. Be suspicious of people who claim ten.</li>
 </ul>
-
-<h2>Start a session</h2>
+<h2 id="s20">Start a session</h2>
 <p><a href="https://stilldusk.useful-indeed.com">Stilldusk</a> is a calm focus timer with adjustable work and break lengths, gentle ambient sound and a slow-changing sky. It runs in your browser with no sign-up and keeps your settings on your device.</p>
-<div class="cta"><img src="../logos/stilldusk.svg" alt=""><div><b>Stilldusk</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://stilldusk.useful-indeed.com">Open Stilldusk →</a></div><h2>More guides</h2><ul class="glist"><li><a href="raffle-excel-vs-name-wheel.html"><b>Raffle in Excel or a name wheel: which is fairer?</b><span>How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice. · 9 min read</span></a></li><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 9 min read</span></a></li><li><a href="suit-and-tie-colors.html"><b>Suit and tie colors: how to choose a combination that works</b><span>Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/stilldusk.svg" alt=""><div><b>Stilldusk</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://stilldusk.useful-indeed.com">Open Stilldusk</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="office" data-t="mohon papers and office"><a class="gd-c" style="--k:#8fb4ff" href="buying-land-papers-to-check.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 226l130-58 230 48-120 62z" fill="#8fbf74"/><path d="M150 168l-14 60M380 216l-16-18" fill="none" stroke="#17140f" stroke-width="4"/><path d="M150 168v-92l70 26-70 26" fill="#e5484d"/><rect x="214" y="34" width="130" height="158" rx="4" fill="#fffdf7" transform="rotate(8 279 113)"/><path d="M240 78l78 11M236 104l78 11M233 130l50 7" fill="none" stroke="#17140f" stroke-width="5"/><circle cx="304" cy="160" r="15" fill="#ffd23f"/></svg></span><span class="tx"><b>Buying land in the Philippines: the 10 papers to check first</b><em>Ten papers stand between you and a very expensive mistake.</em><small>10 min read · Mohon</small></span></a></li><li data-c="office" data-t="email signature maker papers and office"><a class="gd-c" style="--k:#8fb4ff" href="email-signature-gmail-outlook.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="70" width="300" height="184" rx="8" fill="#fffdf7"/><path d="M50 78l150 100L350 78" fill="none" stroke="#17140f" stroke-width="5"/><rect x="182" y="178" width="168" height="76" rx="0" fill="#ffd23f"/><path d="M200 224q14-44 24-18t18-8 16 12 20-14 14 10 36-6" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>An email signature that works in Gmail and Outlook, and doesn&#x27;t break</b><em>One job: be there when somebody needs your number.</em><small>10 min read · Email Signature Maker</small></span></a></li><li data-c="office" data-t="mypdf papers and office"><a class="gd-c" style="--k:#8fb4ff" href="pdf-tools-that-do-not-upload-your-files.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M110 130q-42 0-42-36t40-36q12-36 54-30t50 36q40-2 40 32t-40 34z" fill="#fffdf7"/><path d="M84 166L232 30" fill="none" stroke="#e5484d" stroke-width="11"/><path d="M206 196l78-62 78 62v76H206z" fill="#ffd23f"/><rect x="262" y="200" width="46" height="58" rx="0" fill="#fffdf7"/><path d="M271 216h28M271 230h28M271 244h16" fill="none" stroke="#17140f" stroke-width="4"/></svg></span><span class="tx"><b>PDF tools that do not upload your files: how to tell, and when it matters</b><em>Two kitchens. Only one of them keeps your recipe.</em><small>10 min read · myPDF</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

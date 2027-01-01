@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PDF tools that do not upload your files: how to tell, and when it matters", "description": "Some free PDF sites send your file to a server and some never do. A one-minute test that shows the difference, what to check in the fine print, and which files deserve the extra care.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/pdf-tools-that-do-not-upload-your-files.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,16 +187,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>PDF tools that do not upload your files: how to tell, and when it matters</h1><p class="lead">Some free PDF sites send your file to a server and some never do. A one-minute test that shows the difference, what to check in the fine print, and which files deserve the extra care.</p><p class="meta-line">By Sir Troy · December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built myPDF after I caught myself uploading a scanned passport to a site whose owner I could not name. This guide is the checklist I wish I had that day.</p></aside>
-<p>You need one PDF from three. You search, click the first result, drop your files on the page, and get a clean result in ten seconds. It worked. But somewhere between the drop and the download, one of two very different things happened. Either your browser did the work by itself, or your payslip travelled to a computer that belongs to a company you have never heard of.</p>
+<main class="gd-page" style="--k:#8fb4ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Papers and office · 10 min read</div><h1>PDF tools that do not upload your files: how to tell, and when it matters</h1><p class="gd-hook">Two kitchens. Only one of them keeps your recipe.</p><p class="gd-by">By Sir Troy · December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M110 130q-42 0-42-36t40-36q12-36 54-30t50 36q40-2 40 32t-40 34z" fill="#fffdf7"/><path d="M84 166L232 30" fill="none" stroke="#e5484d" stroke-width="11"/><path d="M206 196l78-62 78 62v76H206z" fill="#ffd23f"/><rect x="262" y="200" width="46" height="58" rx="0" fill="#fffdf7"/><path d="M271 216h28M271 230h28M271 244h16" fill="none" stroke="#17140f" stroke-width="4"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Two kitchens</a></li><li><a href="#s2">The one-minute test</a></li><li><a href="#s3">A second test, for the curious</a></li><li><a href="#s4">What the promises really mean</a></li><li><a href="#s5">What can go wrong with a copy</a></li><li><a href="#s6">Which files deserve the careful way?</a></li><li><a href="#s7">What browser tools cannot do well</a></li><li><a href="#s8">A safe routine for one real task</a></li><li><a href="#s9">On a shared computer</a></li><li><a href="#s10">Signs that you should leave the page</a></li><li><a href="#s11">If you have already uploaded something</a></li><li><a href="#s12">What about the big names?</a></li><li><a href="#s13">Teach it to one more person</a></li><li><a href="#s14">Questions people ask</a></li><li><a href="#s15">Try the test on us</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Some free PDF sites send your file to a server and some never do. A one-minute test that shows the difference, what to check in the fine print, and which files deserve the extra care.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Two kitchens</a></li><li><a href="#s2">The one-minute test</a></li><li><a href="#s3">A second test, for the curious</a></li><li><a href="#s4">What the promises really mean</a></li><li><a href="#s5">What can go wrong with a copy</a></li><li><a href="#s6">Which files deserve the careful way?</a></li><li><a href="#s7">What browser tools cannot do well</a></li><li><a href="#s8">A safe routine for one real task</a></li><li><a href="#s9">On a shared computer</a></li><li><a href="#s10">Signs that you should leave the page</a></li><li><a href="#s11">If you have already uploaded something</a></li><li><a href="#s12">What about the big names?</a></li><li><a href="#s13">Teach it to one more person</a></li><li><a href="#s14">Questions people ask</a></li><li><a href="#s15">Try the test on us</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>“Secure” tells you about the road, not about who waits at the end of it.</span></li><li><span>Turn off the internet and try the tool. If it still works, your file stays.</span></li><li><span>Keep browser tools for IDs, payslips, contracts and medical papers.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built myPDF after I caught myself uploading a scanned passport to a site whose owner I could not name. This guide is the checklist I wish I had that day.</p></aside>
+<span class="gd-start" hidden></span><p>You need one PDF from three. You search, click the first result, drop your files on the page, and get a clean result in ten seconds. It worked. But somewhere between the drop and the download, one of two very different things happened. Either your browser did the work by itself, or your payslip travelled to a computer that belongs to a company you have never heard of.</p>
 <p>The two kinds of tools look the same. They even use the same words. This guide shows how to tell them apart without any technical knowledge, and how to decide when it matters.</p>
-<h2>Two kitchens</h2>
+<h2 id="s1">Two kitchens</h2>
 <p>Think of it as cooking. With a <b>server tool</b>, you send your ingredients to a kitchen in another city. They cook, and they send the meal back. You have to trust that they wash the pan, that nobody tastes it, and that they throw the leftovers away when they say they do.</p>
 <p>With a <b>browser tool</b>, the page sends you a recipe and you cook at home. The page arrives once, then your own computer opens the file, changes it and saves the result. The people who made the page never see what you cooked, because it never left your kitchen.</p>
 <p>Ten years ago, almost everything had to be the first kind. Today a normal laptop or phone is strong enough for most PDF jobs, so sending the file away is often a habit and not a need.</p>
-<h2>The one-minute test</h2>
+<h2 id="s2">The one-minute test</h2>
 <p>You do not have to believe what a website says about itself. Test it with a file that contains nothing private, such as a menu or a page of dummy text:</p>
 <ol>
 <li>Open the tool and wait until the page has loaded completely.</li>
@@ -128,10 +206,11 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ol>
 <p>If you get a finished PDF while you are offline, the work was done on your device. There was no road for the file to travel on. If you see a spinning circle, an error, or a message about your connection, the tool needs its server.</p>
 <p>Do the test for the exact feature you want. Some sites do simple jobs, such as merging, in your browser, and send bigger jobs, such as reading text from a scan, to a server. That is a reasonable design if they tell you. Many don't.</p>
-<h2>A second test, for the curious</h2>
+<figure class="gd-fig"><h3>The one-minute test</h3><div class="gd-fb gd-st"><div><b>1</b><span>Open the tool and let it load</span></div><div><b>2</b><span>Turn on airplane mode</span></div><div><b>3</b><span>Choose a harmless file and press the button</span></div><div><b>4</b><span>It works? Nothing was sent</span></div></div><figcaption>Use a menu or a page of dummy text, never a private file.</figcaption></figure>
+<h2 id="s3">A second test, for the curious</h2>
 <p>On a laptop you can watch the traffic while you are online. In Chrome or Edge, press F12 and open the tab called Network. Clear the list, then run the tool with your test file. If a line appears that is about as large as your file, with a word such as "upload" beside it, the file has just left. If you only see tiny lines or nothing at all, it stayed home.</p>
 <p>It looks complicated the first time. You are only looking for one thing: a big number at the moment you press the button.</p>
-<h2>What the promises really mean</h2>
+<h2 id="s4">What the promises really mean</h2>
 <p>These sentences appear on many PDF sites, and they are not equal:</p>
 <ul>
 <li><b>"We use secure encryption."</b> This describes the road and not the destination. Nobody can read the file on the way. The company at the end still can.</li>
@@ -141,10 +220,10 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>"Files are processed in your browser and never uploaded."</b> This is the only sentence that describes a different kitchen, and it is the one you can test yourself.</li>
 </ul>
 <p>To be fair, the large and well-known server tools are usually run by serious companies with security teams. The risk is not that they are thieves. The risk is that a copy exists that did not need to exist.</p>
-<h2>What can go wrong with a copy</h2>
+<h2 id="s5">What can go wrong with a copy</h2>
 <p>Most uploaded files are never looked at by anybody. The trouble comes from ordinary accidents. A storage folder is left open by mistake. A small site is sold, and the new owner has other plans. A free tool with no name and no address turns out to be a collector. Or the download link simply stays alive, and anybody who has the link can open your file.</p>
 <p>Now think about what people usually merge and compress: passports, IDs with signatures, payslips, bank statements, medical results, contracts, birth certificates of their children. A file of that kind is exactly what somebody needs to open an account in your name. You can change a password after a leak. You cannot change your date of birth.</p>
-<h2>Which files deserve the careful way?</h2>
+<h2 id="s6">Which files deserve the careful way?</h2>
 <p>You don't need to be afraid of every upload. Sort your files into three groups and treat them differently:</p>
 <ul>
 <li><b>Public or boring.</b> A flyer, a school song, a recipe, a map. Use any tool you like.</li>
@@ -152,7 +231,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Sensitive.</b> IDs, anything with a signature, bank and medical papers, contracts, and anything about other people. Don't upload these to a free site at all. Use a browser tool that passes the airplane test, or a program that is installed on your computer.</li>
 </ul>
 <p>Other people's information belongs in the last group even if it looks harmless. If you handle papers for an office, a school or a clinic, the owner of that information did not agree to your favourite website. In the Philippines, the Data Privacy Act expects organizations to protect it, and "I only wanted to make it smaller" is not a strong explanation.</p>
-<h2>What browser tools cannot do well</h2>
+<h2 id="s7">What browser tools cannot do well</h2>
 <p>It would be unfair to pretend that the home kitchen is always better. There are limits:</p>
 <ul>
 <li><b>Memory.</b> A file with hundreds of scanned pages can be too heavy for a phone. Split it, do the halves, and join the results.</li>
@@ -160,7 +239,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Reading text from photos.</b> This works in a browser too, but large servers still do it better with bad scans.</li>
 <li><b>Legal digital signatures.</b> A picture of your signature is fine for many forms. A certificate-based signature is a different thing, and the office that asks for it will usually name the service they accept.</li>
 </ul>
-<h2>A safe routine for one real task</h2>
+<h2 id="s8">A safe routine for one real task</h2>
 <p>Say that a landlord wants your ID, your payslip and a signed form in one file. This takes about five minutes:</p>
 <ol>
 <li>Scan the papers with the scanner in your phone's notes or files app. Crop them well.</li>
@@ -170,9 +249,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Add an open password, and send the password by another way, such as a text message.</li>
 <li>Delete the scans from your phone's photo gallery. Many people protect the PDF and forget the pictures that are copied to every device they own.</li>
 </ol>
-<h2>On a shared computer</h2>
+<h2 id="s9">On a shared computer</h2>
 <p>A browser tool does not send your file anywhere, but the finished PDF still lands in the Downloads folder. In a computer shop, a library or an office with one shared machine, that folder is public. Use a private window, save to your own USB stick or send the file to yourself, delete it from Downloads, and empty the recycle bin. Then close the browser completely.</p>
-<h2>Signs that you should leave the page</h2>
+<h2 id="s10">Signs that you should leave the page</h2>
 <ul>
 <li>It asks you to install an extension or a program for a job as simple as merging.</li>
 <li>There are several big download buttons, and only one of them is real.</li>
@@ -181,24 +260,31 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>The result has a new page at the end with an advertisement on it.</li>
 </ul>
 <p>Any one of these is reason enough. There are plenty of better tools.</p>
-<h2>If you have already uploaded something</h2>
+<h2 id="s11">If you have already uploaded something</h2>
 <p>Don't panic. Most of the time nothing happens. If the site has a delete button, press it now. If you used an account, remove the file from its history as well. For an ID, keep an eye on your email and phone for accounts or loans that you did not ask for, and tell your bank early if something looks strange. Then change the habit, and not only the website.</p>
-<h2>What about the big names?</h2>
+<h2 id="s12">What about the big names?</h2>
 <p>You may ask why you should worry if you use the well-known service that your whole office uses. Often you shouldn't. If your company pays for a tool and has a contract with its owner, that contract says where the files are stored, who can see them, and what happens after a leak. Use that tool for company papers, because your employer has already answered the question for you.</p>
 <p>The free version of the same service is a different situation. You have no contract and no support, and you accepted terms that you did not read. The same goes for uploading to a chatbot in order to "make this PDF shorter". It works well, and you have shared the document with one more company. For a school handout, that is fine. For a client's contract, ask first.</p>
-<h2>Teach it to one more person</h2>
+<h2 id="s13">Teach it to one more person</h2>
 <p>In most families there is one person who prints, scans and sends papers for everybody. It is often a mother, an older sister, or the helpful colleague in the corner. That person has handled more passports than a travel agency. Show them the airplane test. It takes one minute, it needs no technical words, and it protects ten people at once.</p>
 <p>If you run a small office, write the name of one approved tool on a piece of paper next to the scanner. People upload to strange sites because they are in a hurry, and not because they don't care. Give them a fast answer, and the problem disappears by itself.</p>
-<h2>Questions people ask</h2>
+<h2 id="s14">Questions people ask</h2>
 <ul>
 <li><b>Is a browser tool as good as paid software?</b> For merging, splitting, rotating, compressing, numbering and simple signing, yes. Paid programs win at heavy editing and at forms with rules inside.</li>
 <li><b>Does the page still count as "offline" if it has ads?</b> The ads load from the internet, and your file does not have to. The airplane test answers this better than any promise.</li>
 <li><b>Can the owner of the page change it tomorrow?</b> Yes. That is why it is worth repeating the test now and then, above all before you open something sensitive.</li>
 <li><b>What about apps on my phone?</b> Look at the permissions, and try airplane mode there as well. An app that merges PDFs does not need your contacts.</li>
 </ul>
-<h2>Try the test on us</h2>
+<h2 id="s15">Try the test on us</h2>
 <p><a href="https://mypdf.useful-indeed.com">myPDF</a> merges, splits, compresses, converts, protects and signs PDFs inside your browser. Please don't take my word for it. Load the page, switch on airplane mode, and make a PDF.</p>
-<div class="cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF →</a></div><h2>More guides</h2><ul class="glist"><li><a href="resume-pdf-that-passes-ats.html"><b>How to make a resume PDF that software can read (and people want to)</b><span>Many companies let software read your resume before a person does. How that works, a two-minute test for your own PDF, the layouts that break it, and an example you can copy. · 10 min read</span></a></li><li><a href="solitaire-strategy-win-more.html"><b>Solitaire strategy: 9 habits that win more Klondike games</b><span>Klondike is not only luck. Nine habits that good players follow, why they work, when to break them, and a short plan for the first two minutes of every deal. · 10 min read</span></a></li><li><a href="how-to-order-coffee-at-a-cafe.html"><b>How to order at a café without freezing: size, milk, shots and sweetness</b><span>The order in which baristas want to hear your drink, what each choice changes in the cup, ready-made sentences for common wishes, and how to get less sugar without losing the taste. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="office" data-t="mypdf papers and office"><a class="gd-c" style="--k:#8fb4ff" href="resume-pdf-that-passes-ats.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="84" y="36" width="172" height="226" rx="5" fill="#fffdf7"/><circle cx="126" cy="78" r="18" fill="#5b8cff"/><path d="M160 70h66M160 88h44" fill="none" stroke="#17140f" stroke-width="6"/><path d="M108 124h124M108 146h124M108 168h88M108 200h124M108 222h70" fill="none" stroke="#17140f" stroke-width="5"/><circle cx="286" cy="186" r="50" fill="#ffffffb0"/><path d="M322 222l44 44" fill="none" stroke="#17140f" stroke-width="15"/><text x="286" y="204" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text></svg></span><span class="tx"><b>How to make a resume PDF that software can read (and people want to)</b><em>A robot reads it first. Be kind to the robot.</em><small>10 min read · myPDF</small></span></a></li><li data-c="office" data-t="mypdf papers and office"><a class="gd-c" style="--k:#8fb4ff" href="merge-and-compress-pdfs-privately.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="56" width="110" height="144" rx="4" fill="#fffdf7" transform="rotate(-9 95 128)"/><rect x="74" y="84" width="110" height="144" rx="4" fill="#fffdf7" transform="rotate(4 129 156)"/><path d="M100 120h58M98 142h58M96 164h40" fill="none" stroke="#17140f" stroke-width="5"/><path d="M206 156h52m-18-18l18 18-18 18" fill="none" stroke="#17140f" stroke-width="8"/><rect x="276" y="86" width="96" height="128" rx="4" fill="#ffd23f"/><path d="M294 120h60M294 142h60M294 164h36" fill="none" stroke="#17140f" stroke-width="5"/><text x="324" y="256" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">2 MB</text></svg></span><span class="tx"><b>How to merge, split and compress PDFs without uploading them</b><em>Your payslip does not need to travel to another country to lose weight.</em><small>9 min read · myPDF</small></span></a></li><li data-c="office" data-t="stilldusk papers and office"><a class="gd-c" style="--k:#8fb4ff" href="focus-sessions-that-work.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 40h140v20q0 46-46 86 46 40 46 86v20H130v-20q0-46 46-86-46-40-46-86z" fill="#fffdf7"/><path d="M150 72h100q-8 32-50 66-42-34-50-66z" fill="#ffd23f"/><path d="M146 236q8-34 54-50 46 16 54 50z" fill="#ffd23f"/><path d="M200 140v46" fill="none" stroke="#17140f" stroke-width="4"/><path d="M112 40h176M112 252h176" fill="none" stroke="#17140f" stroke-width="10"/><rect x="318" y="168" width="50" height="88" rx="9" fill="#17140f" transform="rotate(14 343 212)"/></svg></span><span class="tx"><b>Focus sessions that work: a simple system for deep work</b><em>One thing. Written down. Then the timer.</em><small>9 min read · Stilldusk</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I can build you a website · useful-indeed</title>
+<meta name="description" content="Answer eight short questions and watch a rough version of your website come together. Then send it to me, and we talk about the real one.">
+<meta property="og:site_name" content="useful-indeed">
+<meta property="og:title" content="I can build you a website">
+<meta property="og:description" content="Answer eight short questions and watch a rough version of your website come together.">
+<meta property="og:url" content="https://useful-indeed.com/build.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://useful-indeed.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QZY61DZ0G"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QZY61DZ0G');</script>
+<link rel="canonical" href="https://useful-indeed.com/build.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="logos/useful-indeed.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Baloo+2:wght@500;700&family=Cormorant+Garamond:wght@500;600&family=DM+Serif+Display&family=Space+Grotesk:wght@400;600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="useful-indeed/footer.css">
+<script src="version-log.js"></script>
+<style>
+/* VOICE: one person at a desk, asking good questions. Plain, warm, no sales talk.
+   IDEA: while you answer, a paper model of your website is put together on the yellow desk, and every answer drops a ball into the U.
+   COLOUR and TYPE: the homepage's paper, ink and highlighter; Instrument Serif for the questions. */
+:root{--paper:#f1ebdd;--ink:#17140f;--mut:#655d4e;--line:#cfc5ad;--hi:#ffd23f;--sheet:#fffdf7;--serif:'Instrument Serif',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}body{background:var(--paper);color:var(--ink);font:500 17px/1.5 var(--sans);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}:focus-visible{outline:3px solid #2747d4;outline-offset:3px;border-radius:6px}
+.bw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:100vh;min-height:100dvh}
+.bq{padding:26px clamp(20px,4.4vw,68px) 0;display:flex;flex-direction:column}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:16px}.bh a{font:italic 400 28px/1 var(--serif);text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px}.bh a img{width:36px;height:36px}.bh span{color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+.bs{flex:1;display:flex;flex-direction:column;justify-content:center;padding:34px 0 30px;max-width:640px}
+.bs h1,.bs h2{font:400 clamp(40px,4.5vw,66px)/.98 var(--serif);letter-spacing:-.02em;margin:0 0 14px;outline:0}.bs>p{margin:0 0 24px;color:#3a342a;font-size:18px;max-width:46ch}.in{animation:in .38s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateX(26px)}}.in.bk{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-26px)}}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;border:0;margin:0 0 22px;padding:0}.op legend{padding:0;margin:0 0 9px;font-weight:700}
+.op label{position:relative;display:flex;align-items:center;gap:11px;background:var(--sheet);border:2px solid var(--line);border-radius:12px;padding:11px 14px;min-height:56px;font-weight:600;cursor:pointer;line-height:1.2;transition:transform .15s,border-color .15s}.op label:hover{border-color:var(--ink)}.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.op label:has(:checked){border-color:var(--ink);background:var(--hi)}.op label:has(:focus-visible){outline:3px solid #2747d4;outline-offset:2px}.op svg{width:30px;height:30px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.op.ch{display:flex;flex-wrap:wrap;gap:8px}.op.ch legend{width:100%}.op.ch label{min-height:46px;padding:8px 16px;border-radius:99px}
+.op.st{grid-template-columns:repeat(3,minmax(0,1fr))}.op.st label{display:block;padding:14px;min-height:104px}.op.st b{display:block;font-size:30px;line-height:1.05;margin-bottom:8px;font-weight:400}.op.st small{font-size:14px;font-weight:500;display:block;line-height:1.3}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw label{width:46px;height:46px;min-height:0;border-radius:50%;padding:0;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line)}.sw label:has(:checked){border-color:var(--paper);box-shadow:0 0 0 3px var(--ink)}
+.f{display:block;font-weight:700;margin:0 0 18px}.f small{font-weight:500;color:var(--mut)}.f :is(input,textarea,select){display:block;width:100%;margin-top:7px;background:var(--sheet);border:2px solid var(--line);border-radius:12px;padding:13px 15px;min-height:54px;font-weight:500;font-size:17px}.f :is(input,textarea):focus{border-color:var(--ink);outline:0;box-shadow:0 0 0 4px var(--hi)}.f textarea{min-height:104px;resize:vertical}.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.hv{list-style:none;margin:0 0 22px;padding:0;border-top:2px solid var(--ink)}.hv li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.hv li>span{flex:1 1 140px;font-weight:600}.hv fieldset{border:0;margin:0;padding:0;display:flex;gap:5px}.hv label{position:relative;padding:8px 13px;border-radius:99px;border:2px solid var(--line);background:var(--sheet);font-size:15px;font-weight:600;cursor:pointer}.hv input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.hv label:has(:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}.hv label:has(:focus-visible){outline:3px solid #2747d4;outline-offset:2px}
+.nv{display:flex;align-items:center;gap:12px;position:sticky;bottom:0;background:var(--paper);padding:14px 0 max(18px,env(safe-area-inset-bottom));z-index:5;border-top:2px solid var(--ink)}.bt{border:2px solid var(--ink);background:none;border-radius:99px;padding:13px 26px;font-weight:700;min-height:54px}.bt.go{background:var(--ink);color:var(--paper)}.bt.go:hover{box-shadow:4px 4px 0 var(--hi)}.bt:disabled{opacity:.5}.nv p{margin:0;font-size:15px;color:#9c2b12;font-weight:600;flex:1}
+.su{background:var(--sheet);border:2px solid var(--ink);border-radius:4px;padding:18px 20px;margin:0 0 20px;font:400 14px/1.6 'IBM Plex Mono',ui-monospace,monospace;max-height:290px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.sm{font-size:14.5px;color:var(--mut);margin:0 0 8px}.sm a{color:inherit}
+/* the desk */
+.bd{background:var(--hi);position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;padding:clamp(18px,3vw,44px)}
+.mk{width:min(640px,100%);height:min(76vh,720px);background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:12px 14px 0 #17140f;display:flex;flex-direction:column;overflow:hidden;color:var(--mi);font-family:var(--mf);transition:background .4s;container-type:inline-size}
+.mb{display:flex;align-items:center;gap:7px;background:#17140f;color:#f1ebdd;padding:10px 14px;font:500 13px/1 'IBM Plex Mono',monospace;flex:none}.mb i{width:11px;height:11px;border-radius:50%;background:#ff5e7e}.mb i:nth-child(2){background:#ffd23f}.mb i:nth-child(3){background:#3ec7c0}.mb span{margin-left:10px;background:#3a342a;border-radius:99px;padding:6px 14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp{flex:1;overflow:auto;background:var(--mg);scrollbar-width:thin}.mp section{padding:26px 30px}.mp h3{font:var(--mw) 24px/1.1 var(--mh);margin:0 0 12px}.mp p{margin:0;font-size:14.5px;line-height:1.5}
+.mn{display:flex;align-items:center;gap:14px;padding:16px 30px;flex-wrap:wrap}.mn b{font:var(--mw) 21px/1 var(--mh);margin-right:auto}.mn span{font-size:13.5px;font-weight:600}
+.mhero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:var(--ma);color:var(--mo)}.mhero h3{font-size:clamp(28px,8cqi,46px);line-height:1;overflow-wrap:anywhere}.mhero svg{width:100%;height:auto;display:block}.mbt{display:inline-block;margin-top:16px;background:var(--mo);color:var(--ma);padding:10px 18px;border-radius:var(--mr);font-weight:700;font-size:14px}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gr div{background:color-mix(in srgb,var(--ma) 16%,var(--mg));border-radius:var(--mr);padding:12px;font-size:13.5px;font-weight:600;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}.gr em{font-style:normal;opacity:.75;font-weight:500}.ln{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed color-mix(in srgb,var(--mi) 40%,transparent);padding:7px 0;font-size:14.5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:300px;font-size:12.5px;text-align:center}.cal i{font-style:normal;padding:6px 0;border-radius:var(--mr);background:color-mix(in srgb,var(--mi) 8%,var(--mg))}.cal i.x{background:var(--ma);color:var(--mo)}
+.ms{display:flex;gap:10px;flex-wrap:wrap}.ms span{border:1.5px solid color-mix(in srgb,var(--mi) 45%,transparent);border-radius:var(--mr);padding:9px 13px;font-size:13.5px;font-weight:600}.ms .d{background:var(--mi);color:var(--mg)}
+.pop{animation:pop .5s cubic-bezier(.25,1.5,.5,1) both}@keyframes pop{from{transform:translateY(-34px) rotate(-2deg);opacity:0}}
+.chat{position:absolute;right:16px;bottom:16px;background:var(--ma);color:var(--mo);border-radius:99px;padding:10px 16px;font-size:13.5px;font-weight:700}.mw2{position:relative;flex:1;min-height:0;display:flex}.mw2 .mp{width:100%}
+.sent{position:absolute;inset:0;display:grid;place-items:center;background:#17140fb8;color:#fff;font:italic 400 64px/1 var(--serif);text-align:center}.sent span{background:#16a34a;padding:18px 34px 22px;transform:rotate(-6deg);border:3px solid #fff;animation:pop .6s cubic-bezier(.25,1.6,.5,1) both}
+.ju{position:absolute;right:clamp(14px,2.2vw,34px);bottom:clamp(12px,2vw,28px);width:clamp(76px,8vw,118px);filter:drop-shadow(0 3px 0 #17140f22)}.ju circle.b{opacity:0;transform:translateY(-70px)}.ju circle.b.on{opacity:1;transform:none;transition:transform .55s cubic-bezier(.4,1.5,.5,1),opacity .1s}
+@media(max-width:900px){.bw{display:flex;flex-direction:column}.bd{order:-1;position:relative;height:264px;padding:18px 18px 0;place-items:start center}.mk{height:340px;border-radius:12px 12px 0 0;box-shadow:8px 8px 0 #17140f}.ju{width:66px;bottom:10px;right:10px}.bq{padding:16px 18px 0;flex:1}.bs{justify-content:flex-start;padding:24px 0 24px}.op.st{grid-template-columns:1fr 1fr}.bh a{font-size:24px}.nv{padding-right:0}}
+@media(max-width:480px){.op{grid-template-columns:1fr 1fr}.op label{padding:10px;gap:8px;font-size:15.5px}.op svg{width:24px;height:24px}.f2{grid-template-columns:1fr}.mp section{padding:20px}.mn{padding:13px 20px}.bt{padding:12px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="bw">
+<div class="bq">
+<header class="bh"><a href="./"><img src="logos/useful-indeed.svg" alt="">useful, indeed.</a><span id="ct" aria-live="polite"></span></header>
+<form class="bs" id="fm" novalidate></form>
+<div class="nv"><button type="button" class="bt" id="bk">Back</button><button type="button" class="bt go" id="nx">Next</button><p id="er" role="alert"></p></div>
+</div>
+<aside class="bd" aria-label="A rough model of your website"><div class="mk" id="mk" aria-hidden="true"></div><svg class="ju" viewBox="22 6 92 106" aria-hidden="true"><path d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke="#17140f" stroke-width="14" stroke-linecap="round"/><g id="balls"></g><circle cx="104" cy="104" r="6" fill="#17140f"/></svg></aside>
+</main>
+<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<footer class="ui-foot">
+  <div class="ui-foot-in">
+    <span class="ui-foot-kick">More small, free tools</span>
+    <a class="ui-foot-brand" href="https://useful-indeed.com" title="More small, free tools on useful-indeed"><svg viewBox="22 10 90 100" aria-hidden="true"><path class="ui-foot-u" d="M36 46v28a28 28 0 0 0 56 0V46" fill="none" stroke-width="14" stroke-linecap="round"/><g><circle class="ui-foot-d" cx="56" cy="86" r="6" fill="#8b5cf6"/><circle class="ui-foot-d" cx="72" cy="86" r="6" fill="#e9a512"/><circle class="ui-foot-d" cx="50" cy="72" r="6" fill="#ffd23f"/><circle class="ui-foot-d" cx="64" cy="72" r="6" fill="#ce1126"/><circle class="ui-foot-d" cx="78" cy="72" r="6" fill="#ff5e7e"/><circle class="ui-foot-d" cx="57" cy="58" r="6" fill="#16a34a"/><circle class="ui-foot-d" cx="71" cy="58" r="6" fill="#3ec7c0"/><circle class="ui-foot-d" cx="64" cy="42" r="6" fill="#5b8cff"/><circle class="ui-foot-d" cx="50" cy="28" r="6" fill="#2F5D8A"/><circle class="ui-foot-d" cx="80" cy="22" r="6" fill="#a594ff"/></g><circle class="ui-foot-k" cx="104" cy="104" r="6"/></svg><span class="ui-foot-w">useful, indeed.</span><span class="ui-foot-arr" aria-hidden="true">&#8599;</span></a>
+    <div class="ui-foot-side">
+      <nav class="ui-foot-nav" aria-label="Site"><a href="./">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="contact.html">Contact</a></nav>
+      <div class="ui-foot-act"><button type="button" class="ui-foot-ver" data-ui-ver>v1.0 · Version log</button></div>
+      <div class="ui-foot-copy">&copy; <span data-ui-year>2026</span> useful-indeed &middot; runs in your browser</div>
+    </div>
+  </div>
+</footer>
+<script>
+(()=>{'use strict';
+const KEY='2d98fe4b-2366-4e33-9aa5-a0e1a8b95558',$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=p=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${p}"/></svg>`;
+/* kind: icon, name, pages it starts with, things it starts with, headline, picture */
+const KIND={shop:['M5 12h22l-2 15H7zM11 12V9a5 5 0 0 1 10 0v3','Online shop',['Home','Shop','About','Contact'],['Online orders','Contact form'],'Made well. Sent fast.'],
+food:['M9 5v10a3 3 0 0 0 6 0V5M12 5v22M22 5c-4 3-4 10 0 11v11','Food or cafe',['Home','Menu','Visit us','Contact'],['Map','Opening hours'],'Come hungry.'],
+service:['M20 6a6 6 0 0 0-7 8L5 22l5 5 8-8a6 6 0 0 0 8-7l-4 3-4-4z','Service business',['Home','Services','Prices','About','Contact'],['Contact form','Bookings'],'Fixed right, the first time.'],
+folio:['M4 8h24v18H4zM4 21l7-6 5 4 5-5 7 6M12 13h.01','Portfolio',['Home','Work','About','Contact'],['Gallery','Contact form'],'Things I made.'],
+org:['M16 4v8M12 8h8M6 27V16l10-5 10 5v11zM13 27v-6h6v6','Church, school or group',['Home','About','News','Events','Contact'],['Events calendar','Contact form'],'You are welcome here.'],
+event:['M5 8h22v19H5zM5 14h22M11 5v5M21 5v5M16 18l1.500 3 3.500.3-2.600 2.200','Event or wedding',['Home','Program','Visit us','RSVP'],['RSVP or sign-up','Map'],'Save the date.'],
+app:['M4 6h24v16H4zM11 27h10M16 22v5M10 12l-3 3 3 3M22 12l3 3-3 3','Web app or system',['Home','Features','Help','Contact'],['User accounts','Admin page'],'Less typing. More doing.'],
+other:['M16 5v0M12 12a4 4 0 1 1 6 3.500c-1.500 1-2 1.500-2 3.500M16 25h.01','Something else',['Home','About','Contact'],['Contact form'],'Here we are.']};
+const PAGES=['Home','About','Services','Shop','Menu','Prices','Work','Gallery','News','Events','Program','FAQ','Visit us','RSVP','Features','Help','Contact'],
+FEAT=['Contact form','Online orders','Online payment','Bookings','RSVP or sign-up','Events calendar','User accounts','Admin page','Gallery','Map','Opening hours','Live chat','Newsletter','Blog I can edit','Search','Two languages'],
+LOOK={clean:['Clean','Lots of white, easy to scan',"'Hanken Grotesk'",700,'#ffffff','#17171c','8px'],bold:['Bold','Big type, strong colour',"'Archivo Black'",400,'#fff8ec','#111111','0px'],warm:['Warm','Friendly, a little old-school',"'DM Serif Display'",400,'#fbf3e6','#3a2317','14px'],elegant:['Elegant','Thin lines, quiet space',"'Cormorant Garamond'",600,'#f7f6f3','#22252b','0px'],playful:['Playful','Round and cheerful',"'Baloo 2'",700,'#fffdf5','#2a2450','22px'],dark:['Dark','Night mode, modern',"'Space Grotesk'",600,'#14161d','#eef0f6','10px']},
+COLS=['#2747d4','#c8362b','#0d7a4f','#e0892a','#7a3bb8','#0e7c8c','#d84c7f','#2b2b2b'],
+HAVE=['Logo','Photos','Text for the pages','Domain name','Hosting'],WHEN=['As soon as possible','In about a month','In two or three months','No rush'],
+MONEY={PHP:['Under ₱15,000','₱15,000 to ₱40,000','₱40,000 to ₱100,000','Over ₱100,000','Not sure yet'],USD:['Under $300','$300 to $800','$800 to $2,000','Over $2,000','Not sure yet']};
+const blank=()=>({kind:'',name:'',what:'',now:'',pages:[],feat:[],more:'',look:'clean',col:COLS[0],like:'',have:{},when:'',cur:'PHP',money:'',me:'',mail:'',tel:'',how:'Email',note:''});
+let a=blank(),n=0,max=0,sent=false,t0=Date.now();try{const x=JSON.parse(localStorage.getItem('ui-build'));if(x&&x.a){a={...a,...x.a};n=Math.min(7,x.n|0);max=Math.min(7,x.max|0)}}catch{}
+const keep=()=>{try{localStorage.setItem('ui-build',JSON.stringify({a,n,max}))}catch{}};
+const pick=(nm,list,cur,multi,cls='')=>list.map(([v,h,st])=>`<label${st?` style="${st}"`:''}><input type="${multi?'checkbox':'radio'}" name="${nm}" value="${esc(v)}"${(multi?cur.includes(v):cur===v)?' checked':''}>${h}</label>`).join('');
+const field=(nm,l,ph,o={})=>`<label class="f">${l}${o.opt?' <small>(optional)</small>':''}${o.area?`<textarea name="${nm}" maxlength="${o.max||1200}" placeholder="${esc(ph)}">${esc(a[nm])}</textarea>`:`<input name="${nm}" type="${o.type||'text'}" maxlength="${o.max||120}" autocomplete="${o.ac||'off'}" placeholder="${esc(ph)}" value="${esc(a[nm])}">`}</label>`;
+const Q=[
+()=>`<h1 id="qh" tabindex="-1">I can build you a website. What is it for?</h1><p>Eight short questions. Your answers build a rough model on the yellow desk while you go.</p><fieldset class="op"><legend hidden>What is it for?</legend>${pick('kind',Object.entries(KIND).map(([k,v])=>[k,ic(v[0])+v[1]]),a.kind)}</fieldset>`,
+()=>`<h2 id="qh" tabindex="-1">What is it called?</h2><p>A working name is fine.</p>${field('name','Name','Aling Nena’s Bakery',{max:60})}${field('what','What do you do, in one sentence?','We bake pandesal and birthday cakes in San Isidro.',{max:160,opt:1})}${field('now','Do you have a website or page now?','Link, or leave it empty',{opt:1,max:200})}`,
+()=>`<h2 id="qh" tabindex="-1">Which pages do you need?</h2><p>I ticked the usual ones. Most small websites are fine with four or five.</p><fieldset class="op ch"><legend hidden>Pages</legend>${pick('pages',PAGES.map(p=>[p,p]),a.pages,1)}</fieldset>`,
+()=>`<h2 id="qh" tabindex="-1">What should it be able to do?</h2><p>Each one takes time to build, so start with what you would miss on day one.</p><fieldset class="op ch"><legend hidden>Features</legend>${pick('feat',FEAT.map(p=>[p,p]),a.feat,1)}</fieldset>${field('more','Anything else it must do?','Customers should see if an item is sold out.',{area:1,opt:1})}`,
+()=>`<h2 id="qh" tabindex="-1">How should it feel?</h2><p>This is only a direction. The real design is drawn for you.</p><fieldset class="op st"><legend hidden>Style</legend>${pick('look',Object.entries(LOOK).map(([k,v])=>[k,`<b style="font-family:${v[2]},sans-serif;font-weight:${v[3]}">${v[0]}</b><small>${v[1]}</small>`]),a.look)}</fieldset><fieldset class="op ch sw"><legend>Main colour</legend>${pick('col',COLS.map((c,i)=>[c,`<span style="position:absolute;clip-path:inset(50%)">Colour ${i+1}</span>`,'background:'+c]),a.col)}</fieldset>${field('like','Websites you like','Links, and what you like about them',{area:1,opt:1})}`,
+()=>`<h2 id="qh" tabindex="-1">What do you have already?</h2><p>“No” is a perfectly good answer. It only tells me what to help with.</p><ul class="hv">${HAVE.map((h,i)=>`<li><span>${h}</span><fieldset><legend hidden>${h}</legend>${pick('have'+i,[['Yes','Yes'],['No','No'],['Help me','Help me']],a.have[h]||'')}</fieldset></li>`).join('')}</ul>`,
+()=>`<h2 id="qh" tabindex="-1">When, and for how much?</h2><p>A budget is not a price. It helps me suggest the version that fits it.</p><fieldset class="op ch"><legend>When do you need it?</legend>${pick('when',WHEN.map(p=>[p,p]),a.when)}</fieldset><fieldset class="op ch"><legend>Currency</legend>${pick('cur',[['PHP','Peso'],['USD','US dollar']],a.cur)}</fieldset><fieldset class="op ch" id="mny"><legend>Budget</legend>${pick('money',MONEY[a.cur].map(p=>[p,p]),a.money)}</fieldset>`,
+()=>`<h2 id="qh" tabindex="-1">Who do I write back to?</h2><p>Read your brief below, then send it. I answer by hand, so it can take a few days.</p><div class="f2">${field('me','Your name','',{max:80,ac:'name'})}${field('mail','Email','',{type:'email',ac:'email'})}</div><div class="f2">${field('tel','Phone or chat name','Viber, Messenger, WhatsApp',{opt:1,ac:'tel'})}<label class="f">Best way to reach you<select name="how">${['Email','Phone call','Chat'].map(h=>`<option${a.how===h?' selected':''}>${h}</option>`).join('')}</select></label></div>${field('note','Anything I should know?','',{area:1,opt:1,max:2000})}<div class="su" id="su" tabindex="0" aria-label="Your brief"></div><p class="sm">Your answers stay in this browser until you press Send. After that they come to me by email, through Web3Forms, and I use them only to answer you. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>`,
+()=>`<h2 id="qh" tabindex="-1">Sent. Thank you, ${esc(a.me.split(' ')[0])}.</h2><p>I read every brief myself and will write to ${esc(a.mail)}. Keep a copy of yours if you like.</p><div class="su" tabindex="0" aria-label="Your brief">${esc(brief())}</div>`];
+function brief(){const k=KIND[a.kind],L=[['For',k?k[1]:''],['Name',a.name],['About',a.what],['Website now',a.now||'None'],['Pages',a.pages.join(', ')],['Should do',a.feat.join(', ')],['Also',a.more],['Style',LOOK[a.look][0]+', colour '+a.col],['Likes',a.like],['Has',HAVE.filter(h=>a.have[h]==='Yes').join(', ')],['Needs help with',HAVE.filter(h=>a.have[h]==='Help me').join(', ')],['Does not have',HAVE.filter(h=>a.have[h]==='No').join(', ')],['When',a.when],['Budget',a.money],['Contact',[a.me,a.mail,a.tel,'prefers '+a.how.toLowerCase()].filter(Boolean).join(', ')],['Note',a.note]];return L.filter(x=>x[1]).map(([x,y])=>x+': '+y).join('\n')}
+/* ---- the model ---- */
+const lum=c=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return(r*299+g*587+b*114)/255e3};
+const PIC={shop:'<path d="M60 70h120l-10 90H70z" fill="O"/><path d="M90 78V58a30 30 0 0 1 60 0v20" fill="none" stroke="O" stroke-width="9"/><circle cx="120" cy="115" r="14" fill="A"/>',food:'<ellipse cx="120" cy="150" rx="92" ry="14" fill="O"/><path d="M50 120a70 62 0 0 1 140 0z" fill="O"/><path d="M95 40q10-14 0-28M120 40q10-14 0-28M145 40q10-14 0-28" stroke="O" stroke-width="6" fill="none" stroke-linecap="round"/>',service:'<rect x="44" y="76" width="152" height="84" rx="10" fill="O"/><path d="M92 76V56h56v20" fill="none" stroke="O" stroke-width="10"/><rect x="106" y="106" width="28" height="22" rx="4" fill="A"/>',folio:'<rect x="40" y="30" width="110" height="80" fill="O"/><rect x="90" y="84" width="110" height="80" fill="O" stroke="A" stroke-width="7"/><circle cx="120" cy="112" r="10" fill="A"/><path d="M98 158l36-34 24 20 14-12 24 26z" fill="A"/>',org:'<path d="M40 164V96l80-44 80 44v68z" fill="O"/><path d="M104 164v-38a16 16 0 0 1 32 0v38z" fill="A"/><path d="M120 46V14M106 26h28" stroke="O" stroke-width="8"/>',event:'<path d="M120 150C60 108 62 58 94 58c16 0 26 16 26 16s10-16 26-16c32 0 34 50-26 92z" fill="O"/><circle cx="52" cy="46" r="7" fill="O"/><circle cx="196" cy="40" r="9" fill="O"/><circle cx="188" cy="146" r="6" fill="O"/>',app:'<rect x="36" y="34" width="168" height="104" rx="10" fill="O"/><path d="M58 112V90M84 112V72M110 112V84M136 112V58M162 112V70" stroke="A" stroke-width="13"/><path d="M90 164h60" stroke="O" stroke-width="11" stroke-linecap="round"/>',other:'<circle cx="92" cy="100" r="46" fill="O"/><rect x="118" y="56" width="74" height="74" fill="O" stroke="A" stroke-width="7"/><path d="M150 104l38 62h-76z" fill="O" stroke="A" stroke-width="7"/>'};
+let seen='';
+function model(){const L=LOOK[a.look],k=KIND[a.kind],o=lum(a.col)>.62?'#17140f':'#ffffff',m=$('#mk');const nm=a.name||'Your name here',sl=(a.name||'yourwebsite').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'')||'yourwebsite';
+for(const[p,v]of Object.entries({'--ma':a.col,'--mo':o,'--mg':L[4],'--mi':L[5],'--mh':L[2]+',serif','--mw':L[3],'--mr':L[6],'--mf':"'Hanken Grotesk',sans-serif"}))m.style.setProperty(p,v);
+const B=[];const add=(id,h)=>B.push([id,h]);const has=f=>a.feat.includes(f),pg=p=>a.pages.includes(p);
+add('nav',`<div class="mn"><b>${esc(nm)}</b>${a.pages.filter(p=>p!=='Home').slice(0,5).map(p=>`<span>${p}</span>`).join('')}${has('Two languages')?'<span>EN / FIL</span>':''}${has('Search')?'<span>Search</span>':''}${has('User accounts')?'<span>Log in</span>':''}</div>`);
+add('hero'+a.kind,`<section class="mhero"><div><h3>${k?k[4]:'Your headline goes here.'}</h3><p>${esc(a.what||'One clear sentence about what you do, and for whom.')}</p><span class="mbt">${has('Online orders')?'Order now':has('Bookings')?'Book a time':has('RSVP or sign-up')?'Say yes':'Get in touch'}</span></div>${k?`<svg viewBox="0 0 240 180">${PIC[a.kind].replace(/"O"/g,`"${o}"`).replace(/"A"/g,`"${a.col}"`)}</svg>`:''}</section>`);
+if(has('Opening hours'))add('hours','<section><h3>Open</h3><div class="ln"><span>Monday to Friday</span><b>7:00 to 6:00</b></div><div class="ln"><span>Saturday</span><b>7:00 to 12:00</b></div></section>');
+if(pg('Menu'))add('menu','<section><h3>Menu</h3><div class="ln"><span>House favourite</span><b>120</b></div><div class="ln"><span>Something warm</span><b>95</b></div><div class="ln"><span>Something sweet</span><b>80</b></div></section>');
+if(pg('Shop')||has('Online orders'))add('shop',`<section><h3>${pg('Shop')?'Shop':'Order online'}</h3><div class="gr"><div>Item one<em>Add to cart</em></div><div>Item two<em>Add to cart</em></div><div>Item three<em>Sold out</em></div></div></section>`);
+if(has('Online payment'))add('pay','<section><h3>Pay your way</h3><div class="ms"><span>GCash</span><span>Card</span><span>Bank transfer</span></div></section>');
+if(pg('Services')||pg('Prices'))add('svc',`<section><h3>${pg('Services')?'Services':'Prices'}</h3><div class="gr"><div>Small job</div><div>Regular job</div><div>Big job</div></div></section>`);
+if(has('Bookings'))add('book','<section><h3>Pick a day</h3><div class="cal">'+Array.from({length:21},(_,i)=>`<i${[9,12,15].includes(i)?' class="x"':''}>${i+1}</i>`).join('')+'</div></section>');
+if(has('Events calendar')||pg('Events')||pg('Program'))add('ev','<section><h3>Coming up</h3><div class="ln"><span>Saturday, 4:00 PM</span><b>Everybody is invited</b></div><div class="ln"><span>Sunday, 9:00 AM</span><b>Bring a friend</b></div></section>');
+if(has('Gallery')||pg('Gallery')||pg('Work'))add('gal','<section><h3>'+(pg('Work')?'Work':'Gallery')+'</h3><div class="gr"><div></div><div></div><div></div></div></section>');
+if(has('Blog I can edit')||pg('News'))add('news','<section><h3>News</h3><div class="ln"><span>You write this yourself</span><b>Today</b></div></section>');
+if(has('Admin page'))add('adm','<section><h3>Only you see this</h3><div class="ms"><span class="d">Admin page</span><span>12 new messages</span><span>Edit a page</span></div></section>');
+if(pg('FAQ'))add('faq','<section><h3>Questions</h3><div class="ln"><span>Do you deliver?</span><b>+</b></div><div class="ln"><span>Are you open on holidays?</span><b>+</b></div></section>');
+if(has('Map')||pg('Visit us'))add('map','<section><h3>Find us</h3><svg viewBox="0 0 400 120" style="width:100%;display:block"><rect width="400" height="120" fill="'+a.col+'" opacity=".15"/><path d="M0 80Q120 40 210 70T400 30M120 0v120M290 0v120" stroke="'+L[5]+'" stroke-width="7" opacity=".3" fill="none"/><path d="M210 78c-16-20-20-27-20-35a20 20 0 0 1 40 0c0 8-4 15-20 35z" fill="'+a.col+'"/></svg></section>');
+if(has('Contact form')||has('RSVP or sign-up')||pg('Contact'))add('con',`<section><h3>${has('RSVP or sign-up')?'Are you coming?':'Write to us'}</h3><div class="ms"><span>Name</span><span>Email</span><span>Message</span><span class="d">Send</span></div></section>`);
+if(has('Newsletter'))add('nl','<section><h3>News by email</h3><div class="ms"><span>you@example.com</span><span class="d">Join</span></div></section>');
+const ids=B.map(x=>x[0]).join(),old=seen.split(',');const pos=m.querySelector('.mp')?.scrollTop||0,fresh=B.findIndex(([i])=>seen&&!old.includes(i));
+m.innerHTML=`<div class="mb"><i></i><i></i><i></i><span>${esc(sl)}.com</span></div><div class="mw2"><div class="mp">${B.map(([i,h])=>`<div class="${seen&&!old.includes(i)?'pop':''}">${h}</div>`).join('')}</div>${has('Live chat')?'<div class="chat">Chat with us</div>':''}${sent?'<div class="sent"><span>On its way</span></div>':''}</div>`;
+const mp=m.querySelector('.mp');mp.scrollTop=pos;if(fresh>1)mp.scrollTop=Math.max(0,mp.children[fresh].offsetTop-mp.offsetTop-60);seen=ids}
+const DOT=[[56,86,'#8b5cf6'],[72,86,'#e9a512'],[50,72,'#ff5e7e'],[64,72,'#ce1126'],[78,72,'#3ec7c0'],[57,58,'#16a34a'],[71,58,'#5b8cff'],[64,42,'#f1ebdd']];
+$('#balls').innerHTML=DOT.map(([x,y,c])=>`<circle class="b" cx="${x}" cy="${y}" r="6.500" fill="${c}" stroke="#17140f" stroke-width="1.500"/>`).join('');
+function show(back){const f=$('#fm');f.innerHTML=Q[sent?8:n]();f.classList.remove('in','bk');void f.offsetWidth;f.classList.add('in');back&&f.classList.add('bk');$('#ct').textContent=sent?'':`Question ${n+1} of 8`;$('#bk').hidden=n===0&&!sent;$('#bk').textContent=sent?'Start another one':'Back';$('#nx').textContent=sent?'Copy my brief':n===7?'Send it':'Next';$('#er').textContent='';[...document.querySelectorAll('#balls .b')].forEach((b,i)=>b.classList.toggle('on',sent||i<n));if($('#su'))$('#su').textContent=brief();model()}
+function go(d){n+=d;max=Math.max(max,n);keep();show(d<0);const t=document.querySelector('.bq').getBoundingClientRect().top;if(t<0||innerWidth<=900)scrollTo({top:0});$('#qh').focus({preventScroll:true})}
+const bad=()=>n===0&&!a.kind?'Pick one to start.':n===1&&!a.name.trim()?'Give it a name, even a silly one.':n===2&&!a.pages.length?'Pick at least one page.':n===7&&!a.me.trim()?'I need your name.':n===7&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.mail.trim())?'Check your email address, or I cannot answer.':'';
+$('#fm').addEventListener('input',e=>{const t=e.target,k=t.name;if(!k)return;$('#er').textContent='';
+if(k==='kind'){const had=a.kind;a.kind=t.value;const K=KIND[t.value];if(had!==t.value){a.pages=[...K[2]];a.feat=[...K[3]]}}
+else if(k==='pages'||k==='feat'){const s=new Set(a[k]);t.checked?s.add(t.value):s.delete(t.value);a[k]=(k==='pages'?PAGES:FEAT).filter(x=>s.has(x))}
+else if(/^have\d/.test(k))a.have={...a.have,[HAVE[+k[4]]]:t.value};
+else a[k]=t.value;
+if(k==='cur'){a.money='';$('#mny').innerHTML='<legend>Budget</legend>'+pick('money',MONEY[a.cur].map(p=>[p,p]),'')}
+if($('#su'))$('#su').textContent=brief();keep();model()});
+$('#fm').addEventListener('submit',e=>{e.preventDefault();$('#nx').click()});$('#fm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('#nx').click()}});
+$('#bk').onclick=()=>{if(sent){a=blank();n=max=0;sent=false;seen='';t0=Date.now();keep();show();return}if(n)go(-1)};
+$('#nx').onclick=async()=>{const b=$('#nx'),er=$('#er');if(sent){try{await navigator.clipboard.writeText(brief());b.textContent='Copied'}catch{getSelection().selectAllChildren(document.querySelector('.su'));er.textContent='Selected. Press Ctrl and C.'}return}
+const w=bad();if(w){er.textContent=w;const f=$('#fm').querySelector(n===7?(a.me.trim()?'[name=mail]':'[name=me]'):'input');f&&f.focus();return}
+if(n<7)return go(1);
+const done=()=>{sent=true;try{localStorage.removeItem('ui-build')}catch{}show();$('#qh').focus({preventScroll:true});if(innerWidth<=900)scrollTo({top:0})};
+if($('#botcheck').checked||Date.now()-t0<6000){done();return}
+let last=0;try{last=+sessionStorage.getItem('ui-build-sent')||0}catch{}if(Date.now()-last<6e4){er.textContent='One was just sent. Please wait a minute.';return}
+b.disabled=true;b.textContent='Sending...';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:`[Website inquiry] ${a.name} (${KIND[a.kind][1]}), from ${a.me}`,from_name:'useful-indeed website inquiry',site:'useful-indeed build page',page:location.href,name:a.me,email:a.mail.trim(),message:brief(),botcheck:false})}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)throw 0;try{sessionStorage.setItem('ui-build-sent',Date.now())}catch{}b.disabled=false;done()}
+catch{b.disabled=false;b.textContent='Send it';er.textContent='It did not go through. Check your connection and try again. Your answers are still here.'}};
+show();
+})();
+</script>
+<script src="useful-indeed/badge.js" defer></script>
+</body>
+</html>

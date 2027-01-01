@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns", "description": "One ₱499 product, followed through every fee on each platform: commission, payment, programmes, tax on fees, vouchers and ads. With the break-even price and when your own channel wins.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/shopee-lazada-tiktok-seller-fees.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,17 +187,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</h1><p class="lead">One ₱499 product, followed through every fee on each platform: commission, payment, programmes, tax on fees, vouchers and ads. With the break-even price and when your own channel wins.</p><p class="meta-line">By Sir Troy · December 19, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built Tubo so sellers can see every fee side by side before they set a price. The numbers here are Tubo's sample rates, so swap in your own.</p></aside>
-<p>&quot;Benta naman, pero bakit parang walang pera?&quot; If you sell online, you may have asked this. Sales look good, the item sells every day, but the money left at the end of the month is much smaller than you expected. The answer is usually not one big fee. It's six or seven small ones, each taking a few percent.</p>
+<main class="gd-page" style="--k:#8fd6a4;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Money and work · 10 min read</div><h1>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</h1><p class="gd-hook">Follow one ₱499 sale until it stops shrinking.</p><p class="gd-by">By Sir Troy · December 19, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M60 110l140-56 140 56-140 56z" fill="#d9a066"/><path d="M60 110v110l140 60V166z" fill="#c98a4b"/><path d="M340 110v110l-140 60V166z" fill="#e3b27c"/><path d="M130 82l140 56v40l-28-10V150L102 94z" fill="#fffdf7"/><path d="M262 20h96l30 32-30 32h-96z" fill="#ffd23f"/><circle cx="364" cy="52" r="6" fill="#fffdf7"/><text x="310" y="64" font-size="36" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱499</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">First, a warning about fee rates</a></li><li><a href="#s2">The product</a></li><li><a href="#s3">Where each fee comes from</a></li><li><a href="#s4">The ₱499 item, platform by platform</a></li><li><a href="#s5">Where the ₱499 actually goes</a></li><li><a href="#s6">Your break-even price</a></li><li><a href="#s7">The two costs sellers forget</a></li><li><a href="#s8">Returns and failed deliveries</a></li><li><a href="#s9">When your own channel wins</a></li><li><a href="#s10">Five ways to keep more of each sale</a></li><li><a href="#s11">A quick way to run your own numbers</a></li><li><a href="#s12">Questions people ask</a></li><li><a href="#s13">Try it with your numbers</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">One ₱499 product, followed through every fee on each platform: commission, payment, programmes, tax on fees, vouchers and ads. With the break-even price and when your own channel wins.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">First, a warning about fee rates</a></li><li><a href="#s2">The product</a></li><li><a href="#s3">Where each fee comes from</a></li><li><a href="#s4">The ₱499 item, platform by platform</a></li><li><a href="#s5">Where the ₱499 actually goes</a></li><li><a href="#s6">Your break-even price</a></li><li><a href="#s7">The two costs sellers forget</a></li><li><a href="#s8">Returns and failed deliveries</a></li><li><a href="#s9">When your own channel wins</a></li><li><a href="#s10">Five ways to keep more of each sale</a></li><li><a href="#s11">A quick way to run your own numbers</a></li><li><a href="#s12">Questions people ask</a></li><li><a href="#s13">Try it with your numbers</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Rates change often, so read them from your own seller centre.</span></li><li><span>Vouchers, returns and ads are fees too. They only have other names.</span></li><li><span>Know your break-even price before you join a sale.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built Tubo so sellers can see every fee side by side before they set a price. The numbers here are Tubo's sample rates, so swap in your own.</p></aside>
+<span class="gd-start" hidden></span><p>&quot;Benta naman, pero bakit parang walang pera?&quot; If you sell online, you may have asked this. Sales look good, the item sells every day, but the money left at the end of the month is much smaller than you expected. The answer is usually not one big fee. It's six or seven small ones, each taking a few percent.</p>
 <p>This guide follows one product, priced at ₱499, through the fees on Shopee, Lazada and TikTok Shop, and compares it with selling on Facebook or your own website. You'll see where each peso goes, how to find your break-even price, and when it makes sense to move sales off the marketplaces.</p>
 
-<h2>First, a warning about fee rates</h2>
+<h2 id="s1">First, a warning about fee rates</h2>
 <p>Marketplace fees change often. They differ by category, by seller type (regular, mall or preferred), by country and by campaign. A rate you read in a blog post, including this one, may already be different for your shop.</p>
 <p>So the rates in this guide are <b>sample starting points</b>, the same ones built into Tubo. They're realistic enough to show how fees stack up. Before you make a pricing decision, open your Seller Centre, find the fee page for your category and replace the samples with your own numbers. Tubo lets you edit every rate on each card.</p>
-
-<h2>The product</h2>
+<h2 id="s2">The product</h2>
 <p>Let's say you sell a small home organiser. Here's what one order looks like before any platform takes its cut:</p>
 <ul>
 <li><b>Selling price:</b> ₱499</li>
@@ -131,8 +208,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Orders a month:</b> 300</li>
 </ul>
 <p>Your own costs, before fees, add up to ₱247 an order: product, shipping, packaging and ads. And because of the voucher, the amount the fees are calculated on is ₱469, not ₱499.</p>
-
-<h2>Where each fee comes from</h2>
+<h2 id="s3">Where each fee comes from</h2>
 <p>Every marketplace fee falls into one of five groups. The names differ between platforms, but the logic is the same.</p>
 <ol>
 <li><b>Commission:</b> the platform's main cut, a percentage of the sale. It usually depends on your category.</li>
@@ -142,8 +218,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Tax on fees:</b> fees charged by a platform can carry VAT. In the samples we use 12% on top of the fees.</li>
 </ol>
 <p>The percentages apply to your price minus any voucher you fund. Then tax is added on top of the fees themselves. That second step is easy to forget, and on an 18% fee it adds more than 2 extra percentage points.</p>
-
-<h2>The ₱499 item, platform by platform</h2>
+<h2 id="s4">The ₱499 item, platform by platform</h2>
 <p>Here are the sample rates from Tubo and what they do to one order:</p>
 <ul>
 <li><b>Shopee (sample):</b> 10% commission, 2.24% payment, 6% programmes, 12% tax on fees. Total fees about <b>₱95.81</b>. You keep about <b>₱126</b> an order.</li>
@@ -154,8 +229,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>Over 300 orders a month, that's roughly ₱37,900 on Shopee, ₱44,200 on Lazada and ₱46,100 on TikTok Shop with these sample rates. The difference between the top and bottom marketplace is about ₱8,000 a month for exactly the same product and the same work.</p>
 <p>Notice what that does to the margin. You sell for ₱499, but on Shopee's sample rates you keep about 27% of the ₱469 you received. A quarter of every sale. That's before your own time, rent or returns.</p>
-
-<h2>Where the ₱499 actually goes</h2>
+<figure class="gd-fig"><h3>What you keep from one ₱499 order</h3><div class="gd-fb"><div class="gd-b" style="--v:60.0%"><div><span>Shopee</span><b>₱126</b></div><i></i></div><div class="gd-b" style="--v:70.0%"><div><span>Lazada</span><b>₱147</b></div><i></i></div><div class="gd-b" style="--v:73.3%"><div><span>TikTok Shop</span><b>₱154</b></div><i></i></div><div class="gd-b" style="--v:91.0%"><div><span>Your own website</span><b>₱191</b></div><i></i></div><div class="gd-b on" style="--v:100.0%"><div><span>Facebook or Instagram</span><b>₱210</b></div><i></i></div></div><figcaption>With the sample rates in this guide. Your own channel keeps more, but the marketplace brings the buyers.</figcaption></figure>
+<h2 id="s5">Where the ₱499 actually goes</h2>
 <p>Take the Shopee sample and split one order into pieces:</p>
 <ul>
 <li>₱30 goes to your voucher.</li>
@@ -165,8 +240,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>About ₱126 is left for you.</li>
 </ul>
 <p>The fees are not the biggest piece. Your product cost is. But fees and ads together (about ₱131) are bigger than your profit. That's normal on marketplaces, and it's why small changes in fees or ad spend move your profit so much.</p>
-
-<h2>Your break-even price</h2>
+<h2 id="s6">Your break-even price</h2>
 <p>The break-even price is the lowest price where profit is zero, using the same costs and rates. Below it, every sale loses money. With our costs and the sample rates:</p>
 <ul>
 <li><b>Shopee:</b> about ₱340</li>
@@ -177,20 +251,17 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>These numbers matter most during sales. If a campaign pushes you to sell at ₱349 with the same ₱30 voucher and ₱35 in ads, your Shopee orders make only a few pesos each. Add one return and the whole day loses money. Check the break-even before you join a campaign, not after.</p>
 <p>To work it out yourself: add up your own costs per order (product, shipping, packaging, ads), divide by one minus your total fee rate including tax, then add the voucher back. Or type your numbers into <a href="https://tubo.useful-indeed.com">Tubo</a>, which shows the break-even on each card.</p>
-
-<h2>The two costs sellers forget</h2>
+<h2 id="s7">The two costs sellers forget</h2>
 <h3>Vouchers you fund</h3>
 <p>A ₱30 voucher feels small. On this product it's ₱30 that never reaches you, and the fees are still charged on what's left. At 300 orders a month, that's ₱9,000 in vouchers. Vouchers are worth it when they win sales you wouldn't otherwise get. They're a leak when buyers would have bought anyway.</p>
 <h3>Ads per order</h3>
 <p>Many sellers track ad spend per day, not per order. Divide your monthly ad spend by your monthly orders from ads. If it's ₱35 an order on a product that keeps ₱126, ads are taking more than a fifth of your profit. If ad spend per order climbs above your profit per order, the ad is selling at a loss.</p>
 <p>Run the same product without the voucher and without ads, and the numbers change a lot: on the Shopee sample, profit jumps from about ₱126 to about ₱185 an order. That doesn't mean you should stop ads. It shows how much room you have to test smaller vouchers or tighter ad budgets.</p>
-
-<h2>Returns and failed deliveries</h2>
+<h2 id="s8">Returns and failed deliveries</h2>
 <p>Cash on delivery is popular, and it comes with a cost the fee tables don't show: orders that never get accepted. When a buyer refuses a parcel or isn't home, it comes back to you. You've already paid for packaging, sometimes the shipping, and your item has been on the road for a week or two.</p>
 <p>Say 5 out of every 100 orders come back. Each one costs you about ₱32 in packaging and shipping, and you earn nothing on it. That's about ₱160 per 100 orders, or around ₱1.60 off every order that does go through. Small on its own, but returns rarely come alone: damaged items, wrong sizes and change-of-mind refunds add up the same way.</p>
 <p>Check your return rate in your Seller Centre every month. If it climbs, look for the cause: unclear photos, a size chart that confuses buyers, or long delivery times to certain provinces. Fixing the cause usually beats raising the price.</p>
-
-<h2>When your own channel wins</h2>
+<h2 id="s9">When your own channel wins</h2>
 <p>On paper, Facebook selling and your own website keep the most per order, because there's little or no commission. In practice, three things decide whether that's real:</p>
 <ul>
 <li><b>Traffic:</b> marketplaces bring buyers to you. On your own site, you have to bring them, usually with ads. If your ad cost per order on your own site is much higher than ₱35, the advantage shrinks or disappears.</li>
@@ -198,8 +269,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Your time:</b> answering messages, confirming payments and booking couriers by hand takes hours that marketplaces handle for you.</li>
 </ul>
 <p>A common middle path: keep the marketplaces for new buyers, and give repeat buyers a reason to order directly next time, like an insert card with your page and a small thank-you discount. Repeat orders don't need ads to find you, so they're where your own channel really wins.</p>
-
-<h2>Five ways to keep more of each sale</h2>
+<h2 id="s10">Five ways to keep more of each sale</h2>
 <ol>
 <li><b>Check your category.</b> Commission depends on category. Make sure each product is listed in the right one.</li>
 <li><b>Review programme fees every few months.</b> If a programme doesn't bring extra sales, the fee is just a cost.</li>
@@ -207,8 +277,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Bundle.</b> Selling two items in one order means one shipping cost, one package and one ad click for twice the revenue.</li>
 <li><b>Compare platforms by profit, not by sales.</b> The platform with the most orders isn't always the one paying your bills.</li>
 </ol>
-
-<h2>A quick way to run your own numbers</h2>
+<h2 id="s11">A quick way to run your own numbers</h2>
 <ol>
 <li>Open <a href="https://tubo.useful-indeed.com">Tubo</a> and click Load example to see the ₱499 case from this guide.</li>
 <li>Replace the price, cost, shipping, packaging, voucher and ads with your own.</li>
@@ -217,8 +286,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Change one thing at a time (a smaller voucher, a ₱20 higher price) and watch what happens.</li>
 </ol>
 <p>Everything stays in your browser. Close the tab and your numbers are gone, so take a screenshot if you want to compare later.</p>
-
-<h2>Questions people ask</h2>
+<h2 id="s12">Questions people ask</h2>
 <h3>Which platform has the lowest fees?</h3>
 <p>It depends on your category, your seller type and the programmes you join, and it changes during the year. In Tubo's sample rates, TikTok Shop keeps the most for this product, then Lazada, then Shopee. Your real rates may rank them differently, so plug in your own.</p>
 <h3>Why are fees charged on a price I didn't receive?</h3>
@@ -229,10 +297,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>Often, yes, because buyers filter for it. But it adds a percentage to every order. Compare your sales before and after joining. If orders don't rise enough to cover the extra fee, it's costing you.</p>
 <h3>What profit margin should I aim for?</h3>
 <p>There's no single number, but the margin has to cover returns, damaged items, your own time and slow months. Many small sellers find that a product keeping less than 15% of the price after all costs is hard to sustain.</p>
-
-<h2>Try it with your numbers</h2>
+<h2 id="s13">Try it with your numbers</h2>
 <p><a href="https://tubo.useful-indeed.com">Tubo</a> puts Shopee, Lazada, TikTok Shop, Zalora, Facebook or Instagram and your own website side by side for the same product. It shows the profit per order, per month and the break-even price on each, and it runs in your browser with nothing saved.</p>
-<div class="cta"><img src="../logos/tubo.svg" alt=""><div><b>Tubo</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://tubo.useful-indeed.com">Open Tubo →</a></div><h2>More guides</h2><ul class="glist"><li><a href="buying-land-papers-to-check.html"><b>Buying land in the Philippines: the 10 papers to check first</b><span>The ten documents that tell you whether a lot is safe to buy, where to get each one, what to look for, and the red flags that mean stop. · 10 min read</span></a></li><li><a href="email-signature-gmail-outlook.html"><b>An email signature that works in Gmail and Outlook, and doesn&#x27;t break</b><span>What to put in a professional email signature, why signatures fall apart in other people&#x27;s inboxes, how to paste one into Gmail, Outlook and Apple Mail, and three examples to copy. · 10 min read</span></a></li><li><a href="fancy-fonts-for-your-bio.html"><b>Fancy fonts for your bio: what works on Facebook, Instagram and TikTok</b><span>Why the cursive and bold text in bios isn&#x27;t a font, which styles are safe to paste, bio and username limits, ten styles with real character counts, and when to stay with plain text. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/tubo.svg" alt=""><div><b>Tubo</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://tubo.useful-indeed.com">Open Tubo</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="money" data-t="mp2 calculator money and work"><a class="gd-c" style="--k:#8fd6a4" href="mp2-vs-time-deposit-vs-digital-bank.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="44" y="96" width="92" height="150" rx="16" fill="#fffdf7"/><rect x="52" y="120" width="76" height="118" rx="8" fill="#ffd23f"/><rect x="54" y="78" width="72" height="24" rx="6" fill="#16a34a"/><rect x="156" y="96" width="92" height="150" rx="16" fill="#fffdf7"/><rect x="164" y="158" width="76" height="80" rx="8" fill="#ffd23f"/><rect x="166" y="78" width="72" height="24" rx="6" fill="#5b8cff"/><rect x="268" y="96" width="92" height="150" rx="16" fill="#fffdf7"/><rect x="276" y="190" width="76" height="48" rx="8" fill="#ffd23f"/><rect x="278" y="78" width="72" height="24" rx="6" fill="#e5484d"/><text x="90" y="276" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">MP2</text><text x="202" y="276" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Time</text><text x="314" y="276" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Digital</text></svg></span><span class="tx"><b>Pag-IBIG MP2 vs time deposit vs digital banks: where ₱5,000 a month goes further</b><em>Three places for the same peso.</em><small>10 min read · MP2 Calculator</small></span></a></li><li data-c="money" data-t="before you loan money and work"><a class="gd-c" style="--k:#8fd6a4" href="cash-advance-vs-personal-loan.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M300 0V70q0 34-26 34t-26-26" fill="none" stroke="#17140f" stroke-width="7"/><rect x="70" y="92" width="250" height="158" rx="18" fill="#5b8cff" transform="rotate(-8 195 170)"/><rect x="70" y="124" width="250" height="30" rx="0" fill="#17140f" transform="rotate(-8 195 170)"/><rect x="96" y="184" width="48" height="36" rx="6" fill="#ffd23f" transform="rotate(-8 195 170)"/><text x="238" y="208" font-size="38" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱20,000</text></svg></span><span class="tx"><b>Personal loan vs credit card cash advance: which one costs more?</b><em>Four doors to ₱20,000, and one of them is a trap door.</em><small>9 min read · Before You Loan</small></span></a></li><li data-c="money" data-t="kitamo money and work"><a class="gd-c" style="--k:#8fd6a4" href="salary-negotiation-philippines.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 52h180q16 0 16 16v72q0 16-16 16h-96l-40 36v-36H56q-16 0-16-16V68q0-16 16-16z" fill="#fffdf7"/><path d="M190 128h154q16 0 16 16v64q0 16-16 16h-14v34l-38-34H206q-16 0-16-16v-64q0-16 16-16z" fill="#ffd23f"/><text x="136" y="120" font-size="40" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱35,000</text><text x="275" y="192" font-size="40" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱37,000?</text></svg></span><span class="tx"><b>Salary negotiation in the Philippines: what to say, and when to say it</b><em>There is one best moment to ask. Most people miss it.</em><small>9 min read · Kitamo</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

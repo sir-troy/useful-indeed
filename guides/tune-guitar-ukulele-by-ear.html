@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to tune a guitar or ukulele, with a tuner and by ear", "description": "The notes for each string, what cents mean, a tuner routine that takes three minutes, two ways to tune by ear, why strings drift, and how to train your ear until you need the tuner less.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/tune-guitar-ukulele-by-ear.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 11 min read</div><h1>How to tune a guitar or ukulele, with a tuner and by ear</h1><p class="lead">The notes for each string, what cents mean, a tuner routine that takes three minutes, two ways to tune by ear, why strings drift, and how to train your ear until you need the tuner less.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
-<aside class="note"><b>From the maker</b><p>I made Hum for singing practice first, then added strings because I kept reaching for it to tune a guitar. This guide is the routine I use, plus the ear training that made the tuner less necessary.</p></aside>
-<p>An instrument that's slightly out of tune makes good playing sound bad, and beginners usually blame their fingers. Tuning takes about three minutes once you know the routine. This guide starts with a tuner, because that's the fastest way to get playing, then shows two ways to do it by ear. The second skill grows out of the first.</p>
+<main class="gd-page" style="--k:#ff94a8;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Music and sound · 11 min read</div><h1>How to tune a guitar or ukulele, with a tuner and by ear</h1><p class="gd-hook">Six strings, one quiet room, and the electric fan turned off.</p><p class="gd-by">By Sir Troy · December 24, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M150 290V176q-36-12-36-50V36q0-16 16-16h140q16 0 16 16v90q0 38-36 50v114z" fill="#8a5a34"/><path d="M168 290V126" fill="none" stroke="#fffdf7" stroke-width="3"/><path d="M189 290V90" fill="none" stroke="#fffdf7" stroke-width="3"/><path d="M210 290V54" fill="none" stroke="#fffdf7" stroke-width="3"/><path d="M231 290V126" fill="none" stroke="#fffdf7" stroke-width="3"/><rect x="290" y="40" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="260" cy="52" r="10" fill="#fffdf7"/><rect x="74" y="40" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="140" cy="52" r="10" fill="#fffdf7"/><rect x="290" y="76" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="260" cy="88" r="10" fill="#fffdf7"/><rect x="74" y="76" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="140" cy="88" r="10" fill="#fffdf7"/><rect x="290" y="112" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="260" cy="124" r="10" fill="#fffdf7"/><rect x="74" y="112" width="36" height="22" rx="9" fill="#ffd23f"/><circle cx="140" cy="124" r="10" fill="#fffdf7"/><circle cx="346" cy="222" r="38" fill="#fffdf7"/><path d="M346 234l-14-28M322 222h6M364 222h6" fill="none" stroke="#e5484d" stroke-width="5"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">The notes you're aiming for</a></li><li><a href="#s2">What cents mean</a></li><li><a href="#s3">Tune with Hum, step by step</a></li><li><a href="#s4">By ear, method one: match a reference</a></li><li><a href="#s5">By ear, method two: the fifth fret</a></li><li><a href="#s6">A worked example: the guitar from the closet</a></li><li><a href="#s7">Why strings drift</a></li><li><a href="#s8">Train your ear so you need the tuner less</a></li><li><a href="#s9">When the tuner misbehaves</a></li><li><a href="#s10">Questions people ask</a></li><li><a href="#s11">Start with one string</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">The notes for each string, what cents mean, a tuner routine that takes three minutes, two ways to tune by ear, why strings drift, and how to train your ear until you need the tuner less.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">The notes you're aiming for</a></li><li><a href="#s2">What cents mean</a></li><li><a href="#s3">Tune with Hum, step by step</a></li><li><a href="#s4">By ear, method one: match a reference</a></li><li><a href="#s5">By ear, method two: the fifth fret</a></li><li><a href="#s6">A worked example: the guitar from the closet</a></li><li><a href="#s7">Why strings drift</a></li><li><a href="#s8">Train your ear so you need the tuner less</a></li><li><a href="#s9">When the tuner misbehaves</a></li><li><a href="#s10">Questions people ask</a></li><li><a href="#s11">Start with one string</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>A cent is a hundredth of one fret. Within five, nobody notices.</span></li><li><span>Minus means flat, so tighten. Plus means sharp, so loosen.</span></li><li><span>New strings drift. Stretch them, tune, and do it again.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I made Hum for singing practice first, then added strings because I kept reaching for it to tune a guitar. This guide is the routine I use, plus the ear training that made the tuner less necessary.</p></aside>
+<span class="gd-start" hidden></span><p>An instrument that's slightly out of tune makes good playing sound bad, and beginners usually blame their fingers. Tuning takes about three minutes once you know the routine. This guide starts with a tuner, because that's the fastest way to get playing, then shows two ways to do it by ear. The second skill grows out of the first.</p>
 
-<h2>The notes you're aiming for</h2>
+<h2 id="s1">The notes you're aiming for</h2>
 <p>Strings are counted from the thinnest. On a guitar, string 1 is the thin one closest to the floor and string 6 is the thick one closest to your face.</p>
 <h3>Guitar, standard tuning</h3>
 <ul>
@@ -134,8 +212,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>String 1 (closest to the floor):</b> A, 440 Hz</li>
 </ul>
 <p>The ukulele surprises guitar players. The string nearest your face is not the lowest. G is high, C is the lowest, and that order is called re-entrant tuning. It's why a strummed ukulele sounds bright and bouncy. Soprano, concert and most tenor ukuleles use G C E A. A baritone usually uses D G B E, the same as the four thinnest strings of a guitar. Some tenors use a low G, 196 Hz, and need a thicker string for it.</p>
-
-<h2>What cents mean</h2>
+<figure class="gd-fig"><h3>The guitar, thick to thin</h3><div class="gd-fb gd-pic" tabindex="0" role="group" aria-label="The guitar, thick to thin"><svg class="gd-art" viewBox="0 0 760 300" role="img" aria-label="The guitar, thick to thin. Numbers are vibrations a second. The thin E is exactly four times the thick one." stroke="#17140f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="130" y="24" width="560" height="192" rx="8" fill="#c98a55"/><path d="M130 42H690" fill="none" stroke="#fffdf7" stroke-width="8.0"/><path d="M130 46H690" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="104" y="51" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">E</text><text x="722" y="49" font-size="17" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">82.4</text><path d="M130 73H690" fill="none" stroke="#fffdf7" stroke-width="6.85"/><path d="M130 77H690" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="104" y="82" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><text x="722" y="80" font-size="17" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">110</text><path d="M130 104H690" fill="none" stroke="#fffdf7" stroke-width="5.7"/><path d="M130 108H690" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="104" y="113" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">D</text><text x="722" y="111" font-size="17" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">146.8</text><path d="M130 135H690" fill="none" stroke="#fffdf7" stroke-width="4.550000000000001"/><path d="M130 139H690" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="104" y="144" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">G</text><text x="722" y="142" font-size="17" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">196</text><path d="M130 166H690" fill="none" stroke="#fffdf7" stroke-width="3.4000000000000004"/><path d="M130 170H690" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="104" y="175" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">B</text><text x="722" y="173" font-size="17" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">246.9</text><path d="M130 197H690" fill="none" stroke="#fffdf7" stroke-width="2.25"/><path d="M130 201H690" fill="none" stroke="#17140f" stroke-width="1.5"/><text x="104" y="206" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">E</text><text x="722" y="204" font-size="17" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">329.6</text><text x="410" y="262" font-size="25" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Ukulele, from the string closest to your face: G, C, E, A</text></svg></div><figcaption><span class="gd-sw">Swipe the picture sideways to see all of it.</span>Numbers are vibrations a second. The thin E is exactly four times the thick one.</figcaption></figure>
+<h2 id="s2">What cents mean</h2>
 <p>A tuner shows a note name and a small number with a plus or minus. That number is in cents. The distance from one fret to the next is 100 cents, so 50 cents is halfway to the wrong note.</p>
 <ul>
 <li><b>Minus means flat:</b> the string is too low. Tighten it.</li>
@@ -144,8 +222,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>10 cents or more</b> starts to sound sour in chords, even if a single note sounds fine.</li>
 </ul>
 <p>Don't chase a perfect zero. A plucked string starts a little sharp and settles as it fades, so the number will always move. Read it about a second after you pluck, when it calms down.</p>
-
-<h2>Tune with Hum, step by step</h2>
+<h2 id="s3">Tune with Hum, step by step</h2>
 <p><a href="https://humtuner.useful-indeed.com">Hum</a> runs in your browser, so there's nothing to install and the sound isn't sent anywhere.</p>
 <ol>
 <li><b>Go somewhere quiet.</b> Turn off the electric fan if you can. A steady hum in the room confuses any tuner that listens through a microphone.</li>
@@ -162,8 +239,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 
 <h3>If the string is very far off</h3>
 <p>A tuner shows the nearest note, and it doesn't know which string you meant. After a string change, the thick E might be so loose that it reads as C or B. Tap the peg in Hum to hear the real string, then tighten until yours is close to it before you trust the display. If you've passed the right pitch and it keeps getting harder to turn, stop. You may be an octave too high, and that's how strings snap. Keep your face away from the strings while you tighten.</p>
-
-<h2>By ear, method one: match a reference</h2>
+<h2 id="s4">By ear, method one: match a reference</h2>
 <p>This is the easier way, and the best practice.</p>
 <ol>
 <li>Play the reference note. In Hum, tap a peg or choose a note under Reference tones.</li>
@@ -173,8 +249,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ol>
 <p>The wobble is the secret. When two notes are nearly the same, the sound pulses: wow, wow, wow. The number of pulses each second is the difference in Hz. If the reference is 110 Hz and your string is at 107, you hear three pulses a second. At 109 you hear one. As you tune closer, the pulse slows, stretches out and disappears. That stillness is the note.</p>
 <p>If the wobble speeds up while you turn the peg, you're going the wrong way.</p>
-
-<h2>By ear, method two: the fifth fret</h2>
+<h2 id="s5">By ear, method two: the fifth fret</h2>
 <p>Use this when you have one good string, or when you're playing alone and nobody cares about 440. It makes the guitar agree with itself.</p>
 <ol>
 <li>Trust the thick E, or tune it to a piano or a friend's guitar.</li>
@@ -186,13 +261,11 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ol>
 <p>Finally, play the thin E and the thick E together. They should sound like one note at two heights. If they don't, small errors have added up. Being 2 cents off at each of the five steps can leave you 10 cents out by the end, so go around again.</p>
 <p>For ukulele, start from the C string. Press C at fret 4 and you get E, so tune the open E string to it. Press C at fret 7 and you get G, for the G string. Press E at fret 5 and you get A, for the A string.</p>
-
-<h2>A worked example: the guitar from the closet</h2>
+<h2 id="s6">A worked example: the guitar from the closet</h2>
 <p>Paolo takes out a guitar that has been in a closet since last Christmas. He opens the tuner and plucks each string once, just to see. From thick to thin, he gets: E minus 38, A minus 31, D minus 24, G minus 40, B minus 18, E minus 15.</p>
 <p>Everything is flat, which is normal after months of rest. He tunes from thick to thin and gets every string near zero. When he checks again, the thick E is at minus 9 and the A at minus 6. He didn't do anything wrong. Tightening the last four strings bent the neck forward a little and relaxed the first two. He fixes those, does one more pass, and everything stays within 4 cents.</p>
 <p>The next day it's flat again by about 10 cents. Old strings that were just pulled back to pitch keep stretching for a day or two. If it still drifts after a week, he needs new strings, not more tuning.</p>
-
-<h2>Why strings drift</h2>
+<h2 id="s7">Why strings drift</h2>
 <ul>
 <li><b>New strings stretch.</b> Tune, then pull each string gently a centimetre or so away from the fretboard along its length, and tune again. Repeat three or four times. Nylon ukulele strings can take several days to settle.</li>
 <li><b>Heat and air-con.</b> Strings change with temperature, and wood changes with moisture. Going from a hot jeep to a cold room can move every string. Let the instrument sit in the room for ten minutes before you tune.</li>
@@ -201,8 +274,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Old strings.</b> When they look dark, feel rough and never quite agree with the tuner, replace them.</li>
 <li><b>Pressing too hard.</b> A tight grip bends notes sharp. If open strings are in tune and chords are not, lighten your left hand before you blame the pegs.</li>
 </ul>
-
-<h2>Train your ear so you need the tuner less</h2>
+<h2 id="s8">Train your ear so you need the tuner less</h2>
 <p>Five minutes a day is enough. The idea is to guess first and check second.</p>
 <ol>
 <li><b>Guess the direction.</b> Before you look at the tuner, pluck the string and decide: flat, sharp or fine. Then look. Most people get this right within a week or two.</li>
@@ -211,8 +283,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Sing five notes up and down</b> and try to land on each without sliding. The Steadiness reading gives you something to improve from day to day.</li>
 </ol>
 <p>This pays back quickly. A singer who can hear 15 cents flat will also hear a string that's 15 cents flat, and will know which way to turn the peg.</p>
-
-<h2>When the tuner misbehaves</h2>
+<h2 id="s9">When the tuner misbehaves</h2>
 <ul>
 <li><b>It shows nothing:</b> check that the browser is allowed to use the microphone. If you opened the link inside Facebook or Messenger, open it in Chrome or Safari instead, because in-app browsers often block the mic.</li>
 <li><b>The note jumps around:</b> other strings are ringing, or the room is noisy. Mute the rest and pluck near the 12th fret for a cleaner tone.</li>
@@ -220,8 +291,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Every string is off by the same amount:</b> look at the A4 setting. If it isn't 440, set it back. Also check that you don't have a capo on.</li>
 <li><b>No live microphone?</b> Record the string and use <b>Tune a recording</b>.</li>
 </ul>
-
-<h2>Questions people ask</h2>
+<h2 id="s10">Questions people ask</h2>
 <h3>How often should I tune?</h3>
 <p>Every time you pick it up, and again after the first few songs. Professionals tune between songs on stage. It isn't a sign that something is wrong.</p>
 <h3>Can I tune a guitar with a piano app?</h3>
@@ -232,10 +302,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>Standard tuning with the thick E lowered to D, 73.4 Hz. Play it with the open D string and match them an octave apart. It gives you a deeper low note and easy one-finger power chords.</p>
 <h3>Should I loosen the strings when I put it away?</h3>
 <p>For a few weeks, no. For several months of storage, lowering them by a step or so takes some load off the neck. Keep the instrument in its case, away from direct sun and a hot car.</p>
-
-<h2>Start with one string</h2>
+<h2 id="s11">Start with one string</h2>
 <p>Tune with <a href="https://humtuner.useful-indeed.com">Hum</a> today, then try just one string by ear and see how close you get. If your timing needs work next, the guide on <a href="practice-with-a-metronome.html">practising with a metronome</a> is a good follow-up.</p>
-<div class="cta"><img src="../logos/humtuner.svg" alt=""><div><b>Hum</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://humtuner.useful-indeed.com">Open Hum →</a></div><h2>More guides</h2><ul class="glist"><li><a href="mp2-vs-time-deposit-vs-digital-bank.html"><b>Pag-IBIG MP2 vs time deposit vs digital banks: where ₱5,000 a month goes further</b><span>A 2027 comparison of MP2, time deposits and digital bank savings: what each earns after tax, how long your money is locked, what protects it, and a worked ₱5,000-a-month example. · 10 min read</span></a></li><li><a href="cash-advance-vs-personal-loan.html"><b>Personal loan vs credit card cash advance: which one costs more?</b><span>A ₱20,000 example in real pesos: cash advance, card installment, bank personal loan and lending app side by side, with the new 2026 BSP limits and the warning signs of a bad lender. · 9 min read</span></a></li><li><a href="salary-negotiation-philippines.html"><b>Salary negotiation in the Philippines: what to say, and when to say it</b><span>How to answer the expected salary question, reply to an offer without sounding greedy, compare HMO and allowances, and ask for a raise, with scripts in English and Taglish. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/humtuner.svg" alt=""><div><b>Hum</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://humtuner.useful-indeed.com">Open Hum</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="music" data-t="voltboard music and sound"><a class="gd-c" style="--k:#ff94a8" href="make-a-soundboard.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="40" width="288" height="220" rx="20" fill="#2b2f3a"/><rect x="78" y="64" width="52" height="48" rx="9" fill="#e5484d"/><rect x="142" y="64" width="52" height="48" rx="9" fill="#ffd23f"/><rect x="206" y="64" width="52" height="48" rx="9" fill="#5b8cff"/><rect x="270" y="64" width="52" height="48" rx="9" fill="#16a34a"/><rect x="78" y="126" width="52" height="48" rx="9" fill="#c6a9ff"/><rect x="142" y="126" width="52" height="48" rx="9" fill="#ffb14a"/><rect x="206" y="126" width="52" height="48" rx="9" fill="#7fd3d6"/><rect x="270" y="126" width="52" height="48" rx="9" fill="#ff94a8"/><rect x="78" y="188" width="52" height="48" rx="9" fill="#fffdf7"/><rect x="142" y="188" width="52" height="48" rx="9" fill="#5b8cff"/><rect x="206" y="188" width="52" height="48" rx="9" fill="#e5484d"/><rect x="270" y="188" width="52" height="48" rx="9" fill="#ffd23f"/><path d="M356 92q20 20 0 44M374 76q34 36 0 78" fill="none" stroke="#17140f" stroke-width="6"/></svg></span><span class="tx"><b>Make a soundboard for streams, class or events</b><em>Twelve good buttons beat forty funny ones.</em><small>9 min read · Voltboard</small></span></a></li><li data-c="music" data-t="choir voice trainer music and sound"><a class="gd-c" style="--k:#ff94a8" href="choir-vocal-warm-up-10-minutes.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="160" cy="156" r="100" fill="#f0c9a0"/><path d="M62 140a100 100 0 0 1 196 0q-40-50-98-50t-98 50z" fill="#17140f"/><path d="M118 138q12-12 24 0M178 138q12-12 24 0" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="160" cy="198" rx="30" ry="36" fill="#e5484d"/><path d="M138 216q22-16 44 0-8 18-22 18t-22-18z" fill="#ff94a8"/><path d="M280 190q18-16 0-36M306 208q36-34 0-72" fill="none" stroke="#17140f" stroke-width="7"/><circle cx="338" cy="70" r="38" fill="#ffd23f"/><path d="M338 48v22l14 10" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>A 10-minute vocal warm-up for choir, minute by minute</b><em>The first song always sounds the worst. Ten minutes fix that.</em><small>10 min read · Choir Voice Trainer</small></span></a></li><li data-c="music" data-t="mic test music and sound"><a class="gd-c" style="--k:#ff94a8" href="test-your-microphone-before-a-call.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="158" y="40" width="84" height="140" rx="42" fill="#cfd6dd"/><path d="M166 84h68M166 108h68M166 132h68" fill="none" stroke="#17140f" stroke-width="4"/><path d="M128 130v14a72 72 0 0 0 144 0v-14M200 216v46M150 264h100" fill="none" stroke="#17140f" stroke-width="8"/><path d="M96 96q-26 34 0 68M66 80q-40 50 0 100M304 96q26 34 0 68M334 80q40 50 0 100" fill="none" stroke="#e5484d" stroke-width="7"/></svg></span><span class="tx"><b>How to test your microphone before an important call</b><em>“Can you hear me?” is a question for five minutes earlier.</em><small>9 min read · Mic Test</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

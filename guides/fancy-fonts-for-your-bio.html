@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fancy fonts for your bio: what works on Facebook, Instagram and TikTok", "description": "Why the cursive and bold text in bios isn't a font, which styles are safe to paste, bio and username limits, ten styles with real character counts, and when to stay with plain text.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fancy-fonts-for-your-bio.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>Fancy fonts for your bio: what works on Facebook, Instagram and TikTok</h1><p class="lead">Why the cursive and bold text in bios isn&#x27;t a font, which styles are safe to paste, bio and username limits, ten styles with real character counts, and when to stay with plain text.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
-<aside class="note"><b>From the maker</b><p>Wordrobe started because I wanted one bold line in a bio without installing a keyboard app. The more I used it, the clearer it was that the hard part is knowing where fancy text should stop.</p></aside>
-<p>Instagram doesn't have a bold button in the bio. Neither does TikTok. Still, you see profiles with cursive names, bold headings and little boxed letters. They aren't using a secret setting. They're pasting special characters, and once you know how those work, it's easy to tell which ones will look right on other people's phones and which ones will turn into empty boxes.</p>
+<main class="gd-page" style="--k:#ffb14a;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Coffee, clothes, online life · 10 min read</div><h1>Fancy fonts for your bio: what works on Facebook, Instagram and TikTok</h1><p class="gd-hook">It is not a font. It is maths in a costume.</p><p class="gd-by">By Sir Troy · December 24, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="92" y="146" font-size="110" text-anchor="middle" fill="#17140f" stroke="none" font-family="Georgia,serif" font-style="italic">A</text><rect x="160" y="52" width="92" height="100" rx="12" fill="#17140f"/><text x="206" y="134" font-size="92" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><circle cx="322" cy="102" r="50" fill="#fffdf7"/><text x="322" y="128" font-size="76" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><rect x="42" y="180" width="318" height="72" rx="36" fill="#fffdf7"/><text x="200" y="228" font-size="36" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">a b c, in costume</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">It isn't a font</a></li><li><a href="#s2">Safe, risky and asking for trouble</a></li><li><a href="#s3">How much room you have</a></li><li><a href="#s4">Ten styles and where they fit</a></li><li><a href="#s5">A worked example: a home baker's bio</a></li><li><a href="#s6">Another one: a student with three interests</a></li><li><a href="#s7">Make your own in two minutes</a></li><li><a href="#s8">Usernames, names and bios have different rules</a></li><li><a href="#s9">What a screen reader hears</a></li><li><a href="#s10">When it goes wrong</a></li><li><a href="#s11">Questions people ask</a></li><li><a href="#s12">The short version</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Why the cursive and bold text in bios isn&#x27;t a font, which styles are safe to paste, bio and username limits, ten styles with real character counts, and when to stay with plain text.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">It isn't a font</a></li><li><a href="#s2">Safe, risky and asking for trouble</a></li><li><a href="#s3">How much room you have</a></li><li><a href="#s4">Ten styles and where they fit</a></li><li><a href="#s5">A worked example: a home baker's bio</a></li><li><a href="#s6">Another one: a student with three interests</a></li><li><a href="#s7">Make your own in two minutes</a></li><li><a href="#s8">Usernames, names and bios have different rules</a></li><li><a href="#s9">What a screen reader hears</a></li><li><a href="#s10">When it goes wrong</a></li><li><a href="#s11">Questions people ask</a></li><li><a href="#s12">The short version</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Each letter is a separate character that only looks like a font.</span></li><li><span>Dress up one line or one word. Keep the rest plain.</span></li><li><span>Screen readers may read the costume aloud, letter by letter.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>Wordrobe started because I wanted one bold line in a bio without installing a keyboard app. The more I used it, the clearer it was that the hard part is knowing where fancy text should stop.</p></aside>
+<span class="gd-start" hidden></span><p>Instagram doesn't have a bold button in the bio. Neither does TikTok. Still, you see profiles with cursive names, bold headings and little boxed letters. They aren't using a secret setting. They're pasting special characters, and once you know how those work, it's easy to tell which ones will look right on other people's phones and which ones will turn into empty boxes.</p>
 
-<h2>It isn't a font</h2>
+<h2 id="s1">It isn't a font</h2>
 <p>A font is a costume for letters: the same letter A drawn in different ways. Apps like Instagram choose the font and won't let you change it.</p>
 <p>What you paste into a bio is different. It's a separate character. Unicode, the standard that gives every letter and symbol in the world its own number, includes extra alphabets made for mathematics. Mathematicians needed a bold A, a script A and a double-struck A that mean different things in the same formula, so each one got its own number. To a computer, 𝗔 is as different from A as B is.</p>
 <p>That one fact explains nearly everything about fancy text:</p>
@@ -124,8 +202,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Why search has trouble with it.</b> A search for &quot;bakery&quot; may not match 𝗯𝗮𝗸𝗲𝗿𝘆, because the characters are different.</li>
 <li><b>Why accents and Ñ stay plain.</b> The maths alphabets only cover A to Z. Type Peña in bold and you get 𝗣𝗲ñ𝗮, with an ordinary ñ in the middle.</li>
 </ul>
-
-<h2>Safe, risky and asking for trouble</h2>
+<h2 id="s2">Safe, risky and asking for trouble</h2>
 <p>I can't promise how a style looks on every phone, and neither can any generator. What you can do is judge the kind of character it uses.</p>
 <h3>Usually safe</h3>
 <p>Bold sans, bold serif, italic sans, monospace, bold cursive, bubbles and wide text. These come from complete, well-supported sets, and phones from recent years normally have drawings for them.</p>
@@ -140,8 +217,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Glitch text</b> stacks many marks on each letter. The word &quot;ghost&quot; in Wordrobe's heavy glitch takes 37 characters instead of 5. It spills over the lines above and below, and some apps strip it.</li>
 <li><b>Upside down text</b> is fun in a comment and unreadable as a name.</li>
 </ul>
-
-<h2>How much room you have</h2>
+<h2 id="s3">How much room you have</h2>
 <p>These are the limits listed by social media guides in 2026. Apps change them without much notice, so trust the counter in the app over any table, including this one.</p>
 <ul>
 <li><b>TikTok bio:</b> 80 characters.</li>
@@ -151,8 +227,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>Fancy text can use up that space faster than it looks. Many bold and cursive letters are stored as two units inside a computer, and a counter that counts units will charge you double. &quot;home baker in Cavite&quot; is 20 characters in plain text. In bold sans it's still 20 letters on screen, but 37 units underneath. If a counter jumps by two for every letter you add, that's why.</p>
 <p>Lines and frames cost extra everywhere. Underlining &quot;new drop&quot; takes it from 8 characters to 15, because each letter gets its own mark. Star wings around a four-letter name make it 10.</p>
-
-<h2>Ten styles and where they fit</h2>
+<figure class="gd-fig"><h3>How much room you have</h3><div class="gd-fb"><div class="gd-b" style="--v:50.0%"><div><span>TikTok bio</span><b>80</b></div><i></i></div><div class="gd-b" style="--v:63.1%"><div><span>Facebook short bio</span><b>101</b></div><i></i></div><div class="gd-b on" style="--v:93.8%"><div><span>Instagram bio</span><b>150</b></div><i></i></div><div class="gd-b" style="--v:100.0%"><div><span>X bio</span><b>160</b></div><i></i></div></div><figcaption>Characters, as listed in 2026. Some fancy letters count as two, so trust the counter in the app.</figcaption></figure>
+<h2 id="s4">Ten styles and where they fit</h2>
 <p>All ten were made with Wordrobe. The number is what the finished text costs, counted by letter and by unit. When both are the same, the style never costs double.</p>
 <ol>
 <li><b>Bold sans:</b> 𝗵𝗼𝗺𝗲 𝗯𝗮𝗸𝗲𝗿 𝗶𝗻 𝗖𝗮𝘃𝗶𝘁𝗲 (20 letters, 37 units). The best all-rounder. Good for what you do.</li>
@@ -166,21 +242,18 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Bubbles:</b> ① ② ③ (5 and 5, with the spaces). Handy for a short list of steps.</li>
 <li><b>Brackets:</b> 【S】【A】【L】【E】 (12 and 12). Loud. Use it for a week, then take it down.</li>
 </ol>
-
-<h2>A worked example: a home baker's bio</h2>
+<h2 id="s5">A worked example: a home baker's bio</h2>
 <p>Lia sells brownies from Imus and wants orders from Instagram. Her first try is all cursive, with her location, schedule and number in the same style. It looks pretty and nobody can read the pick-up day.</p>
 <p>Here's the version that works:</p>
 <p>𝗟𝗶𝗮 𝗕𝗮𝗸𝗲𝘀<br>Small-batch brownies in Imus, Cavite<br>Order by Thursday, pick up Saturday<br>Message to order</p>
 <p>One line is dressed up and three are plain. The bold line works like a shop sign, so the eye lands there first. The words a customer might search for (brownies, Imus, Cavite) are ordinary letters. The dates can be read by anyone, on any phone. With line breaks the whole bio is 99 characters, so it fits Instagram's 150 even if the bold letters are counted twice.</p>
 <p>For TikTok she needs 80. She keeps the plain lines that sell and drops the rest: &quot;Brownies in Imus, Cavite. Order by Thu, pick up Sat.&quot; That's 52 characters, with room for a bold &quot;Lia Bakes&quot; in front.</p>
-
-<h2>Another one: a student with three interests</h2>
+<h2 id="s6">Another one: a student with three interests</h2>
 <p>Kiko's old bio was three lines in three different styles: gothic for his school, bubbles for his birthday, glitch for his favourite band. Every line was shouting, so none of them stood out. It also gave strangers his full birthday, which is worth removing no matter how it's styled.</p>
 <p>His new one keeps a single style and uses it as a label:</p>
 <p>𝕔𝕝𝕒𝕤𝕤 𝕠𝕗 𝟚𝟘𝟚𝟟<br>Film photos, bad puns, good siomai<br>Shoots: message me</p>
 <p>The rule behind both bios is the same. One style, one line, at the top. If you can't decide which line deserves it, read the bio aloud. The line you'd say louder is the one.</p>
-
-<h2>Make your own in two minutes</h2>
+<h2 id="s7">Make your own in two minutes</h2>
 <ol>
 <li><b>Write the bio in plain text first.</b> If it isn't clear without styling, styling won't save it.</li>
 <li><b>Choose one line or one word to dress up.</b> Your name or what you do. Not both.</li>
@@ -189,14 +262,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Paste it into the bio</b> above your plain lines and check the app's counter.</li>
 <li><b>Look at it on another phone.</b> Ask a friend with a different brand or an older model for a screenshot. This is the only test that counts.</li>
 </ol>
-
-<h2>Usernames, names and bios have different rules</h2>
+<h2 id="s8">Usernames, names and bios have different rules</h2>
 <p><b>Usernames</b> are the strict part. On Instagram, the handle after the @ can only have letters, numbers, periods and underscores, so fancy characters are refused. TikTok handles follow almost the same rule. This is good for you: people have to type your handle to find you.</p>
 <p><b>Display names</b> are looser on Instagram and TikTok, and this is where most people put cursive. Think twice if you run a business. The name field helps people find you in search, and 𝓛𝓲𝓪 may not match a search for Lia. A plain name with a dressed-up first line in the bio gets you both.</p>
 <p><b>Facebook profile names</b> are the exception. Facebook asks for the name you go by in real life and doesn't allow unusual characters or symbols in it. A fancy name can be rejected, or lead to a request to confirm your identity. Keep it plain there, and use the bio or a post for style.</p>
 <p><b>Captions and comments</b> accept nearly anything. Hashtags are different: 𝗯𝗿𝗼𝘄𝗻𝗶𝗲𝘀 with a # in front won't join the posts under the ordinary tag. Leave hashtags alone.</p>
-
-<h2>What a screen reader hears</h2>
+<h2 id="s9">What a screen reader hears</h2>
 <p>Blind people and people with low vision use software that reads the screen aloud. Many of these programs don't see &quot;bold&quot;. They see the official name of each character. The disability charity Scope explains that a decorated t may be read out as <a href="https://business.scope.org.uk/accessibility-screen-readers-special-characters-and-unicode-symbols/">&quot;mathematical sans-serif script t&quot;</a>. Now imagine a whole sentence like that, one letter at a time. Some readers skip the characters and say nothing at all.</p>
 <p>You don't need to give up fancy text. Three habits fix most of it:</p>
 <ul>
@@ -205,8 +276,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>If your name is in cursive, write it once in plain letters too.</li>
 </ul>
 <p>The same habits help with translation, search and copying your number into a phone, so everyone gains from them.</p>
-
-<h2>When it goes wrong</h2>
+<h2 id="s10">When it goes wrong</h2>
 <ul>
 <li><b>Empty boxes or question marks:</b> that phone has no drawing for the character. Switch to bold sans or go plain.</li>
 <li><b>The app refuses to save:</b> you're over the limit once the double units are counted, or that field doesn't accept symbols. Shorten the fancy part first.</li>
@@ -214,8 +284,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Letters are uneven:</b> the style has gaps in its alphabet. Small caps and subscript do this. Try another word, or a complete style.</li>
 <li><b>The line looks taller than the others:</b> marks above or below the letters are pushing the text apart. Remove underline, overline or glitch.</li>
 </ul>
-
-<h2>Questions people ask</h2>
+<h2 id="s11">Questions people ask</h2>
 <h3>Can fancy text get my account banned?</h3>
 <p>Using a bold line in a bio is common and isn't a reason for a ban by itself. Trouble starts when look-alike letters are used to imitate a brand or to slip blocked words past a filter. Don't do either.</p>
 <h3>Do I need to install a keyboard app?</h3>
@@ -226,10 +295,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>Type it again. For a long piece, some search engines and note apps convert it when you paste, but don't count on it.</p>
 <h3>Why does it look different on my friend's phone?</h3>
 <p>Each phone brings its own drawings. Your 𝓜 and theirs are the same character drawn by two different companies, the same way emoji differ between brands.</p>
-
-<h2>The short version</h2>
+<h2 id="s12">The short version</h2>
 <p>Write it plain, dress up one line, check it on someone else's phone. If you want to see your own words in every style at once, <a href="https://wordrobe.useful-indeed.com">Wordrobe</a> is free and nothing you type leaves your browser.</p>
-<div class="cta"><img src="../logos/wordrobe.svg" alt=""><div><b>Wordrobe</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://wordrobe.useful-indeed.com">Open Wordrobe →</a></div><h2>More guides</h2><ul class="glist"><li><a href="tune-guitar-ukulele-by-ear.html"><b>How to tune a guitar or ukulele, with a tuner and by ear</b><span>The notes for each string, what cents mean, a tuner routine that takes three minutes, two ways to tune by ear, why strings drift, and how to train your ear until you need the tuner less. · 11 min read</span></a></li><li><a href="mp2-vs-time-deposit-vs-digital-bank.html"><b>Pag-IBIG MP2 vs time deposit vs digital banks: where ₱5,000 a month goes further</b><span>A 2027 comparison of MP2, time deposits and digital bank savings: what each earns after tax, how long your money is locked, what protects it, and a worked ₱5,000-a-month example. · 10 min read</span></a></li><li><a href="cash-advance-vs-personal-loan.html"><b>Personal loan vs credit card cash advance: which one costs more?</b><span>A ₱20,000 example in real pesos: cash advance, card installment, bank personal loan and lending app side by side, with the new 2026 BSP limits and the warning signs of a bad lender. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/wordrobe.svg" alt=""><div><b>Wordrobe</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://wordrobe.useful-indeed.com">Open Wordrobe</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="life" data-t="perfect cup coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="how-to-order-coffee-at-a-cafe.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M112 96h130l-16 166H128z" fill="#fffdf7"/><rect x="104" y="76" width="146" height="24" rx="6" fill="#17140f"/><rect x="118" y="142" width="118" height="66" rx="0" fill="#c98a55"/><text x="177" y="188" font-size="34" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'Instrument Serif',Georgia,serif">Troy?</text><path d="M256 30h112q12 0 12 12v50q0 12-12 12h-62l-30 26 4-26h-24q-12 0-12-12V42q0-12 12-12z" fill="#ffd23f"/><text x="312" y="78" font-size="38" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">50%</text></svg></span><span class="tx"><b>How to order at a café without freezing: size, milk, shots and sweetness</b><em>“The sweet one, but not so sweet” is a start.</em><small>10 min read · Perfect Cup</small></span></a></li><li data-c="life" data-t="suit &amp; tie studio coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="suit-and-tie-colors.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M84 290V112l72-58h88l72 58v178z" fill="#22305a"/><path d="M150 54l50 132 50-132z" fill="#fffdf7"/><path d="M186 66h28l-7 20 16 104-23 30-23-30 16-104z" fill="#8f1d2c"/><path d="M150 54l-32 66 82 136V186z" fill="#2c3d72"/><path d="M250 54l32 66-82 136V186z" fill="#2c3d72"/><path d="M252 168l44-6-4 22h-38z" fill="#fffdf7"/></svg></span><span class="tx"><b>Suit and tie colors: how to choose a combination that works</b><em>Dark, light, and one small colour.</em><small>9 min read · Suit &amp; Tie Studio</small></span></a></li><li data-c="life" data-t="perfect cup coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="cafe-drinks-explained.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M135.8 254.0L248.2 254.0L252.9 207.7L131.1 207.7z" fill="#5a3420"/><path d="M131.1 207.7L252.9 207.7L262.1 115.2L121.9 115.2z" fill="#f6e3c5"/><path d="M121.9 115.2L262.1 115.2L266.0 76.0L118.0 76.0z" fill="#fffdf7"/><path d="M118 76L135.8 254H248.2L266 76" fill="none" stroke="#17140f" stroke-width="5"/><path d="M258 112h32q26 0 22 34t-34 34h-26" fill="none" stroke="#17140f" stroke-width="8"/><path d="M160 54q12-18 0-34M194 54q12-18 0-34M228 54q12-18 0-34" fill="none" stroke="#17140f" stroke-width="6"/><path d="M92 268h204" fill="none" stroke="#17140f" stroke-width="9"/></svg></span><span class="tx"><b>Latte, cappuccino or flat white? Café drinks explained</b><em>It is the same shot in every cup. The milk does the talking.</em><small>9 min read · Perfect Cup</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Invalid JSON? The 8 most common errors and how to fix them", "description": "Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fix-invalid-json-common-errors.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,15 +187,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Invalid JSON? The 8 most common errors and how to fix them</h1><p class="lead">Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>Most of my own JSON errors were a single trailing comma in a long file. I built the Code Formatter to point at the exact line and column instead of making me hunt.</p></aside>
-<p>JSON is everywhere: API responses, config files, exported data, app settings. It's also strict. One misplaced character and the whole file is rejected, often with an error message that's hard to read. The good news is that almost every JSON error comes from a short list of mistakes.</p>
+<main class="gd-page" style="--k:#c6a9ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Code and data · 9 min read</div><h1>Invalid JSON? The 8 most common errors and how to fix them</h1><p class="gd-hook">One comma too many, and nothing works.</p><p class="gd-by">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="84" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">{</text><text x="316" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">}</text><rect x="146" y="102" width="76" height="20" rx="9" fill="#5b8cff"/><rect x="146" y="140" width="108" height="20" rx="9" fill="#16a34a"/><rect x="146" y="178" width="58" height="20" rx="9" fill="#ffb14a"/><path d="M222 178q26-6 26 18 0 24-28 36 12-20 4-30-10-4-2-24z" fill="#e5484d"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">What valid JSON looks like</a></li><li><a href="#s2">The 8 most common errors</a></li><li><a href="#s3">How to read the error position</a></li><li><a href="#s4">Format vs minify</a></li><li><a href="#s5">Habits that keep JSON valid</a></li><li><a href="#s6">One broken file, repaired step by step</a></li><li><a href="#s7">What common messages mean</a></li><li><a href="#s8">Problems you can't see</a></li><li><a href="#s9">Valid JSON can still be wrong</a></li><li><a href="#s10">Finding one error in ten thousand lines</a></li><li><a href="#s11">Never build JSON by hand in code</a></li><li><a href="#s12">Relatives that look like JSON</a></li><li><a href="#s13">A checklist to keep beside you</a></li><li><a href="#s14">When it is valid here and invalid there</a></li><li><a href="#s15">Format and validate privately</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">What valid JSON looks like</a></li><li><a href="#s2">The 8 most common errors</a></li><li><a href="#s3">How to read the error position</a></li><li><a href="#s4">Format vs minify</a></li><li><a href="#s5">Habits that keep JSON valid</a></li><li><a href="#s6">One broken file, repaired step by step</a></li><li><a href="#s7">What common messages mean</a></li><li><a href="#s8">Problems you can't see</a></li><li><a href="#s9">Valid JSON can still be wrong</a></li><li><a href="#s10">Finding one error in ten thousand lines</a></li><li><a href="#s11">Never build JSON by hand in code</a></li><li><a href="#s12">Relatives that look like JSON</a></li><li><a href="#s13">A checklist to keep beside you</a></li><li><a href="#s14">When it is valid here and invalid there</a></li><li><a href="#s15">Format and validate privately</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Look one line above the place the error names.</span></li><li><span>Fix the first error, then check again. The others may vanish.</span></li><li><span>Never build JSON by hand in code. Let the language do it.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>Most of my own JSON errors were a single trailing comma in a long file. I built the Code Formatter to point at the exact line and column instead of making me hunt.</p></aside>
+<span class="gd-start" hidden></span><p>JSON is everywhere: API responses, config files, exported data, app settings. It's also strict. One misplaced character and the whole file is rejected, often with an error message that's hard to read. The good news is that almost every JSON error comes from a short list of mistakes.</p>
 
-<h2>What valid JSON looks like</h2>
+<h2 id="s1">What valid JSON looks like</h2>
 <p>JSON has only a few building blocks: objects in <code>{ }</code> with <code>"key": value</code> pairs, arrays in <code>[ ]</code>, strings in double quotes, numbers, <code>true</code>, <code>false</code> and <code>null</code>. Items are separated by commas. That's the whole language, and anything outside it is an error.</p>
-
-<h2>The 8 most common errors</h2>
+<h2 id="s2">The 8 most common errors</h2>
 <ol>
 <li><b>Trailing commas.</b> <code>{"a": 1, "b": 2,}</code> fails because of the comma before <code>}</code>. JavaScript allows it; JSON doesn't. This is the number one mistake.</li>
 <li><b>Single quotes.</b> <code>{'name': 'Ana'}</code> is invalid. Keys and strings must use double quotes: <code>{"name": "Ana"}</code>.</li>
@@ -128,18 +205,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Unescaped characters in strings.</b> A real line break, a tab, or a stray <code>"</code> inside a string breaks it. Write <code>\n</code>, <code>\t</code> and <code>\"</code> instead. Windows paths need doubled backslashes: <code>"C:\\Users"</code>.</li>
 <li><b>Mismatched brackets.</b> An object opened with <code>{</code> and closed with <code>]</code>, or a missing closing brace at the very end of a long file.</li>
 </ol>
-
-<h2>How to read the error position</h2>
+<figure class="gd-fig"><h3>The usual suspects</h3><div class="gd-vs code"><div><b>Broken</b><ul><li>{"a": 1, "b": 2,}</li><li>{'name': 'Ana'}</li><li>{name: "Ana"}</li><li>{"a": 1} // note</li></ul></div><div><b>Fixed</b><ul><li>{"a": 1, "b": 2}</li><li>{"name": "Ana"}</li><li>{"name": "Ana"}</li><li>{"a": 1}</li></ul></div></div><figcaption>Trailing comma, single quotes, missing quotes, comment.</figcaption></figure>
+<h2 id="s3">How to read the error position</h2>
 <p>Parsers usually report a position such as "line 42, column 7" or "position 1318". Two tips make these much easier:</p>
 <ul>
 <li><b>The real mistake is often just before the reported spot.</b> The parser only notices a problem when it reaches a character that can't come next. A missing comma at the end of line 41 is reported at the start of line 42.</li>
 <li><b>Format the file first.</b> A minified file is one enormous line, so "column 1318" means nothing. Once it's formatted with one item per line, the error lands on a line you can actually read.</li>
 </ul>
-
-<h2>Format vs minify</h2>
+<h2 id="s4">Format vs minify</h2>
 <p><b>Formatting</b> (also called beautifying or pretty-printing) adds line breaks and indentation so people can read the structure. <b>Minifying</b> removes all of that to make the file as small as possible for sending over a network. Both contain exactly the same data. Keep files formatted while you edit them, and minify only for production if size matters.</p>
-
-<h2>Habits that keep JSON valid</h2>
+<h2 id="s5">Habits that keep JSON valid</h2>
 <ul>
 <li>Use an editor that highlights JSON and shows errors as you type.</li>
 <li>When adding a new item to the end of a list, add the comma to the previous line at the same time.</li>
@@ -147,8 +222,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Validate before you commit or upload a config file, especially one that controls a live system.</li>
 <li>Be careful with sensitive data. Pasting tokens, passwords or customer records into random online tools sends them to someone else's server.</li>
 </ul>
-
-<h2>One broken file, repaired step by step</h2>
+<h2 id="s6">One broken file, repaired step by step</h2>
 <p>Here is a small settings file with five mistakes. Try to find them before you read on.</p>
 <pre><code>{
   "app": "Orders",
@@ -166,8 +240,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Finally line 6. <code>True</code> is how Python writes it. JSON wants <code>true</code>, in small letters.</li>
 </ol>
 <p>Five errors, five rounds. It feels slow, but it is quicker than staring at the whole file. Fix the first message only, run the check again, and don't try to be clever about the rest.</p>
-
-<h2>What common messages mean</h2>
+<h2 id="s7">What common messages mean</h2>
 <p>The words depend on the program, and the meaning is nearly always one of these:</p>
 <ul>
 <li><b>Unexpected token ' in JSON.</b> Single quotes where double ones should be.</li>
@@ -179,16 +252,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Expecting property name enclosed in double quotes.</b> Python's way of saying single quotes, a missing quote, or a trailing comma.</li>
 <li><b>Extra data.</b> Python's version of two values in one file.</li>
 </ul>
-
-<h2>Problems you can't see</h2>
+<h2 id="s8">Problems you can't see</h2>
 <p>Sometimes the line looks perfect, and the parser still refuses it. Three invisible characters cause most of these cases:</p>
 <ul>
 <li><b>Curly quotes.</b> Word processors, chat apps and some websites change <code>"</code> into <code>“</code> and <code>”</code>. They look nearly the same on a screen and mean nothing to a parser. Never edit JSON in a word processor.</li>
 <li><b>Special spaces.</b> Text copied from a web page may contain a non-breaking space. Delete the empty area and type a normal space.</li>
 <li><b>A byte order mark.</b> Some Windows programs put an invisible mark at the very beginning of a file. If the error is at position 0 and the first character looks right, save the file again as "UTF-8" and not "UTF-8 with BOM".</li>
 </ul>
-
-<h2>Valid JSON can still be wrong</h2>
+<h2 id="s9">Valid JSON can still be wrong</h2>
 <p>A validator checks grammar and not meaning. All of these pass, and all of them cause trouble later:</p>
 <ul>
 <li><b>Numbers as text.</b> <code>"price": "499"</code> is valid. Add two such prices in JavaScript and you get <code>499499</code>.</li>
@@ -199,12 +270,10 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Empty in three ways.</b> A missing key, <code>null</code> and <code>""</code> are three different things. Agree on which one means "we don't know".</li>
 </ul>
 <p>If a file must follow fixed rules, a <b>JSON Schema</b> can check them: which keys are required, which are numbers, and which values are allowed. It is worth learning once more than two people edit the same file.</p>
-
-<h2>Finding one error in ten thousand lines</h2>
+<h2 id="s10">Finding one error in ten thousand lines</h2>
 <p>When the message gives no useful position, cut the problem in half. Copy the file. Remove the second half of the list, close the brackets, and check. If the first half is valid, the mistake is in the part that you removed. Take that part and halve it again. Ten thousand lines need about fourteen rounds, and each one takes a few seconds.</p>
 <p>If the data came from another program, look for the row that is different from the others: a name with a quotation mark, an address with a line break, or an empty amount. The program that wrote the file probably glued pieces of text together, and it broke on the first unusual customer.</p>
-
-<h2>Never build JSON by hand in code</h2>
+<h2 id="s11">Never build JSON by hand in code</h2>
 <p>That brings us to the real cure. If you write JSON with text pieces such as <code>'{"name": "' + name + '"}'</code>, it works until somebody is called <code>Jo "JJ" Cruz</code>. Every language has a function that does it properly:</p>
 <ul>
 <li>JavaScript: <code>JSON.stringify(data, null, 2)</code></li>
@@ -213,8 +282,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Command line: <code>jq . file.json</code> formats a file and reports errors.</li>
 </ul>
 <p>These functions put the quotes, commas and backslashes in the right place each time. One line of code replaces the entire list of mistakes above.</p>
-
-<h2>Relatives that look like JSON</h2>
+<h2 id="s12">Relatives that look like JSON</h2>
 <ul>
 <li><b>JSONC</b> allows comments and is used by some editors for their settings. Remove the comments before you send the file anywhere else.</li>
 <li><b>JSON5</b> is more relaxed. Single quotes, trailing commas and keys without quotes are all fine there.</li>
@@ -222,8 +290,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>A Python dictionary</b> that was printed looks very similar, with single quotes, <code>True</code> and <code>None</code>. Print it with <code>json.dumps</code> instead.</li>
 </ul>
 <p>If a file "should" be valid and fails on the first comment, you probably have one of these, and nothing is broken. You only need the right reader.</p>
-
-<h2>A checklist to keep beside you</h2>
+<h2 id="s13">A checklist to keep beside you</h2>
 <ol>
 <li>Format the file first.</li>
 <li>Fix only the first error, then check again.</li>
@@ -233,13 +300,18 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>If the line looks perfect, delete it and type it again.</li>
 <li>Take out passwords and tokens before you share the file with anybody.</li>
 </ol>
-
-<h2>When it is valid here and invalid there</h2>
+<h2 id="s14">When it is valid here and invalid there</h2>
 <p>Sometimes your editor says the file is fine, and the server says it isn't. First check that both are reading the same thing. The server may still have the old version, or the text may have been changed on the way. JSON inside a shell command is a typical case, because the shell removes quotes before the program sees them. Put the JSON in a file and send the file instead. In the same way, JSON stored inside another JSON value needs its quotes escaped, and that is a job for a function and never for your fingers.</p>
-
-<h2>Format and validate privately</h2>
+<h2 id="s15">Format and validate privately</h2>
 <p><a href="https://codeformatter.useful-indeed.com">Code Formatter</a> formats, minifies and validates JSON and 45 other languages, and points to the exact line and column of an error. Everything runs in your browser, so your code and data never leave your device.</p>
-<div class="cta"><img src="../logos/codeformatter.svg" alt=""><div><b>Code Formatter</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://codeformatter.useful-indeed.com">Open Code Formatter →</a></div><h2>More guides</h2><ul class="glist"><li><a href="fake-test-data-instead-of-real-data.html"><b>Why you should test with fake data, not real customer records</b><span>The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file. · 9 min read</span></a></li><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 9 min read</span></a></li><li><a href="arrange-a-balanced-choir.html"><b>How to arrange a balanced choir lineup and seat plan</b><span>How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/codeformatter.svg" alt=""><div><b>Code Formatter</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://codeformatter.useful-indeed.com">Open Code Formatter</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="code" data-t="random data generator code and data"><a class="gd-c" style="--k:#c6a9ff" href="fake-test-data-instead-of-real-data.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="66" width="300" height="176" rx="16" fill="#fffdf7"/><rect x="76" y="98" width="92" height="108" rx="8" fill="#9fd0e8"/><circle cx="122" cy="136" r="22" fill="#f0c9a0"/><path d="M84 206q4-38 38-38t38 38z" fill="#5b8cff"/><path d="M88 130q34-18 68 0-4 22-18 18-10-4-16-4t-16 4q-14 4-18-18z" fill="#17140f"/><path d="M194 112h128M194 138h92M194 164h110" fill="none" stroke="#17140f" stroke-width="8"/><text x="262" y="220" font-size="30" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">SAMPLE</text></svg></span><span class="tx"><b>Why you should test with fake data, not real customer records</b><em>Juan Dela Cruz ordered 14 pizzas. Juan does not exist.</em><small>9 min read · Random Data Generator</small></span></a></li><li data-c="code" data-t="cron expression builder code and data"><a class="gd-c" style="--k:#c6a9ff" href="cron-nightly-backup-for-beginners.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="12" width="372" height="276" rx="26" fill="#22305a"/><circle cx="318" cy="84" r="38" fill="#ffd23f"/><circle cx="60" cy="50" r="4" fill="#fff" stroke="none"/><circle cx="120" cy="90" r="4" fill="#fff" stroke="none"/><circle cx="210" cy="40" r="4" fill="#fff" stroke="none"/><circle cx="250" cy="110" r="4" fill="#fff" stroke="none"/><circle cx="40" cy="130" r="4" fill="#fff" stroke="none"/><circle cx="370" cy="150" r="4" fill="#fff" stroke="none"/><rect x="52" y="150" width="120" height="100" rx="10" fill="#cfd6dd"/><rect x="228" y="150" width="120" height="100" rx="10" fill="#cfd6dd"/><circle cx="112" cy="192" r="24" fill="#fffdf7"/><circle cx="288" cy="192" r="24" fill="#fffdf7"/><circle cx="112" cy="192" r="5" fill="#17140f"/><circle cx="288" cy="192" r="5" fill="#17140f"/><path d="M180 192h34m-12-12l12 12-12 12" fill="none" stroke="#ffd23f" stroke-width="7"/></svg></span><span class="tx"><b>Cron for beginners: set up a nightly backup that you can trust</b><em>Make the copy before the day you need it.</em><small>10 min read · Cron Expression Builder</small></span></a></li><li data-c="code" data-t="cron expression builder code and data"><a class="gd-c" style="--k:#c6a9ff" href="cron-expressions-explained.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M28 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="59" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">0</text><rect x="98" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M98 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="129" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">9</text><rect x="168" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M168 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="199" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><rect x="238" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M238 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="269" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><rect x="308" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M308 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="339" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">1</text><path d="M300 34a40 40 0 1 0 44 56 34 34 0 1 1-44-56z" fill="#ffd23f"/><path d="M60 70l10 10M90 44l6 13M44 98h14" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>Cron expressions explained, with examples you can copy</b><em>Five little boxes that wake up the whole server.</em><small>9 min read · Cron Expression Builder</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Before you take a loan: how to see the real cost", "description": "Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/true-cost-of-a-loan.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Before you take a loan: how to see the real cost</h1><p class="lead">Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>“1.5% a month” looks very different once you work out the real yearly rate. I built Before You Loan to get that answer in a minute, before signing anything.</p></aside>
-<p>Loan ads love small numbers: "only 1.5% a month", "low monthly amortization", "fast approval". The number that actually matters — how much the loan costs you in total, and what that is as a yearly rate — is usually not the one in big letters. This guide shows you how to find it.</p>
+<main class="gd-page" style="--k:#8fd6a4;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Money and work · 9 min read</div><h1>Before you take a loan: how to see the real cost</h1><p class="gd-hook">The small number in the ad is the tip of it.</p><p class="gd-by">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 130q31-16 62 0t62 0 62 0 62 0 62 0 62 0V262q0 24-24 24H38q-24 0-24-24z" fill="#9fd0e8"/><path d="M150 126l44-74 30 26 26 48z" fill="#fffdf7"/><path d="M92 128h208l-26 96-58 52-66-30z" fill="#d6edf6"/><text x="206" y="114" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">1.5%</text><text x="204" y="208" font-size="44" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱9,000</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Add-on rate vs effective rate</a></li><li><a href="#s2">Fees change the picture even more</a></li><li><a href="#s3">Read the disclosure statement</a></li><li><a href="#s4">A quick checklist before you sign</a></li><li><a href="#s5">When a loan makes sense</a></li><li><a href="#s6">Same ad, two different loans</a></li><li><a href="#s7">What a longer term really does</a></li><li><a href="#s8">Small loans have their own rules now</a></li><li><a href="#s9">Paying early: ask before you sign</a></li><li><a href="#s10">What a late payment costs</a></li><li><a href="#s11">Zero percent installments</a></li><li><a href="#s12">Questions to bring to the lender</a></li><li><a href="#s13">Before you borrow at all</a></li><li><a href="#s14">Refinancing: when a new loan pays an old one</a></li><li><a href="#s15">Check a loan in a minute</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Add-on rate vs effective rate</a></li><li><a href="#s2">Fees change the picture even more</a></li><li><a href="#s3">Read the disclosure statement</a></li><li><a href="#s4">A quick checklist before you sign</a></li><li><a href="#s5">When a loan makes sense</a></li><li><a href="#s6">Same ad, two different loans</a></li><li><a href="#s7">What a longer term really does</a></li><li><a href="#s8">Small loans have their own rules now</a></li><li><a href="#s9">Paying early: ask before you sign</a></li><li><a href="#s10">What a late payment costs</a></li><li><a href="#s11">Zero percent installments</a></li><li><a href="#s12">Questions to bring to the lender</a></li><li><a href="#s13">Before you borrow at all</a></li><li><a href="#s14">Refinancing: when a new loan pays an old one</a></li><li><a href="#s15">Check a loan in a minute</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Ask if the rate is add-on or diminishing. The same number can mean two very different loans.</span></li><li><span>Count from the cash you receive after fees, not from the loan amount.</span></li><li><span>A longer term makes the month easier and the loan dearer.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>“1.5% a month” looks very different once you work out the real yearly rate. I built Before You Loan to get that answer in a minute, before signing anything.</p></aside>
+<span class="gd-start" hidden></span><p>Loan ads love small numbers: "only 1.5% a month", "low monthly amortization", "fast approval". The number that actually matters — how much the loan costs you in total, and what that is as a yearly rate — is usually not the one in big letters. This guide shows you how to find it.</p>
 
-<h2>Add-on rate vs effective rate</h2>
+<h2 id="s1">Add-on rate vs effective rate</h2>
 <p>Many personal loans, salary loans and installment plans quote an <b>add-on rate</b>. With an add-on rate, the interest is computed on the <i>original</i> amount for the whole term, even though you are paying the loan down every month.</p>
 <p>Example: you borrow ₱100,000 for 12 months at 1.5% add-on per month.</p>
 <ul>
@@ -123,15 +201,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Monthly payment = ₱9,833.33</li>
 </ul>
 <p>It sounds like 18% a year. But by month six you owe only about half of the money, yet you are still paying interest as if you owed all of it. When you compute the <b>effective</b> rate — the rate a bank would quote on a balance that goes down — it comes out to about 2.64% per month, or roughly <b>37% per year</b> when compounded. That is double what "1.5% a month" suggests.</p>
-
-<h2>Fees change the picture even more</h2>
+<h2 id="s2">Fees change the picture even more</h2>
 <p>Processing fees, service fees, insurance and documentary stamps are often deducted from the amount you receive. If the same ₱100,000 loan has ₱5,000 in fees taken off at release, you only get ₱95,000 in your hand but still repay ₱118,000. The effective cost jumps to about 3.5% per month — around <b>51% per year</b>.</p>
 <p>So always ask two questions: <b>How much will I actually receive?</b> and <b>How much will I pay back in total?</b> The gap between those two numbers is the real price of the loan.</p>
-
-<h2>Read the disclosure statement</h2>
+<h2 id="s3">Read the disclosure statement</h2>
 <p>In the Philippines, lenders are required by the Truth in Lending Act to give you a disclosure statement before the loan is completed. It should show the amount financed, the finance charges, and the effective interest rate. If a lender won't show you one, treat that as a warning sign.</p>
-
-<h2>A quick checklist before you sign</h2>
+<h2 id="s4">A quick checklist before you sign</h2>
 <ul>
 <li>Write down the net amount you will receive after fees.</li>
 <li>Write down the total of all payments (monthly payment × number of months, plus any balloon payment).</li>
@@ -140,11 +215,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Compare at least two or three offers using the same numbers.</li>
 <li>Ask yourself whether the monthly payment still works if an emergency happens.</li>
 </ul>
-
-<h2>When a loan makes sense</h2>
+<h2 id="s5">When a loan makes sense</h2>
 <p>Borrowing is not automatically bad. A loan that helps you earn more, avoids a bigger cost, or covers a true emergency can be a good decision. The goal is simply to choose it with clear eyes — knowing the real cost, not the marketing number.</p>
-
-<h2>Same ad, two different loans</h2>
+<h2 id="s6">Same ad, two different loans</h2>
 <p>The word that changes everything is the one lenders say quickly: <b>add-on</b> or <b>diminishing</b>. Here are two offers for the same ₱50,000 over 12 months. The first one has the smaller number in the ad.</p>
 <ul>
 <li><b>Lender A, 1.5% a month, add-on.</b> Interest is ₱9,000, so you repay ₱59,000 at ₱4,916.67 a month.</li>
@@ -152,16 +225,15 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>Lender B sounds more expensive and costs about ₱2,264 less. The reason is the balance each one charges on. Lender B looks at what you still owe every month: ₱1,000 of interest in month one, ₱925 in month two, ₱849 in month three, and only about ₱93 in the last month. Lender A charges ₱750 every month until the end, even in month twelve, when you owe almost nothing.</p>
 <p>As a rough shortcut, an add-on rate over one or two years costs nearly as much as a diminishing rate 1.75 times as high. So 1.5% add-on behaves like about 2.6% diminishing. It is not exact, but it is good enough to stop you from comparing the wrong two numbers in front of a sales agent.</p>
-
-<h2>What a longer term really does</h2>
+<figure class="gd-fig"><h3>Interest on ₱50,000 over 12 months</h3><div class="gd-fb"><div class="gd-b on" style="--v:100.0%"><div><span>Lender A: 1.5% a month, add-on</span><b>₱9,000</b></div><i></i></div><div class="gd-b" style="--v:74.8%"><div><span>Lender B: 2% a month, diminishing</span><b>₱6,736</b></div><i></i></div></div><figcaption>The bigger rate is the cheaper loan. Lender B charges only on what you still owe.</figcaption></figure>
+<h2 id="s7">What a longer term really does</h2>
 <p>"We can lower your monthly" is almost always an offer to stretch the loan. Take the ₱50,000 at 1.5% add-on again:</p>
 <ul>
 <li>12 months: ₱4,916.67 a month, ₱9,000 in interest.</li>
 <li>24 months: ₱2,833.33 a month, ₱18,000 in interest.</li>
 </ul>
 <p>The monthly payment drops by ₱2,083 and the interest doubles. The effective rate barely moves, about 2.6% a month in both cases, which shows that rate and cost are two separate questions. A longer term can still be the right choice if the shorter one would leave you unable to buy food, but choose it because you need the room, not because the number looks friendlier.</p>
-
-<h2>Small loans have their own rules now</h2>
+<h2 id="s8">Small loans have their own rules now</h2>
 <p>Very small, very short loans are where rates get wild, so the Philippine regulator sets a ceiling. Under SEC Memorandum Circular No. 14, Series of 2025, these limits apply to unsecured, general-purpose loans of up to ₱10,000 with terms of up to four months, taken from financing and lending companies on or after April 1, 2026 (checked on December 31, 2026):</p>
 <ul>
 <li>Nominal interest: up to 6% a month.</li>
@@ -171,24 +243,20 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>The second line is the useful one, because it catches fees. Suppose an app lends you ₱8,000 for four months at 6% a month add-on and takes ₱800 as a service fee at release. The nominal rate is within the limit. But you receive ₱7,200 and pay back ₱9,920, and that works out to an effective rate of about 14.2% a month, which is over the ceiling. Without the fee, the same loan would be about 9.2%.</p>
 <p>If the numbers on your loan break these limits, you can complain to the SEC. Before borrowing from an app you don't know, check on the SEC website that the company is registered and has a certificate of authority to lend. An app store listing is not proof of either.</p>
-
-<h2>Paying early: ask before you sign</h2>
+<h2 id="s9">Paying early: ask before you sign</h2>
 <p>Paying a loan off early feels like it should save money. On a diminishing loan it does, because future interest depends on a balance that no longer exists. On an add-on loan, it depends on the contract. Some lenders give back part of the unearned interest, some give very little, and some add a pre-termination fee on top.</p>
 <p>Ask for one specific number: "If I pay everything after month six, how much will I owe on that day?" On the diminishing loan above, the balance after six payments is about ₱26,483. If a lender cannot answer that question for their own product, assume that paying early will not help you.</p>
-
-<h2>What a late payment costs</h2>
+<h2 id="s10">What a late payment costs</h2>
 <p>Penalties are usually computed on the overdue amount, and often there is a fixed fee too. A 5% monthly penalty on a missed ₱4,900 payment is ₱245, which does not sound terrible. The real damage is what happens next month, when you need to find two payments and the penalty at the same time. That is how people end up taking a second loan to pay the first.</p>
 <p>So before signing, do this small test. Look at your last three months of spending and ask whether you could have made the payment in the <i>worst</i> of those three, not the average one. If the answer is no, the loan is too big or too short, even if the lender approved it. Approval only means that they believe they will be paid. It does not mean you will be fine.</p>
-
-<h2>Zero percent installments</h2>
+<h2 id="s11">Zero percent installments</h2>
 <p>A true 0% installment on a card costs nothing extra as long as you pay on time, and it can be a good way to spread a planned purchase. Check three things first:</p>
 <ul>
 <li><b>Is the cash price lower?</b> If the store gives 5% off for cash, the "zero percent" plan costs you that 5%.</li>
 <li><b>Is there a processing fee?</b> A one-time fee is interest with a different name.</li>
 <li><b>What happens if you miss one payment?</b> The missed amount usually starts earning regular card interest.</li>
 </ul>
-
-<h2>Questions to bring to the lender</h2>
+<h2 id="s12">Questions to bring to the lender</h2>
 <p>You don't need to be good at maths. You need the answers in writing, so read these out and wait:</p>
 <ol>
 <li>Is the rate add-on or diminishing?</li>
@@ -200,18 +268,22 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Who do you contact if I don't pay, and is that written in the contract?</li>
 </ol>
 <p>The last question matters with lending apps. No app needs your whole contact list to lend you money. If it asks for your contacts, photos or messages, close it and look elsewhere.</p>
-
-<h2>Before you borrow at all</h2>
+<h2 id="s13">Before you borrow at all</h2>
 <p>Three cheaper doors are worth knocking on first. <b>SSS and Pag-IBIG</b> offer loans to qualified members, usually at much lower rates than lending apps. Your <b>employer or cooperative</b> may have a salary loan with a small fee. And the <b>person or company you owe</b> will sometimes accept two or three payments if you ask before the due date, for free. None of these are quick, which is exactly why ads for quick loans work so well.</p>
-
-<h2>Refinancing: when a new loan pays an old one</h2>
+<h2 id="s14">Refinancing: when a new loan pays an old one</h2>
 <p>Lenders often call a good customer halfway through a loan with an offer: borrow again, pay off the old balance, and receive extra cash. It feels like a reward. Check what happens to the interest you already paid. On an add-on loan, some lenders compute the old balance with little or no rebate, and then charge add-on interest again on the full new amount. You pay twice for some of the same months.</p>
 <p>Refinancing is worth it only when the effective rate goes down <i>and</i> the total you will pay from today goes down. Ask for both numbers on paper: what is left to pay if you change nothing, and what is left to pay with the new loan, minus the cash you receive. If the second is bigger, the difference is the price of the cash.</p>
-
-<h2>Check a loan in a minute</h2>
+<h2 id="s15">Check a loan in a minute</h2>
 <p><a href="https://beforeyouloan.useful-indeed.com">Before You Loan</a> does this math for you: enter the amount, term, rate type and fees, and it shows the monthly payment, the total cost and the effective yearly rate side by side. Everything is computed in your browser.</p>
 <p class="muted small">This guide is general information, not financial advice. For decisions about a specific loan, read the lender's disclosure statement and ask a qualified advisor if you are unsure.</p>
-<div class="cta"><img src="../logos/beforeyouloan.svg" alt=""><div><b>Before You Loan</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://beforeyouloan.useful-indeed.com">Open Before You Loan →</a></div><h2>More guides</h2><ul class="glist"><li><a href="is-your-salary-fair.html"><b>Is your salary fair? How to benchmark your pay</b><span>A practical way to check whether you&#x27;re paid fairly: convert to an hourly rate, compare with official wage data, and adjust for role, experience and location. · 9 min read</span></a></li><li><a href="cron-expressions-explained.html"><b>Cron expressions explained, with examples you can copy</b><span>Learn the five fields of a cron expression, the special characters, common schedules, and the time-zone mistakes that catch everyone. · 9 min read</span></a></li><li><a href="merge-and-compress-pdfs-privately.html"><b>How to merge, split and compress PDFs without uploading them</b><span>Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/beforeyouloan.svg" alt=""><div><b>Before You Loan</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://beforeyouloan.useful-indeed.com">Open Before You Loan</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="money" data-t="kitamo money and work"><a class="gd-c" style="--k:#8fd6a4" href="is-your-salary-fair.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M200 60V250M110 92h180M140 250h120" fill="none" stroke="#17140f" stroke-width="8"/><circle cx="200" cy="56" r="14" fill="#ffd23f"/><path d="M110 92l-44 84h88zM290 92l-44 58h88z" fill="none" stroke="#17140f" stroke-width="5"/><path d="M56 176h108q-12 42-54 42t-54-42z" fill="#ffd23f"/><path d="M236 150h108q-12 42-54 42t-54-42z" fill="#fffdf7"/><circle cx="110" cy="158" r="18" fill="#16a34a"/><circle cx="290" cy="130" r="19" fill="#fffdf7"/><path d="M290 118v12l9 6" fill="none" stroke="#17140f" stroke-width="4"/></svg></span><span class="tx"><b>Is your salary fair? How to benchmark your pay</b><em>The bigger salary can be the smaller one.</em><small>9 min read · Kitamo</small></span></a></li><li data-c="money" data-t="tubo money and work"><a class="gd-c" style="--k:#8fd6a4" href="shopee-lazada-tiktok-seller-fees.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M60 110l140-56 140 56-140 56z" fill="#d9a066"/><path d="M60 110v110l140 60V166z" fill="#c98a4b"/><path d="M340 110v110l-140 60V166z" fill="#e3b27c"/><path d="M130 82l140 56v40l-28-10V150L102 94z" fill="#fffdf7"/><path d="M262 20h96l30 32-30 32h-96z" fill="#ffd23f"/><circle cx="364" cy="52" r="6" fill="#fffdf7"/><text x="310" y="64" font-size="36" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱499</text></svg></span><span class="tx"><b>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</b><em>Follow one ₱499 sale until it stops shrinking.</em><small>10 min read · Tubo</small></span></a></li><li data-c="money" data-t="mp2 calculator money and work"><a class="gd-c" style="--k:#8fd6a4" href="mp2-vs-time-deposit-vs-digital-bank.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="44" y="96" width="92" height="150" rx="16" fill="#fffdf7"/><rect x="52" y="120" width="76" height="118" rx="8" fill="#ffd23f"/><rect x="54" y="78" width="72" height="24" rx="6" fill="#16a34a"/><rect x="156" y="96" width="92" height="150" rx="16" fill="#fffdf7"/><rect x="164" y="158" width="76" height="80" rx="8" fill="#ffd23f"/><rect x="166" y="78" width="72" height="24" rx="6" fill="#5b8cff"/><rect x="268" y="96" width="92" height="150" rx="16" fill="#fffdf7"/><rect x="276" y="190" width="76" height="48" rx="8" fill="#ffd23f"/><rect x="278" y="78" width="72" height="24" rx="6" fill="#e5484d"/><text x="90" y="276" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">MP2</text><text x="202" y="276" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Time</text><text x="314" y="276" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Digital</text></svg></span><span class="tx"><b>Pag-IBIG MP2 vs time deposit vs digital banks: where ₱5,000 a month goes further</b><em>Three places for the same peso.</em><small>10 min read · MP2 Calculator</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

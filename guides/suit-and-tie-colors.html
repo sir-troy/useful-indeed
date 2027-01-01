@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Suit and tie colors: how to choose a combination that works", "description": "Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/suit-and-tie-colors.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Suit and tie colors: how to choose a combination that works</h1><p class="lead">Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>A tie that looks great online can look wrong next to the suit. I built Suit & Tie Studio to see the whole outfit together before buying anything.</p></aside>
-<p>You don't need to be a fashion expert to look sharp in a suit. A few simple rules about color, contrast and fit will get you a great outfit for an interview, a wedding or the office — and help you avoid the combinations that look "off" even when you can't say why.</p>
+<main class="gd-page" style="--k:#ffb14a;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Coffee, clothes, online life · 9 min read</div><h1>Suit and tie colors: how to choose a combination that works</h1><p class="gd-hook">Dark, light, and one small colour.</p><p class="gd-by">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M84 290V112l72-58h88l72 58v178z" fill="#22305a"/><path d="M150 54l50 132 50-132z" fill="#fffdf7"/><path d="M186 66h28l-7 20 16 104-23 30-23-30 16-104z" fill="#8f1d2c"/><path d="M150 54l-32 66 82 136V186z" fill="#2c3d72"/><path d="M250 54l32 66-82 136V186z" fill="#2c3d72"/><path d="M252 168l44-6-4 22h-38z" fill="#fffdf7"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Start with the suit</a></li><li><a href="#s2">Then the shirt</a></li><li><a href="#s3">Then the tie: contrast and harmony</a></li><li><a href="#s4">Colors that flatter your skin tone</a></li><li><a href="#s5">Fit beats price</a></li><li><a href="#s6">Don't forget the details</a></li><li><a href="#s7">Six outfits that work, and why</a></li><li><a href="#s8">Think in three layers</a></li><li><a href="#s9">What different ties say</a></li><li><a href="#s10">Dressing for heat</a></li><li><a href="#s11">Matching a group without looking like a band</a></li><li><a href="#s12">Pocket squares, socks and belts</a></li><li><a href="#s13">The knot and the collar</a></li><li><a href="#s14">Buying your first suit on a budget</a></li><li><a href="#s15">Five mistakes you can fix tonight</a></li><li><a href="#s16">Check it in the light where you will be</a></li><li><a href="#s17">Quick answers</a></li><li><a href="#s18">See it before you buy</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Start with the suit</a></li><li><a href="#s2">Then the shirt</a></li><li><a href="#s3">Then the tie: contrast and harmony</a></li><li><a href="#s4">Colors that flatter your skin tone</a></li><li><a href="#s5">Fit beats price</a></li><li><a href="#s6">Don't forget the details</a></li><li><a href="#s7">Six outfits that work, and why</a></li><li><a href="#s8">Think in three layers</a></li><li><a href="#s9">What different ties say</a></li><li><a href="#s10">Dressing for heat</a></li><li><a href="#s11">Matching a group without looking like a band</a></li><li><a href="#s12">Pocket squares, socks and belts</a></li><li><a href="#s13">The knot and the collar</a></li><li><a href="#s14">Buying your first suit on a budget</a></li><li><a href="#s15">Five mistakes you can fix tonight</a></li><li><a href="#s16">Check it in the light where you will be</a></li><li><a href="#s17">Quick answers</a></li><li><a href="#s18">See it before you buy</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>If you buy one suit, buy navy.</span></li><li><span>The tie is darker than the shirt.</span></li><li><span>A cheap suit that fits beats an expensive one that does not.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>A tie that looks great online can look wrong next to the suit. I built Suit & Tie Studio to see the whole outfit together before buying anything.</p></aside>
+<span class="gd-start" hidden></span><p>You don't need to be a fashion expert to look sharp in a suit. A few simple rules about color, contrast and fit will get you a great outfit for an interview, a wedding or the office — and help you avoid the combinations that look "off" even when you can't say why.</p>
 
-<h2>Start with the suit</h2>
+<h2 id="s1">Start with the suit</h2>
 <p>If you're buying your first or only suit, choose one of these:</p>
 <ul>
 <li><b>Navy</b> — the most versatile. Works for interviews, weddings and work, day or night.</li>
@@ -122,23 +200,19 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Medium grey</b> — a little more relaxed, very easy to pair with ties.</li>
 </ul>
 <p>Black looks sharp but is best for evening events and formal occasions; it's harder to wear well during the day.</p>
-
-<h2>Then the shirt</h2>
+<h2 id="s2">Then the shirt</h2>
 <p>A white or light blue shirt goes with every suit above and every tie you're likely to buy. Once you have those, pale pink or subtle stripes add variety. Keep the shirt lighter than the suit — that contrast frames your face.</p>
-
-<h2>Then the tie: contrast and harmony</h2>
+<h2 id="s3">Then the tie: contrast and harmony</h2>
 <ul>
 <li><b>Darker than the shirt.</b> A tie should almost always be darker than your shirt.</li>
 <li><b>One bold element.</b> If the tie has a strong color or pattern, keep the shirt plain. If the shirt has a pattern, choose a solid or small-patterned tie.</li>
 <li><b>Easy combinations:</b> navy suit with burgundy, green or silver tie; charcoal suit with navy, burgundy or purple; grey suit with navy, dark green or brown.</li>
 <li><b>Pattern scale.</b> If you mix patterns, make them different sizes — thin shirt stripes with a larger tie pattern, not two similar stripes.</li>
 </ul>
-
-<h2>Colors that flatter your skin tone</h2>
+<h2 id="s4">Colors that flatter your skin tone</h2>
 <p>Contrast matters as much as color. If you have <b>high contrast</b> between your skin and hair (for example, light skin and dark hair), sharp combinations like navy with a white shirt look great. If your <b>contrast is low</b>, softer combinations — medium grey, light blue shirt, muted tie — usually look better than stark black and white.</p>
 <p>Warm undertones tend to suit earthy colors such as olive, brown, cream and warm burgundy. Cool undertones tend to suit navy, grey, cool blues and berry tones. When in doubt, navy and white work for almost everyone.</p>
-
-<h2>Fit beats price</h2>
+<h2 id="s5">Fit beats price</h2>
 <p>A well-fitted affordable suit looks better than an expensive one that doesn't fit. Check these points:</p>
 <ul>
 <li>Shoulder seams end where your shoulders end — no dents or overhang.</li>
@@ -148,11 +222,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>The tie tip reaches the top of your belt buckle.</li>
 </ul>
 <p>Sleeves and trouser length are cheap and easy for a tailor to fix; shoulders are not, so get those right when buying.</p>
-
-<h2>Don't forget the details</h2>
+<h2 id="s6">Don't forget the details</h2>
 <p>Match your belt to your shoes, and wear darker shoes than your trousers. Brown shoes are fine with navy and grey; black shoes are the safe choice with charcoal and black suits.</p>
-
-<h2>Six outfits that work, and why</h2>
+<h2 id="s7">Six outfits that work, and why</h2>
 <p>You can copy these exactly. The reason after each one will help you change it later.</p>
 <ul>
 <li><b>Job interview:</b> navy suit, white shirt, dark red tie, black shoes. High contrast near the face, and one calm colour. Nobody will remember the tie, and that is the goal.</li>
@@ -162,12 +234,11 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Funeral:</b> charcoal or black suit, white shirt, plain black or very dark tie. No pattern, no bright pocket square.</li>
 <li><b>Dinner, no tie:</b> navy suit, pale blue or white shirt with a firm collar, one button open, brown shoes. The collar must stand by itself, or the whole outfit looks tired.</li>
 </ul>
-
-<h2>Think in three layers</h2>
+<figure class="gd-fig"><h3>Six outfits you can copy</h3><div class="gd-fb gd-pic" tabindex="0" role="group" aria-label="Six outfits you can copy"><svg class="gd-art" viewBox="0 30 760 224" role="img" aria-label="Six outfits you can copy. Shoes: black for the interview, evening and funeral. Brown for the rest." stroke="#17140f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M18 200V84l34-26h28l34 26v116z" fill="#22305a"/><path d="M42 58l24 74 24-74z" fill="#fffdf7"/><path d="M60 64h12l-3 9 7 42-10 13-10-13 7-42z" fill="#8f1d2c"/><path d="M42 58l-14 30 30 50z" fill="#22305a"/><path d="M90 58l14 30-30 50z" fill="#22305a"/><text x="66" y="236" font-size="24" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Interview</text><path d="M144 200V84l34-26h28l34 26v116z" fill="#8b9097"/><path d="M168 58l24 74 24-74z" fill="#cfe0f5"/><path d="M186 64h12l-3 9 7 42-10 13-10-13 7-42z" fill="#22305a"/><path d="M168 58l-14 30 30 50z" fill="#8b9097"/><path d="M216 58l14 30-30 50z" fill="#8b9097"/><text x="192" y="236" font-size="24" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Office</text><path d="M270 200V84l34-26h28l34 26v116z" fill="#c5cad1"/><path d="M294 58l24 74 24-74z" fill="#fffdf7"/><path d="M312 64h12l-3 9 7 42-10 13-10-13 7-42z" fill="#9dbb9a"/><path d="M294 58l-14 30 30 50z" fill="#c5cad1"/><path d="M342 58l14 30-30 50z" fill="#c5cad1"/><text x="318" y="236" font-size="24" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Day wedding</text><path d="M396 200V84l34-26h28l34 26v116z" fill="#141d38"/><path d="M420 58l24 74 24-74z" fill="#fffdf7"/><path d="M438 64h12l-3 9 7 42-10 13-10-13 7-42z" fill="#14543a"/><path d="M420 58l-14 30 30 50z" fill="#141d38"/><path d="M468 58l14 30-30 50z" fill="#141d38"/><text x="444" y="236" font-size="24" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Evening</text><path d="M522 200V84l34-26h28l34 26v116z" fill="#2b2d31"/><path d="M546 58l24 74 24-74z" fill="#fffdf7"/><path d="M564 64h12l-3 9 7 42-10 13-10-13 7-42z" fill="#111111"/><path d="M546 58l-14 30 30 50z" fill="#2b2d31"/><path d="M594 58l14 30-30 50z" fill="#2b2d31"/><text x="570" y="236" font-size="24" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Funeral</text><path d="M648 200V84l34-26h28l34 26v116z" fill="#22305a"/><path d="M672 58l24 74 24-74z" fill="#dfeaf7"/><path d="M672 58l-14 30 30 50z" fill="#22305a"/><path d="M720 58l14 30-30 50z" fill="#22305a"/><text x="696" y="236" font-size="24" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Dinner</text></svg></div><figcaption><span class="gd-sw">Swipe the picture sideways to see all of it.</span>Shoes: black for the interview, evening and funeral. Brown for the rest.</figcaption></figure>
+<h2 id="s8">Think in three layers</h2>
 <p>From across a room, people see three areas: a dark one, a light one and a small coloured one. The suit, the shirt and the tie. If two of them are almost the same darkness, the eye sees a mistake, even when the colours match. A light grey suit with a cream shirt and a beige tie is a good example. Every piece is nice, and together they are fog.</p>
 <p>A quick test: take a photo and turn it to black and white. You should still see three clear tones. If the tie disappears into the shirt, choose a darker one.</p>
-
-<h2>What different ties say</h2>
+<h2 id="s9">What different ties say</h2>
 <ul>
 <li><b>Dark red and burgundy:</b> confident and warm. Good for interviews and presentations.</li>
 <li><b>Navy:</b> quiet and reliable. It goes with every shirt you own.</li>
@@ -178,33 +249,27 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Black:</b> for funerals, uniforms and very modern evening outfits. With a blue shirt it nearly always looks wrong.</li>
 </ul>
 <p>Texture matters too. A knitted tie is relaxed. Smooth satin is festive and shows every wrinkle. A plain woven silk or a good imitation works everywhere.</p>
-
-<h2>Dressing for heat</h2>
+<h2 id="s10">Dressing for heat</h2>
 <p>Most style advice is written for cold countries. In the Philippines, a heavy wool suit at a two o'clock garden wedding is a punishment. Look at the fabric label and the inside of the jacket. A lightweight or "tropical" wool breathes well and keeps its shape. Linen is the coolest and wrinkles within the hour, so choose it only if you like that look. Cotton is fine, and heavier. Cheap polyester holds the heat and shines in photos.</p>
 <p>A jacket that is only half lined, or not lined at all, is much cooler than one with a full lining. Wear a thin undershirt in a colour close to your skin, because white shows through a white shirt. Carry a handkerchief, and put the jacket on when you arrive and not in the car.</p>
 <p>And remember that you have a local alternative. A <b>barong Tagalog</b> over a white undershirt, with black trousers and black shoes, is formal enough for almost any wedding or official event here. If the invitation says "formal or Filipiniana", you can choose either one.</p>
-
-<h2>Matching a group without looking like a band</h2>
+<h2 id="s11">Matching a group without looking like a band</h2>
 <p>For groomsmen, or a team photo, ask people to share one thing and not everything. The same suit colour with different ties from one family of colours looks better in pictures than identical rented suits that fit nobody. "Navy suit, white shirt, brown shoes, and any tie in green" is an instruction that everybody can follow, including the cousin who lives abroad.</p>
 <p>Send a photo of the exact colour. The word "blue" has started many family arguments.</p>
-
-<h2>Pocket squares, socks and belts</h2>
+<h2 id="s12">Pocket squares, socks and belts</h2>
 <ul>
 <li><b>Pocket square:</b> pick up one colour from the tie or the shirt, but don't use the same fabric as the tie. Sets sold together look like sets. A flat white one is always correct.</li>
 <li><b>Socks:</b> match them to the trousers and not to the shoes, and make them long enough that no skin shows when you sit. Funny socks are fine once people know you.</li>
 <li><b>Belt:</b> the same colour family as the shoes, thin, with a small buckle. If your trousers fit, you can leave it out.</li>
 <li><b>Watch:</b> anything simple. A big sports watch under a shirt cuff pushes the sleeve up.</li>
 </ul>
-
-<h2>The knot and the collar</h2>
+<h2 id="s13">The knot and the collar</h2>
 <p>The knot should fill the space between the collar points and not push them apart. A narrow collar needs a small knot such as the four-in-hand, which is the easiest to learn and slightly uneven on purpose. A wide collar can take a half Windsor. If your neck is short, use a small knot and a collar with longer points. If your face is wide, avoid very narrow ties.</p>
 <p>Tie width should be close to the width of the jacket's lapel at its widest point. For most suits today, that is around seven to eight centimetres. A skinny tie on wide lapels looks borrowed from a younger brother.</p>
-
-<h2>Buying your first suit on a budget</h2>
+<h2 id="s14">Buying your first suit on a budget</h2>
 <p>Spend in this order: shoulders, tailoring, shoes, shirt, tie. A modest navy suit with a perfect shoulder and a small visit to the tailor will look more expensive than it was. Ask the tailor for three things: shorten the sleeves so that a little cuff shows, take in the waist slightly, and hem the trousers. Do this before the event week, because everybody else has the same idea that week.</p>
 <p>If you need a suit once, rent or borrow. If you need it three times or more in the next two years, buy. And buy the navy one, since you can wear the jacket with jeans or chinos later. A black suit jacket never works that way.</p>
-
-<h2>Five mistakes you can fix tonight</h2>
+<h2 id="s15">Five mistakes you can fix tonight</h2>
 <ol>
 <li><b>The label on the sleeve.</b> Cut it off. It was only there for the shop.</li>
 <li><b>The stitched pockets and vents.</b> The white cross at the back of the jacket is a temporary thread. Remove it.</li>
@@ -212,21 +277,25 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>The tie that is too short or too long.</b> The tip should touch the belt. Start again, because pulling on it never helps.</li>
 <li><b>A shiny patch from ironing.</b> Put a thin cloth between the iron and the fabric, or hang the suit in the bathroom while you take a hot shower.</li>
 </ol>
-
-<h2>Check it in the light where you will be</h2>
+<h2 id="s16">Check it in the light where you will be</h2>
 <p>Shop lights lie. A tie that looks burgundy in the store can be purple outside, and navy and black look the same in a dark wardrobe. Take the pieces to a window, put them next to each other, and take a photo in daylight. Then take another one in the evening under a lamp. If you like both pictures, you are finished, and you can stop thinking about clothes and enjoy the event.</p>
-
-<h2>Quick answers</h2>
+<h2 id="s17">Quick answers</h2>
 <ul>
 <li><b>Can I wear brown shoes with a black suit?</b> Better not. Black with black, and brown with navy, grey and green.</li>
 <li><b>Can the shirt be darker than the suit?</b> A black shirt can work without a tie in the evening. For work and weddings, keep it lighter.</li>
 <li><b>Is a waistcoat too much?</b> Not at a wedding. Leave its last button open, and skip the belt.</li>
 <li><b>How often should I dry-clean a suit?</b> Only when it is dirty or smells. Brush it, let it hang for a day after wearing it, and give it a wide hanger.</li>
 </ul>
-
-<h2>See it before you buy</h2>
+<h2 id="s18">See it before you buy</h2>
 <p><a href="https://suitstudio.useful-indeed.com">Suit &amp; Tie Studio</a> lets you build a suit-and-tie outfit on a 3D model shaped like you, suggests colors that suit your skin tone, includes a fit guide, and exports a PDF shopping list. It runs in your browser with no sign-up.</p>
-<div class="cta"><img src="../logos/suitstudio.svg" alt=""><div><b>Suit &amp; Tie Studio</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://suitstudio.useful-indeed.com">Open Suit &amp; Tie Studio →</a></div><h2>More guides</h2><ul class="glist"><li><a href="test-your-keyboard-ghosting-chatter.html"><b>How to test a keyboard: dead keys, ghosting and key chatter</b><span>A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first. · 9 min read</span></a></li><li><a href="fix-invalid-json-common-errors.html"><b>Invalid JSON? The 8 most common errors and how to fix them</b><span>Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid. · 9 min read</span></a></li><li><a href="fake-test-data-instead-of-real-data.html"><b>Why you should test with fake data, not real customer records</b><span>The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/suitstudio.svg" alt=""><div><b>Suit &amp; Tie Studio</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://suitstudio.useful-indeed.com">Open Suit &amp; Tie Studio</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="life" data-t="perfect cup coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="cafe-drinks-explained.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M135.8 254.0L248.2 254.0L252.9 207.7L131.1 207.7z" fill="#5a3420"/><path d="M131.1 207.7L252.9 207.7L262.1 115.2L121.9 115.2z" fill="#f6e3c5"/><path d="M121.9 115.2L262.1 115.2L266.0 76.0L118.0 76.0z" fill="#fffdf7"/><path d="M118 76L135.8 254H248.2L266 76" fill="none" stroke="#17140f" stroke-width="5"/><path d="M258 112h32q26 0 22 34t-34 34h-26" fill="none" stroke="#17140f" stroke-width="8"/><path d="M160 54q12-18 0-34M194 54q12-18 0-34M228 54q12-18 0-34" fill="none" stroke="#17140f" stroke-width="6"/><path d="M92 268h204" fill="none" stroke="#17140f" stroke-width="9"/></svg></span><span class="tx"><b>Latte, cappuccino or flat white? Café drinks explained</b><em>It is the same shot in every cup. The milk does the talking.</em><small>9 min read · Perfect Cup</small></span></a></li><li data-c="life" data-t="unpinned coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="remove-location-from-photos.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="60" width="236" height="186" rx="4" fill="#fffdf7" transform="rotate(-5 174 153)"/><rect x="74" y="78" width="200" height="132" rx="0" fill="#9fd0e8" transform="rotate(-5 174 153)"/><rect x="122" y="108" width="92" height="92" rx="3" fill="#c98a55" transform="rotate(-5 174 153)"/><path d="M170 112l6 82" fill="none" stroke="#17140f" stroke-width="4"/><path d="M310 176c-38-46-46-62-46-80a46 46 0 0 1 92 0c0 18-8 34-46 80z" fill="#e5484d"/><circle cx="310" cy="96" r="17" fill="#fffdf7"/></svg></span><span class="tx"><b>Remove GPS and hidden data from your photos before you post them</b><em>You posted a cabinet. You also posted your address.</em><small>10 min read · Unpinned</small></span></a></li><li data-c="life" data-t="wordrobe coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="fancy-fonts-for-your-bio.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="92" y="146" font-size="110" text-anchor="middle" fill="#17140f" stroke="none" font-family="Georgia,serif" font-style="italic">A</text><rect x="160" y="52" width="92" height="100" rx="12" fill="#17140f"/><text x="206" y="134" font-size="92" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><circle cx="322" cy="102" r="50" fill="#fffdf7"/><text x="322" y="128" font-size="76" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><rect x="42" y="180" width="318" height="72" rx="36" fill="#fffdf7"/><text x="200" y="228" font-size="36" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">a b c, in costume</text></svg></span><span class="tx"><b>Fancy fonts for your bio: what works on Facebook, Instagram and TikTok</b><em>It is not a font. It is maths in a costume.</em><small>10 min read · Wordrobe</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

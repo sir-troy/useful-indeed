@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pag-IBIG MP2 explained: how your savings actually grow", "description": "A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/mp2-savings-explained.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,39 +187,34 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Pag-IBIG MP2 explained: how your savings actually grow</h1><p class="lead">A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total.</p><p class="meta-line">By Sir Troy · December 2, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built the MP2 Calculator to see the five-year picture before committing savings, without handing my numbers to yet another website.</p></aside>
-<p>MP2 (Modified Pag-IBIG 2) is one of the most popular ways for Filipinos to save, and for good reason: it is a government-run savings program, the dividends are tax-free, and you can start small. But many members sign up without really knowing how the money grows. This guide walks through it in plain language, so the numbers you see in a calculator actually make sense.</p>
+<main class="gd-page" style="--k:#8fd6a4;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Money and work · 9 min read</div><h1>Pag-IBIG MP2 explained: how your savings actually grow</h1><p class="gd-hook">Five years is a long time. That is the point.</p><p class="gd-by">By Sir Troy · December 2, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="44" y="210" width="52" height="26" rx="0" fill="#ffd23f"/><rect x="108" y="184" width="52" height="52" rx="0" fill="#ffd23f"/><path d="M108 210h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="172" y="158" width="52" height="78" rx="0" fill="#ffd23f"/><path d="M172 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M172 184h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="236" y="132" width="52" height="104" rx="0" fill="#ffd23f"/><path d="M236 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M236 184h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M236 158h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="300" y="106" width="52" height="130" rx="0" fill="#ffd23f"/><path d="M300 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 184h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 158h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 132h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M30 238h340" fill="none" stroke="#17140f" stroke-width="7"/><path d="M316 92q-4-46 36-52 2 42-36 52z" fill="#16a34a"/><path d="M316 106V74" fill="none" stroke="#17140f" stroke-width="5"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">What MP2 is, in one paragraph</a></li><li><a href="#s2">Where the earnings come from</a></li><li><a href="#s3">Annual payout or compounding?</a></li><li><a href="#s4">A simple example</a></li><li><a href="#s5">Things to know before you commit</a></li><li><a href="#s6">What the rate has actually been</a></li><li><a href="#s7">One lump sum, three possible endings</a></li><li><a href="#s8">Monthly saving, in numbers</a></li><li><a href="#s9">What happens after five years</a></li><li><a href="#s10">If you need the money early</a></li><li><a href="#s11">A ladder, so that something matures every year</a></li><li><a href="#s12">MP2 beside your other choices</a></li><li><a href="#s13">Common mistakes</a></li><li><a href="#s14">A quick plan for this week</a></li><li><a href="#s15">If you work abroad or earn irregularly</a></li><li><a href="#s16">How to read your yearly statement</a></li><li><a href="#s17">Try your own numbers</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">What MP2 is, in one paragraph</a></li><li><a href="#s2">Where the earnings come from</a></li><li><a href="#s3">Annual payout or compounding?</a></li><li><a href="#s4">A simple example</a></li><li><a href="#s5">Things to know before you commit</a></li><li><a href="#s6">What the rate has actually been</a></li><li><a href="#s7">One lump sum, three possible endings</a></li><li><a href="#s8">Monthly saving, in numbers</a></li><li><a href="#s9">What happens after five years</a></li><li><a href="#s10">If you need the money early</a></li><li><a href="#s11">A ladder, so that something matures every year</a></li><li><a href="#s12">MP2 beside your other choices</a></li><li><a href="#s13">Common mistakes</a></li><li><a href="#s14">A quick plan for this week</a></li><li><a href="#s15">If you work abroad or earn irregularly</a></li><li><a href="#s16">How to read your yearly statement</a></li><li><a href="#s17">Try your own numbers</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>The rate is declared once a year. Nobody can promise it in advance.</span></li><li><span>Compounding earns more. Yearly payout gives you cash on the way.</span></li><li><span>After five years it stops earning as MP2, so mark the date.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built the MP2 Calculator to see the five-year picture before committing savings, without handing my numbers to yet another website.</p></aside>
+<span class="gd-start" hidden></span><p>MP2 (Modified Pag-IBIG 2) is one of the most popular ways for Filipinos to save, and for good reason: it is a government-run savings program, the dividends are tax-free, and you can start small. But many members sign up without really knowing how the money grows. This guide walks through it in plain language, so the numbers you see in a calculator actually make sense.</p>
 
-<h2>What MP2 is, in one paragraph</h2>
+<h2 id="s1">What MP2 is, in one paragraph</h2>
 <p>MP2 is a voluntary savings program for Pag-IBIG members, separate from the regular contributions your employer deducts from your pay. You open an MP2 account, deposit money whenever you like (the minimum per deposit is ₱500), and the account matures after five years. Each year Pag-IBIG declares a dividend rate based on how the fund earned, and your savings earn that rate.</p>
-
-<h2>Where the earnings come from</h2>
+<h2 id="s2">Where the earnings come from</h2>
 <p>MP2 does not pay a fixed interest rate. The rate is declared once a year, after the fund's income for that year is known. In recent years MP2 rates have been noticeably higher than regular bank savings, but they change from year to year, so any projection — including the one in our calculator — is an estimate, not a promise. Always check Pag-IBIG's latest announcement for the most recent declared rate.</p>
 <p>One detail many people miss: dividends depend on <b>how long</b> each peso stayed in your account during the year. A deposit made in January earns a full year's worth of dividends; the same deposit made in December earns only a small amount for that year. That is why saving earlier in the year, or saving a bigger lump sum at the start, tends to grow faster than spreading the same total over the last few months.</p>
-
-<h2>Annual payout or compounding?</h2>
+<h2 id="s3">Annual payout or compounding?</h2>
 <p>When you open MP2 you choose how dividends are handled:</p>
 <ul>
 <li><b>Compounded (paid at maturity):</b> each year's dividends are added to your balance and earn dividends themselves in the following years. You get everything after five years.</li>
 <li><b>Annual payout:</b> dividends are sent to you every year. Useful if you want a yearly "bonus", but the money paid out no longer earns inside MP2.</li>
 </ul>
 <p>Over five years, compounding almost always ends with a bigger total, because your earnings earn too. Annual payout makes sense if you need the cash flow or plan to put it somewhere else.</p>
-
-<h2>A simple example</h2>
+<h2 id="s4">A simple example</h2>
 <p>Say you save ₱2,000 every month for five years — ₱120,000 in total. If the fund declared around 7% every year and you chose compounding, your ending balance would land somewhere around ₱140,000–₱145,000, depending on exactly when each deposit was made. With annual payout you would receive the dividends year by year instead, and your total would be a little lower because those dividends stop growing.</p>
 <p>Change the rate to 6% or 8% and the result moves by several thousand pesos. That is why it helps to look at a few scenarios instead of a single number.</p>
-
-<h2>Things to know before you commit</h2>
+<h2 id="s5">Things to know before you commit</h2>
 <ul>
 <li><b>It is a five-year commitment.</b> Early withdrawal is only allowed in specific cases set by Pag-IBIG (for example serious illness, disability, or leaving the country for good). Check the current list before you deposit money you might need soon.</li>
 <li><b>You can have more than one MP2 account.</b> Some members open a new account each year so they have a "ladder" of accounts maturing one after another.</li>
 <li><b>Keep your receipts.</b> Whether you pay online, at a branch or through a payment partner, save every proof of payment until it shows up in your account.</li>
 <li><b>It is not an emergency fund.</b> Keep a few months of expenses somewhere you can reach quickly, and put only money you won't need for five years into MP2.</li>
 </ul>
-
-<h2>What the rate has actually been</h2>
+<h2 id="s6">What the rate has actually been</h2>
 <p>Pag-IBIG declares the MP2 rate early each year for the year that just ended. These are the declared rates for recent years:</p>
 <ul>
 <li>2020: 6.12%</li>
@@ -152,7 +225,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>2025: 7.12%, announced in February 2026</li>
 </ul>
 <p>The highest so far was 8.11% for 2017, and the lowest was 4.69% for 2014. So a careful plan uses 6%, a normal one uses 7%, and anything above that is a bonus you should not count on.</p>
-<h2>One lump sum, three possible endings</h2>
+<figure class="gd-fig"><h3>Declared MP2 rate by year</h3><div class="gd-fb"><div class="gd-b" style="--v:86.0%"><div><span>2020</span><b>6.12%</b></div><i></i></div><div class="gd-b" style="--v:84.3%"><div><span>2021</span><b>6.00%</b></div><i></i></div><div class="gd-b" style="--v:98.7%"><div><span>2022</span><b>7.03%</b></div><i></i></div><div class="gd-b" style="--v:99.0%"><div><span>2023</span><b>7.05%</b></div><i></i></div><div class="gd-b" style="--v:99.7%"><div><span>2024</span><b>7.10%</b></div><i></i></div><div class="gd-b on" style="--v:100.0%"><div><span>2025</span><b>7.12%</b></div><i></i></div></div><figcaption>Past years only. Use 6% when you plan, and be happy if it is more.</figcaption></figure>
+<h2 id="s7">One lump sum, three possible endings</h2>
 <p>Suppose you put in ₱100,000 once, at the very start, and choose to compound. After five full years:</p>
 <ul>
 <li>at 6% you would have about <b>₱133,800</b></li>
@@ -160,7 +234,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>at 7.12% about <b>₱141,000</b></li>
 </ul>
 <p>With annual payout at 7.12%, you would receive ₱7,120 a year. That adds up to ₱35,600 over five years, and you get the ₱100,000 back at the end. The difference between the two choices is a little over ₱5,000. That is the price of having the money in your hands every year.</p>
-<h2>Monthly saving, in numbers</h2>
+<h2 id="s8">Monthly saving, in numbers</h2>
 <p>Many people save from each payday, so here is ₱1,000 a month for five years, ₱60,000 in total, compounded:</p>
 <ul>
 <li>at 6%: about ₱69,800</li>
@@ -168,21 +242,21 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>at 8%: about ₱73,500</li>
 </ul>
 <p>The earnings look smaller than the lump-sum example, and that is normal. The last deposits have only a few months to earn anything. These are estimates that treat each deposit as earning for the rest of the year it was made in. Pag-IBIG's own computation will differ by a small amount.</p>
-<h2>What happens after five years</h2>
+<h2 id="s9">What happens after five years</h2>
 <p>This is the part people forget. An MP2 account does not renew itself. When it matures, you can claim it, or you can open a new account and start again. If you leave the money where it is, it stops earning the MP2 rate. For the next two years it earns the lower rate of Pag-IBIG Regular Savings, and after that it stops earning at all.</p>
 <p>Put the maturity date in your phone the day you open the account, with a reminder a month earlier. Your five years are counted from your first deposit, and every MP2 account has its own date.</p>
-<h2>If you need the money early</h2>
+<h2 id="s10">If you need the money early</h2>
 <p>There is a list of accepted reasons for closing an account early, such as total disability, serious illness, losing your job because of a layoff or closure, retirement, and leaving the country permanently. With a reason on the list and the papers to prove it, you can withdraw.</p>
 <p>Without one, you can expect to lose half of the dividends you have earned. If you chose annual payout and already received yours, the half is taken from the amount you get back. Your own deposits are returned. It is a painful way to learn that MP2 and an emergency fund are two different things, so build the emergency fund first.</p>
-<h2>A ladder, so that something matures every year</h2>
+<h2 id="s11">A ladder, so that something matures every year</h2>
 <p>You are allowed to have several MP2 accounts. Some members open one every January and put a year of savings in each. For the first five years nothing comes back. From the sixth year on, one account matures every year.</p>
 <p>The ladder solves two problems. You are never more than twelve months away from a payout, and you never have to decide what to do with everything at once. Label the accounts by goal: tuition, roof, trip. Money with a name is harder to spend on something else.</p>
-<h2>MP2 beside your other choices</h2>
+<h2 id="s12">MP2 beside your other choices</h2>
 <p><b>Against a savings account:</b> MP2 has paid far more in recent years. The savings account wins on one point that matters in a crisis, which is that you can take the money out tonight.</p>
 <p><b>Against a time deposit:</b> a time deposit promises its rate on the first day, and the interest is normally taxed. MP2 promises no rate, and its dividends are tax-free. When you compare, take the tax off the time deposit first.</p>
 <p><b>Against stocks and funds:</b> those can earn more, and they can also be lower than what you put in when you need the money. MP2 suits the part of your savings that you do not want to worry about.</p>
 <p><b>Against paying a debt:</b> if you owe money on a credit card, pay that first. No declared dividend comes close to what a card charges.</p>
-<h2>Common mistakes</h2>
+<h2 id="s13">Common mistakes</h2>
 <ul>
 <li><b>Paying into the wrong account.</b> Regular savings and MP2 have different account numbers. Check the number on every deposit, especially through an app.</li>
 <li><b>Waiting for December.</b> Dividends depend on how long the money stayed. A bonus deposited in January works about a year longer than the same bonus deposited in December.</li>
@@ -190,7 +264,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Choosing annual payout and letting it sit.</b> If you will not use the yearly dividend, compounding does more for you.</li>
 <li><b>Telling nobody.</b> Let one person you trust know that the account exists and where the papers are.</li>
 </ul>
-<h2>A quick plan for this week</h2>
+<h2 id="s14">A quick plan for this week</h2>
 <ol>
 <li>Decide what the money is for and in which year you will need it.</li>
 <li>Check that you have an emergency fund somewhere else.</li>
@@ -198,15 +272,22 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Open the account through Virtual Pag-IBIG or a branch, and write down the account number.</li>
 <li>Set your deposit for the day after payday, before the money finds another use.</li>
 </ol>
-<h2>If you work abroad or earn irregularly</h2>
+<h2 id="s15">If you work abroad or earn irregularly</h2>
 <p>MP2 does not demand the same amount every month. You can put in a large deposit after a good contract and nothing for the next three months. That makes it friendly to freelancers, sellers and seafarers. The risk is that "whenever I can" quietly becomes "never". Choose a percentage and not an amount. Ten percent of whatever comes in works in a good month and in a bad one.</p>
 <p>If you are overseas, check which payment partners accept MP2 deposits where you live and what they charge. A fixed fee hurts small deposits most, so it can be cheaper to send one deposit every quarter than three small ones.</p>
-<h2>How to read your yearly statement</h2>
+<h2 id="s16">How to read your yearly statement</h2>
 <p>Once the new rate has been announced and credited, open your account online and check three things: that every deposit you made is listed, that each one is under the correct month, and that the dividend looks reasonable. For a quick check, multiply the balance you started the year with by the declared rate. Your dividend should be at least that, plus a little for the money you added during the year. If a deposit is missing, bring the receipt to a branch while it is still easy to find.</p>
-<h2>Try your own numbers</h2>
+<h2 id="s17">Try your own numbers</h2>
 <p>Our free <a href="https://mp2calculator.useful-indeed.com">MP2 Calculator</a> lets you enter a monthly or custom deposit plan, pick annual payout or compounding, and see a year-by-year table of how the balance could grow. It runs entirely in your browser, so nothing you type is sent anywhere.</p>
 <p class="muted small">This guide is general information, not financial advice. Rules and dividend rates are set by Pag-IBIG Fund and can change; confirm details with Pag-IBIG before you decide.</p>
-<div class="cta"><img src="../logos/mp2calculator.svg" alt=""><div><b>MP2 Calculator</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mp2calculator.useful-indeed.com">Open MP2 Calculator →</a></div><h2>More guides</h2><ul class="glist"><li><a href="true-cost-of-a-loan.html"><b>Before you take a loan: how to see the real cost</b><span>Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign. · 9 min read</span></a></li><li><a href="is-your-salary-fair.html"><b>Is your salary fair? How to benchmark your pay</b><span>A practical way to check whether you&#x27;re paid fairly: convert to an hourly rate, compare with official wage data, and adjust for role, experience and location. · 9 min read</span></a></li><li><a href="cron-expressions-explained.html"><b>Cron expressions explained, with examples you can copy</b><span>Learn the five fields of a cron expression, the special characters, common schedules, and the time-zone mistakes that catch everyone. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/mp2calculator.svg" alt=""><div><b>MP2 Calculator</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mp2calculator.useful-indeed.com">Open MP2 Calculator</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="money" data-t="before you loan money and work"><a class="gd-c" style="--k:#8fd6a4" href="true-cost-of-a-loan.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 130q31-16 62 0t62 0 62 0 62 0 62 0 62 0V262q0 24-24 24H38q-24 0-24-24z" fill="#9fd0e8"/><path d="M150 126l44-74 30 26 26 48z" fill="#fffdf7"/><path d="M92 128h208l-26 96-58 52-66-30z" fill="#d6edf6"/><text x="206" y="114" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">1.5%</text><text x="204" y="208" font-size="44" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱9,000</text></svg></span><span class="tx"><b>Before you take a loan: how to see the real cost</b><em>The small number in the ad is the tip of it.</em><small>9 min read · Before You Loan</small></span></a></li><li data-c="money" data-t="kitamo money and work"><a class="gd-c" style="--k:#8fd6a4" href="is-your-salary-fair.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M200 60V250M110 92h180M140 250h120" fill="none" stroke="#17140f" stroke-width="8"/><circle cx="200" cy="56" r="14" fill="#ffd23f"/><path d="M110 92l-44 84h88zM290 92l-44 58h88z" fill="none" stroke="#17140f" stroke-width="5"/><path d="M56 176h108q-12 42-54 42t-54-42z" fill="#ffd23f"/><path d="M236 150h108q-12 42-54 42t-54-42z" fill="#fffdf7"/><circle cx="110" cy="158" r="18" fill="#16a34a"/><circle cx="290" cy="130" r="19" fill="#fffdf7"/><path d="M290 118v12l9 6" fill="none" stroke="#17140f" stroke-width="4"/></svg></span><span class="tx"><b>Is your salary fair? How to benchmark your pay</b><em>The bigger salary can be the smaller one.</em><small>9 min read · Kitamo</small></span></a></li><li data-c="money" data-t="tubo money and work"><a class="gd-c" style="--k:#8fd6a4" href="shopee-lazada-tiktok-seller-fees.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M60 110l140-56 140 56-140 56z" fill="#d9a066"/><path d="M60 110v110l140 60V166z" fill="#c98a4b"/><path d="M340 110v110l-140 60V166z" fill="#e3b27c"/><path d="M130 82l140 56v40l-28-10V150L102 94z" fill="#fffdf7"/><path d="M262 20h96l30 32-30 32h-96z" fill="#ffd23f"/><circle cx="364" cy="52" r="6" fill="#fffdf7"/><text x="310" y="64" font-size="36" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱499</text></svg></span><span class="tx"><b>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</b><em>Follow one ₱499 sale until it stops shrinking.</em><small>10 min read · Tubo</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

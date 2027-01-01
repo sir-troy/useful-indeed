@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Solitaire strategy: 9 habits that win more Klondike games", "description": "Klondike is not only luck. Nine habits that good players follow, why they work, when to break them, and a short plan for the first two minutes of every deal.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/solitaire-strategy-win-more.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,46 +187,46 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>Solitaire strategy: 9 habits that win more Klondike games</h1><p class="lead">Klondike is not only luck. Nine habits that good players follow, why they work, when to break them, and a short plan for the first two minutes of every deal.</p><p class="meta-line">By Sir Troy · December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built Premium Solitaire, played far too many test games, and lost most of the early ones for the same three reasons. They are all in this list.</p></aside>
-<p>Most people play solitaire by reflex. A red six appears, there is a black seven, the six moves, done. It feels like playing, and it loses games that could have been won. Klondike, the solitaire that everybody knows, hides more decisions than it shows. This guide is about those decisions.</p>
-<h2>First, how many games can be won?</h2>
+<main class="gd-page" style="--k:#7fd3d6;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Games and raffles · 10 min read</div><h1>Solitaire strategy: 9 habits that win more Klondike games</h1><p class="gd-hook">Most deals can be won. You just touched the wrong six.</p><p class="gd-by">By Sir Troy · December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-24 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">K</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">♠</text></g><g transform="rotate(-8 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">Q</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">♥</text></g><g transform="rotate(8 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">J</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">♣</text></g><g transform="rotate(24 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">10</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">♦</text><text x="204" y="176" font-size="74" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">♦</text></g></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">First, how many games can be won?</a></li><li><a href="#s2">The words you need</a></li><li><a href="#s3">Habit 1: Look before you touch</a></li><li><a href="#s4">Habit 2: Every move must earn something</a></li><li><a href="#s5">Habit 3: Attack the big piles first</a></li><li><a href="#s6">Habit 4: Don't empty a column without a king</a></li><li><a href="#s7">Habit 5: Aces and twos go up at once, the rest can wait</a></li><li><a href="#s8">Habit 6: Know your waste pile</a></li><li><a href="#s9">Habit 7: Don't play a card only because you can</a></li><li><a href="#s10">Habit 8: Keep the colours balanced</a></li><li><a href="#s11">Habit 9: Use undo as a teacher</a></li><li><a href="#s12">The first two minutes</a></li><li><a href="#s13">A small example</a></li><li><a href="#s14">When are you really stuck?</a></li><li><a href="#s15">Easy rules or classic rules?</a></li><li><a href="#s16">Three mistakes that good players still make</a></li><li><a href="#s17">Luck, skill and your own statistics</a></li><li><a href="#s18">How to practise without wasting an evening</a></li><li><a href="#s19">Quick answers</a></li><li><a href="#s20">Try the habits on a real table</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Klondike is not only luck. Nine habits that good players follow, why they work, when to break them, and a short plan for the first two minutes of every deal.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">First, how many games can be won?</a></li><li><a href="#s2">The words you need</a></li><li><a href="#s3">Habit 1: Look before you touch</a></li><li><a href="#s4">Habit 2: Every move must earn something</a></li><li><a href="#s5">Habit 3: Attack the big piles first</a></li><li><a href="#s6">Habit 4: Don't empty a column without a king</a></li><li><a href="#s7">Habit 5: Aces and twos go up at once, the rest can wait</a></li><li><a href="#s8">Habit 6: Know your waste pile</a></li><li><a href="#s9">Habit 7: Don't play a card only because you can</a></li><li><a href="#s10">Habit 8: Keep the colours balanced</a></li><li><a href="#s11">Habit 9: Use undo as a teacher</a></li><li><a href="#s12">The first two minutes</a></li><li><a href="#s13">A small example</a></li><li><a href="#s14">When are you really stuck?</a></li><li><a href="#s15">Easy rules or classic rules?</a></li><li><a href="#s16">Three mistakes that good players still make</a></li><li><a href="#s17">Luck, skill and your own statistics</a></li><li><a href="#s18">How to practise without wasting an evening</a></li><li><a href="#s19">Quick answers</a></li><li><a href="#s20">Try the habits on a real table</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Look at all seven columns before you touch one.</span></li><li><span>A good move turns over a hidden card.</span></li><li><span>An empty column without a king is a room nobody can enter.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built Premium Solitaire, played far too many test games, and lost most of the early ones for the same three reasons. They are all in this list.</p></aside>
+<span class="gd-start" hidden></span><p>Most people play solitaire by reflex. A red six appears, there is a black seven, the six moves, done. It feels like playing, and it loses games that could have been won. Klondike, the solitaire that everybody knows, hides more decisions than it shows. This guide is about those decisions.</p>
+<h2 id="s1">First, how many games can be won?</h2>
 <p>Researchers have studied this with computers. If you could see every card, about 82% of Klondike deals with three-card draw could be won. Nobody plays with open cards, so real numbers are much lower. A careful human wins perhaps one game in five or more with three cards, and clearly more with one card at a time.</p>
 <p>Two things follow from this. A loss is often not your fault, so don't be angry with yourself. And the space between "possible" and "what I usually manage" is large, and that is the space where habits help.</p>
-<h2>The words you need</h2>
+<h2 id="s2">The words you need</h2>
 <ul>
 <li><b>Columns:</b> the seven piles in the middle. You build down here, in red and black by turns.</li>
 <li><b>Foundations:</b> the four piles at the top, from ace to king in each suit. Fill them and you win.</li>
 <li><b>Stock and waste:</b> the pile you draw from, and the open cards beside it.</li>
 <li><b>Hidden cards:</b> the 21 cards that lie face down in the columns when the game starts. They are the real enemy.</li>
 </ul>
-<h2>Habit 1: Look before you touch</h2>
+<h2 id="s3">Habit 1: Look before you touch</h2>
 <p>You have seven open cards at the start. Spend ten seconds on them. Which moves are possible right now? Which of them turns over a hidden card? Is there an ace? People who draw from the stock first often cover a better move that was already on the table.</p>
-<h2>Habit 2: Every move must earn something</h2>
+<h2 id="s4">Habit 2: Every move must earn something</h2>
 <p>A good move does at least one of these three things: it turns over a hidden card, it empties a column that you can use, or it makes one of the first two possible. Moving a red six from one black seven to another does nothing. It only feels busy.</p>
 <p>Ask "what do I get?" before each move. If the answer is "it looks tidier", leave the card where it is, because you may need that place later.</p>
-<h2>Habit 3: Attack the big piles first</h2>
+<h2 id="s5">Habit 3: Attack the big piles first</h2>
 <p>The column on the far right hides six cards. The second column hides one. If two moves are equal in other ways, choose the one that opens the taller pile. The hidden cards there block you for the longest time, and they usually decide the game.</p>
 <p>There is one good reason to choose a small pile: it will be empty after one or two moves, and you have a king waiting. Which brings us to the next habit.</p>
-<h2>Habit 4: Don't empty a column without a king</h2>
+<h2 id="s6">Habit 4: Don't empty a column without a king</h2>
 <p>In the classic rules, only a king can go into an empty column. An empty space without a king is a room that nobody may enter. It looks like freedom and gives you nothing.</p>
 <p>Before you clear the last card, look for a king that can move there, and ask which colour helps more. If you have red queens waiting, you want a black king. If there are black jacks and a red queen stuck somewhere, the same king solves two problems at once. Choosing the wrong colour can lock half of the table.</p>
-<h2>Habit 5: Aces and twos go up at once, the rest can wait</h2>
+<h2 id="s7">Habit 5: Aces and twos go up at once, the rest can wait</h2>
 <p>An ace or a two is never useful in the columns, so send them to the foundations immediately. For higher cards, be patient. The five of hearts on the foundation is safe, and it can no longer hold a black four that you want to move.</p>
 <p>A simple rule: keep the four foundations close to each other. If hearts are at seven and spades are still at two, you have probably taken away cards that the columns needed. When both black foundations have reached a number, the red card one step higher can go up without risk, and the other way round.</p>
-<h2>Habit 6: Know your waste pile</h2>
+<h2 id="s8">Habit 6: Know your waste pile</h2>
 <p>With one-card draw, you will see every card in the stock, so go through it once and remember what is there. You don't need to remember all of them. Remember the cards you are waiting for: "the black nine is near the end".</p>
 <p>With three-card draw, only every third card can be played, and the order changes when you take one. If you use a card early in the pile, the cards after it move by one place, and different ones come to the top on the next pass. So if a pass gives you nothing, take one harmless card from the waste. The next round will look different.</p>
-<h2>Habit 7: Don't play a card only because you can</h2>
+<h2 id="s9">Habit 7: Don't play a card only because you can</h2>
 <p>Imagine that you draw a red eight, and a black nine is open. You play it. Now that nine is covered, and a minute later you turn over the other red eight, which was hiding three cards behind it. It has nowhere to go.</p>
 <p>Before you bring a card in from the waste, look at the columns. Is there a card on the table that wants the same place? The one on the table should usually get it, because it opens something. The card in the waste will come round again.</p>
-<h2>Habit 8: Keep the colours balanced</h2>
+<h2 id="s10">Habit 8: Keep the colours balanced</h2>
 <p>Long columns are built from two families. One goes red king, black queen, red jack, black ten. The other goes black king, red queen, black jack, red ten. If both of your red sevens are buried and you build two columns that both need a red seven next, you have built two dead ends.</p>
 <p>When you have a choice, build so that different columns wait for different cards. You double your chance that the next card helps.</p>
-<h2>Habit 9: Use undo as a teacher</h2>
+<h2 id="s11">Habit 9: Use undo as a teacher</h2>
 <p>Some people feel that undo is cheating. If you play for points, perhaps it is. If you play to get better, it is the best tool in the game. When you are stuck, go back five moves, choose the other option, and see where it leads. After a week you will notice that you keep making the same two mistakes, and then you will stop making them.</p>
-<h2>The first two minutes</h2>
+<h2 id="s12">The first two minutes</h2>
 <p>Here is a plan you can use for every deal until it becomes automatic:</p>
 <ol>
 <li>Aces and twos that are open go up.</li>
@@ -157,10 +235,11 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>During the first pass, take only the cards that open something. Watch for kings and for the cards that you need.</li>
 <li>After the first pass, stop and look. Which column is closest to being empty? Do you have a king for it? That is your goal for the next minutes.</li>
 </ol>
-<h2>A small example</h2>
+<figure class="gd-fig"><h3>The first two minutes</h3><div class="gd-fb gd-st"><div><b>1</b><span>Open aces and twos go up</span></div><div><b>2</b><span>Turn over hidden cards, tallest pile first</span></div><div><b>3</b><span>Only then draw from the stock</span></div></div><figcaption>If every card were visible, about 82% of three-card deals could be won.</figcaption></figure>
+<h2 id="s13">A small example</h2>
 <p>You see a black eight in column two, with one hidden card under it. In column seven you see another black eight, with six hidden cards under it. A red nine is open in column four. Only one of the eights can go there.</p>
 <p>Column seven wins by habit three, because it opens the tallest pile. But look once more. If a king is waiting in the waste, column two would be empty after two moves and would give that king a home. Now the small pile may be better. There is no rule that decides this for you. The habit is to see both choices before your hand moves.</p>
-<h2>When are you really stuck?</h2>
+<h2 id="s14">When are you really stuck?</h2>
 <p>Go through this list before you give up:</p>
 <ul>
 <li>Can part of a column move, and not only the whole run?</li>
@@ -169,30 +248,37 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Did you skip a move earlier because another one looked better? Undo until you reach that point.</li>
 </ul>
 <p>If all four answers are no and the stock shows nothing new, the deal is over. Start again without guilt.</p>
-<h2>Easy rules or classic rules?</h2>
+<h2 id="s15">Easy rules or classic rules?</h2>
 <p>Many digital versions let you choose. With friendlier rules, any card can go into an empty column, and habit four becomes much weaker, because an empty column is then the best thing on the table. With classic rules, only kings may enter. Learn on easy, but don't stay there too long, since the two games ask for different thinking.</p>
 <p>The same goes for one-card and three-card draw. One card is a relaxed puzzle. Three cards is a game about memory and timing. Neither is more "real" than the other.</p>
-<h2>Three mistakes that good players still make</h2>
+<h2 id="s16">Three mistakes that good players still make</h2>
 <ul>
 <li><b>Building a beautiful long column.</b> A run from king to three looks like success. It may also contain the four cards that your foundations need, in the wrong order. Length is not a goal. Before you add another card, check whether something under it will be wanted soon.</li>
 <li><b>Moving a run when half of it would do.</b> You can often take only the lower part of a run and put it somewhere else. This opens a card in the middle that can go up to its foundation. Many people never see this move, because their eyes treat the run as one piece.</li>
 <li><b>Hurrying at the end.</b> When only a few cards are hidden, the game feels won. This is where people send a card up too early and lock the last one. Slow down until every card is open. After that, nothing can go wrong any more.</li>
 </ul>
-<h2>Luck, skill and your own statistics</h2>
+<h2 id="s17">Luck, skill and your own statistics</h2>
 <p>If you lose five games in a row, it does not mean that you play badly. With a chance of one in four, five losses in a row happen almost a quarter of the time. So don't judge a habit after one evening. Play twenty games in the old way, twenty in the new way, and compare. And be suspicious of anybody who claims to win every game. They either undo a lot, or they start again when the first cards look bad. Both are allowed, and neither is a secret.</p>
-<h2>How to practise without wasting an evening</h2>
+<h2 id="s18">How to practise without wasting an evening</h2>
 <p>Choose one habit each week. In the first week, count how many of your moves turned over a card. In the second, don't empty any column unless you can name the king. Play three games in a day, with attention, and not thirty while you watch something. Write down your wins out of ten. For most people the number moves within two weeks.</p>
 <p>And if you play to rest and not to win, ignore this page completely. That is a perfectly good reason to play cards.</p>
-<h2>Quick answers</h2>
+<h2 id="s19">Quick answers</h2>
 <ul>
 <li><b>Is every deal winnable?</b> No. Some are lost from the first card, although "friendly" deals in some apps avoid the worst ones.</li>
 <li><b>Is speed important?</b> Only for a high score. Slow players win more games.</li>
 <li><b>Should I use hints?</b> Look at a hint after you have chosen your own move, and compare. A hint shows a legal move and not always the best one.</li>
 <li><b>Which card matters most?</b> The next hidden one.</li>
 </ul>
-<h2>Try the habits on a real table</h2>
+<h2 id="s20">Try the habits on a real table</h2>
 <p><a href="https://solitaire.useful-indeed.com">Premium Solitaire</a> has draw one and draw three, easy and classic rules, friendly or random deals, hints and unlimited undo, so you can practise one habit at a time. It is free and runs in your browser.</p>
-<div class="cta"><img src="../logos/solitaire.svg" alt=""><div><b>Premium Solitaire</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://solitaire.useful-indeed.com">Open Premium Solitaire →</a></div><h2>More guides</h2><ul class="glist"><li><a href="how-to-order-coffee-at-a-cafe.html"><b>How to order at a café without freezing: size, milk, shots and sweetness</b><span>The order in which baristas want to hear your drink, what each choice changes in the cup, ready-made sentences for common wishes, and how to get less sugar without losing the taste. · 10 min read</span></a></li><li><a href="choir-vocal-warm-up-10-minutes.html"><b>A 10-minute vocal warm-up for choir, minute by minute</b><span>A simple warm-up you can do in a corridor before rehearsal: body, breath, hum, slides, vowels and one real phrase. What each minute is for, what to skip when you are tired, and mistakes that hurt. · 10 min read</span></a></li><li><a href="cron-nightly-backup-for-beginners.html"><b>Cron for beginners: set up a nightly backup that you can trust</b><span>A complete first cron job, step by step: write the script, test it by hand, schedule it, keep only the last two weeks, find out when it fails, and practise the restore. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/solitaire.svg" alt=""><div><b>Premium Solitaire</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://solitaire.useful-indeed.com">Open Premium Solitaire</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="play" data-t="fairspin games and raffles"><a class="gd-c" style="--k:#7fd3d6" href="run-a-fair-online-raffle.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="186" cy="150" r="108" fill="#fffdf7"/><path d="M186 150L186.0 42.0A108 108 0 0 1 279.5 96.0z" fill="#e5484d"/><path d="M186 150L279.5 96.0A108 108 0 0 1 279.5 204.0z" fill="#ffd23f"/><path d="M186 150L279.5 204.0A108 108 0 0 1 186.0 258.0z" fill="#5b8cff"/><path d="M186 150L186.0 258.0A108 108 0 0 1 92.5 204.0z" fill="#16a34a"/><path d="M186 150L92.5 204.0A108 108 0 0 1 92.5 96.0z" fill="#ffb14a"/><circle cx="186" cy="150" r="20" fill="#fffdf7"/><path d="M312 150l46-20v40z" fill="#17140f"/><path d="M334 52l12-20M358 76l22-8M318 30V12" fill="none" stroke="#17140f" stroke-width="6"/></svg></span><span class="tx"><b>How to run a fair online raffle or giveaway</b><em>“Was that really random?” Have the answer ready.</em><small>9 min read · FairSpin</small></span></a></li><li data-c="play" data-t="fairspin games and raffles"><a class="gd-c" style="--k:#7fd3d6" href="raffle-excel-vs-name-wheel.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="60" width="160" height="180" rx="6" fill="#fffdf7"/><rect x="30" y="60" width="160" height="32" rx="6" fill="#16a34a"/><path d="M30 128h160M30 164h160M30 200h160M84 92v148M138 92v148" fill="none" stroke="#17140f" stroke-width="3"/><text x="112" y="84" font-size="22" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">=RAND()</text><circle cx="292" cy="150" r="82" fill="#ffd23f"/><path d="M292 150V68a82 82 0 0 1 82 82z" fill="#e5484d"/><path d="M292 150v82a82 82 0 0 1-82-82z" fill="#5b8cff"/><circle cx="292" cy="150" r="13" fill="#fffdf7"/><path d="M292 76l-13-28h26z" fill="#17140f"/></svg></span><span class="tx"><b>Raffle in Excel or a name wheel: which is fairer?</b><em>Both are fair. Only one of them looks fair.</em><small>9 min read · FairSpin</small></span></a></li><li data-c="play" data-t="crosshair lab games and raffles"><a class="gd-c" style="--k:#7fd3d6" href="find-your-valorant-crosshair.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="200" cy="120" r="58" fill="#e9c9a6"/><path d="M138 112a62 62 0 0 1 124 0q-62-30-124 0z" fill="#3a4660"/><path d="M98 290q0-96 102-96t102 96z" fill="#5c6b8a"/><path d="M200 30v54M200 156v54M110 120h54M236 120h54" fill="none" stroke="#17140f" stroke-width="17"/><path d="M200 32v50M200 158v50M112 120h50M238 120h50" fill="none" stroke="#00e5d0" stroke-width="9"/></svg></span><span class="tx"><b>How to find the right Valorant crosshair for you</b><em>Small enough to aim, big enough to find.</em><small>9 min read · Crosshair Lab</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

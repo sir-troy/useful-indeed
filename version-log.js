@@ -3,13 +3,6 @@ window.USEFUL_VERSION_LOG = {
   "app": "useful-indeed",
   "entries": [
     {
-      "version": "3.1",
-      "date": "2026-12-31",
-      "notes": [
-        "Phones and tablets: drawings no longer cover text, and every number and name fits its place"
-      ]
-    },
-    {
       "version": "3.0",
       "date": "2026-12-31",
       "notes": [
@@ -18,7 +11,11 @@ window.USEFUL_VERSION_LOG = {
         "A start-up animation: one ball plays the letters, falls into the jar, and the occasion arrives",
         "The fifty logos are drawn in one colour. Point at one and it shows its own",
         "Six guides from six different tools",
-        "Lighter to scroll: whatever is not on the screen stands still"
+        "The fifty logos change places at every visit",
+        "New look for the guides: a drawing, three lines if you are in a hurry, and a figure in every one. Filter or search them on the Guides page",
+        "Need a website? A new page lets you describe it and watch a small model of it grow",
+        "Lighter to scroll: whatever is not on the screen stands still",
+        "Phones and tablets: every drawing, number and name fits its place"
       ]
     },
     {

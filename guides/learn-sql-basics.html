@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY", "description": "A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/learn-sql-basics.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,50 +187,44 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</h1><p class="lead">A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>SQL Playground is the sandbox I wanted for practicing: real queries, sample tables, and no way to break a real database.</p></aside>
-<p>SQL is the language used to ask questions of databases, and it is useful far beyond programming jobs — in analytics, operations, finance and support. The good news: a handful of commands covers most everyday questions. This guide teaches them with a tiny example you can type into a browser playground.</p>
+<main class="gd-page" style="--k:#c6a9ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Code and data · 9 min read</div><h1>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</h1><p class="gd-hook">Ask the table a question. It answers in rows.</p><p class="gd-by">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="54" width="142" height="128" rx="8" fill="#fffdf7"/><rect x="30" y="54" width="142" height="32" rx="8" fill="#5b8cff"/><path d="M30 118h142M30 150h142M78 86v96" fill="none" stroke="#17140f" stroke-width="3"/><rect x="228" y="118" width="142" height="128" rx="8" fill="#fffdf7"/><rect x="228" y="118" width="142" height="32" rx="8" fill="#e5484d"/><path d="M228 182h142M228 214h142M276 150v96" fill="none" stroke="#17140f" stroke-width="3"/><path d="M54 134q-34 92 60 96h134" fill="none" stroke="#ffd23f" stroke-width="6"/><circle cx="54" cy="134" r="9" fill="#ffd23f"/><circle cx="252" cy="230" r="9" fill="#ffd23f"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">The example tables</a></li><li><a href="#s2">SELECT: choose columns</a></li><li><a href="#s3">WHERE: filter rows</a></li><li><a href="#s4">ORDER BY and LIMIT: sort and trim</a></li><li><a href="#s5">JOIN: combine tables</a></li><li><a href="#s6">GROUP BY: summarize</a></li><li><a href="#s7">Common beginner mistakes</a></li><li><a href="#s8">Five rows you can check by hand</a></li><li><a href="#s9">The missing city</a></li><li><a href="#s10">Customers who never ordered</a></li><li><a href="#s11">The filter that breaks a LEFT JOIN</a></li><li><a href="#s12">WHERE or HAVING?</a></li><li><a href="#s13">The order SQL really works in</a></li><li><a href="#s14">Labels with CASE</a></li><li><a href="#s15">A question inside a question</a></li><li><a href="#s16">Dates are the part that changes</a></li><li><a href="#s17">Practice questions</a></li><li><a href="#s18">Building a longer query in steps</a></li><li><a href="#s19">Give a step a name</a></li><li><a href="#s20">Changing data without regret</a></li><li><a href="#s21">What to learn next</a></li><li><a href="#s22">Practice safely</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">The example tables</a></li><li><a href="#s2">SELECT: choose columns</a></li><li><a href="#s3">WHERE: filter rows</a></li><li><a href="#s4">ORDER BY and LIMIT: sort and trim</a></li><li><a href="#s5">JOIN: combine tables</a></li><li><a href="#s6">GROUP BY: summarize</a></li><li><a href="#s7">Common beginner mistakes</a></li><li><a href="#s8">Five rows you can check by hand</a></li><li><a href="#s9">The missing city</a></li><li><a href="#s10">Customers who never ordered</a></li><li><a href="#s11">The filter that breaks a LEFT JOIN</a></li><li><a href="#s12">WHERE or HAVING?</a></li><li><a href="#s13">The order SQL really works in</a></li><li><a href="#s14">Labels with CASE</a></li><li><a href="#s15">A question inside a question</a></li><li><a href="#s16">Dates are the part that changes</a></li><li><a href="#s17">Practice questions</a></li><li><a href="#s18">Building a longer query in steps</a></li><li><a href="#s19">Give a step a name</a></li><li><a href="#s20">Changing data without regret</a></li><li><a href="#s21">What to learn next</a></li><li><a href="#s22">Practice safely</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>SELECT picks columns, WHERE picks rows, JOIN brings two tables together.</span></li><li><span>NULL means unknown, so it never equals anything.</span></li><li><span>Try a query on five rows you can count with your fingers.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>SQL Playground is the sandbox I wanted for practicing: real queries, sample tables, and no way to break a real database.</p></aside>
+<span class="gd-start" hidden></span><p>SQL is the language used to ask questions of databases, and it is useful far beyond programming jobs — in analytics, operations, finance and support. The good news: a handful of commands covers most everyday questions. This guide teaches them with a tiny example you can type into a browser playground.</p>
 
-<h2>The example tables</h2>
+<h2 id="s1">The example tables</h2>
 <p>Imagine two tables. <code>customers</code> has columns <code>id</code>, <code>name</code> and <code>city</code>. <code>orders</code> has <code>id</code>, <code>customer_id</code>, <code>amount</code> and <code>order_date</code>. Each order belongs to one customer through <code>customer_id</code>.</p>
-
-<h2>SELECT: choose columns</h2>
+<h2 id="s2">SELECT: choose columns</h2>
 <pre><code>SELECT name, city FROM customers;</code></pre>
 <p>This returns the name and city of every customer. <code>SELECT *</code> returns every column, which is handy for a quick look but best avoided in real reports.</p>
-
-<h2>WHERE: filter rows</h2>
+<h2 id="s3">WHERE: filter rows</h2>
 <pre><code>SELECT name FROM customers WHERE city = 'Cebu';
 SELECT * FROM orders WHERE amount &gt;= 1000 AND order_date &gt;= '2026-01-01';</code></pre>
 <p>Text values go in single quotes. Combine conditions with <code>AND</code> and <code>OR</code>, and use parentheses when mixing them.</p>
-
-<h2>ORDER BY and LIMIT: sort and trim</h2>
+<h2 id="s4">ORDER BY and LIMIT: sort and trim</h2>
 <pre><code>SELECT * FROM orders ORDER BY amount DESC LIMIT 5;</code></pre>
 <p>This shows the five biggest orders. <code>DESC</code> sorts from largest to smallest; the default is ascending.</p>
-
-<h2>JOIN: combine tables</h2>
+<h2 id="s5">JOIN: combine tables</h2>
 <pre><code>SELECT c.name, o.amount, o.order_date
 FROM orders o
 JOIN customers c ON c.id = o.customer_id;</code></pre>
 <p>A join matches rows from two tables using a shared value. Here, each order is matched with its customer's name. A plain <code>JOIN</code> (inner join) keeps only rows that match on both sides; <code>LEFT JOIN</code> keeps every row from the first table, even customers with no orders.</p>
-
-<h2>GROUP BY: summarize</h2>
+<figure class="gd-fig"><h3>A join, drawn</h3><div class="gd-fb gd-j"><table><tr><th>id</th><th>name</th></tr><tr><td class="k1">1</td><td>Ana</td></tr><tr><td class="k2">2</td><td>Ben</td></tr><tr><td class="k3">3</td><td>Carla</td></tr><tr><td class="k4">4</td><td>Dino</td></tr></table><table><tr><th>id</th><th>customer_id</th><th>amount</th></tr><tr><td>101</td><td class="k1">1</td><td>1200</td></tr><tr><td>102</td><td class="k1">1</td><td>800</td></tr><tr><td>103</td><td class="k2">2</td><td>2500</td></tr><tr><td>104</td><td class="k3">3</td><td>400</td></tr></table></div><figcaption>customer_id points at id. Ana has two orders, and Dino has none, so a plain join drops him.</figcaption></figure>
+<h2 id="s6">GROUP BY: summarize</h2>
 <pre><code>SELECT c.city, COUNT(*) AS orders, SUM(o.amount) AS total
 FROM orders o
 JOIN customers c ON c.id = o.customer_id
 GROUP BY c.city
 ORDER BY total DESC;</code></pre>
 <p>This answers "which city brings in the most sales?" Aggregate functions — <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> — summarize each group. To filter <i>groups</i> (for example, cities with more than 10 orders), use <code>HAVING COUNT(*) &gt; 10</code> after <code>GROUP BY</code>.</p>
-
-<h2>Common beginner mistakes</h2>
+<h2 id="s7">Common beginner mistakes</h2>
 <ul>
 <li>Forgetting the join condition, which pairs every row with every other row and produces a huge, wrong result.</li>
 <li>Using <code>= NULL</code> instead of <code>IS NULL</code>.</li>
 <li>Selecting a column that is neither grouped nor aggregated in a <code>GROUP BY</code> query.</li>
 <li>Running <code>UPDATE</code> or <code>DELETE</code> without a <code>WHERE</code> — it changes every row. Practice these in a sandbox first.</li>
 </ul>
-
-<h2>Five rows you can check by hand</h2>
+<h2 id="s8">Five rows you can check by hand</h2>
 <p>The best way to trust a query is to run it on data small enough to count with your fingers. Paste this into a playground:</p>
 <pre><code>CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);
 CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER,
@@ -165,14 +237,12 @@ INSERT INTO orders VALUES
  (103,2,2500,'2026-02-03'), (104,3,400,'2026-02-14'),
  (105,2,1500,'2026-03-01');</code></pre>
 <p>Look at the data for a moment before you go on. Dino has no city and has never ordered anything. Those two gaps are there on purpose, because gaps are where most wrong answers come from.</p>
-
-<h2>The missing city</h2>
+<h2 id="s9">The missing city</h2>
 <p>Try to list everyone who is not from Cebu:</p>
 <pre><code>SELECT name FROM customers WHERE city &lt;&gt; 'Cebu';</code></pre>
 <p>You might expect Ben and Dino. You get only Ben. <code>NULL</code> means "unknown", and SQL refuses to say that an unknown city is different from Cebu. If you want Dino too, ask for him: <code>WHERE city &lt;&gt; 'Cebu' OR city IS NULL</code>.</p>
 <p>Counting has the same trap. On this table, <code>COUNT(*)</code> returns 4 because it counts rows, and <code>COUNT(city)</code> returns 3 because it skips the empty one.</p>
-
-<h2>Customers who never ordered</h2>
+<h2 id="s10">Customers who never ordered</h2>
 <p>This is one of the most useful questions in any business, and a plain join cannot answer it, because a plain join throws those customers away. Use a <code>LEFT JOIN</code> and look for the rows with nothing on the right:</p>
 <pre><code>SELECT c.name
 FROM customers c
@@ -185,16 +255,14 @@ LEFT JOIN orders o ON o.customer_id = c.id
 GROUP BY c.id, c.name
 ORDER BY total DESC;</code></pre>
 <p>You should see Ben with 2 orders and 4,000, Ana with 2 and 2,000, Carla with 1 and 400, and Dino with 0 and 0. Two details make this work. <code>COUNT(o.id)</code> gives Dino a zero, while <code>COUNT(*)</code> would give him a 1. And <code>COALESCE</code> replaces an empty total with 0.</p>
-
-<h2>The filter that breaks a LEFT JOIN</h2>
+<h2 id="s11">The filter that breaks a LEFT JOIN</h2>
 <p>Suppose you want all customers, with only their orders above 1,000. This looks right and is wrong:</p>
 <pre><code>SELECT c.name, o.id
 FROM customers c
 LEFT JOIN orders o ON o.customer_id = c.id
 WHERE o.amount &gt; 1000;</code></pre>
 <p>Carla and Dino disappear, because their amount is too small or empty and <code>WHERE</code> removes the whole row. Move the condition into the join instead: <code>LEFT JOIN orders o ON o.customer_id = c.id AND o.amount &gt; 1000</code>. Now everybody stays, and the orders that don't qualify are simply blank.</p>
-
-<h2>WHERE or HAVING?</h2>
+<h2 id="s12">WHERE or HAVING?</h2>
 <p><code>WHERE</code> removes rows before they are grouped. <code>HAVING</code> removes groups after they are added up. For cities with more than 3,000 in sales:</p>
 <pre><code>SELECT c.city, SUM(o.amount) AS total
 FROM orders o
@@ -202,8 +270,7 @@ JOIN customers c ON c.id = o.customer_id
 GROUP BY c.city
 HAVING SUM(o.amount) &gt; 3000;</code></pre>
 <p>Only Davao survives, with 4,000. Cebu has more orders, three against two, but they add up to 2,400. If your condition talks about a single order, use <code>WHERE</code>. If it talks about a total, a count or an average, use <code>HAVING</code>.</p>
-
-<h2>The order SQL really works in</h2>
+<h2 id="s13">The order SQL really works in</h2>
 <p>You write <code>SELECT</code> first, but the database thinks about it almost last. The real order is:</p>
 <ol>
 <li><code>FROM</code> and <code>JOIN</code>: collect the rows.</li>
@@ -214,8 +281,7 @@ HAVING SUM(o.amount) &gt; 3000;</code></pre>
 <li><code>ORDER BY</code> and <code>LIMIT</code>: sort and trim.</li>
 </ol>
 <p>This explains a common error message. In most databases, a name you invent in <code>SELECT</code>, such as <code>AS total</code>, cannot be used in <code>WHERE</code>, because it does not exist yet at that step. It works in <code>ORDER BY</code>, which comes later.</p>
-
-<h2>Labels with CASE</h2>
+<h2 id="s14">Labels with CASE</h2>
 <p><code>CASE</code> is an if-then inside a query. It turns numbers into words that a manager can read:</p>
 <pre><code>SELECT id, amount,
   CASE WHEN amount &gt;= 2000 THEN 'big'
@@ -223,18 +289,15 @@ HAVING SUM(o.amount) &gt; 3000;</code></pre>
        ELSE 'small' END AS size
 FROM orders;</code></pre>
 <p>The first condition that fits wins, so go from the strictest to the loosest. If you wrote the 1,000 line first, no order would ever be called big.</p>
-
-<h2>A question inside a question</h2>
+<h2 id="s15">A question inside a question</h2>
 <p>Which orders are above average? You need the average first, so put that query in brackets:</p>
 <pre><code>SELECT * FROM orders
 WHERE amount &gt; (SELECT AVG(amount) FROM orders);</code></pre>
 <p>The inner part gives 1,280, and the outer part returns orders 103 and 105. When a query like this confuses you, run the inner part alone and look at what it returns. That habit solves most problems with long queries too.</p>
-
-<h2>Dates are the part that changes</h2>
+<h2 id="s16">Dates are the part that changes</h2>
 <p>Almost everything above runs the same way in SQLite, PostgreSQL and MySQL. Dates don't. To group by month, SQLite uses <code>strftime('%Y-%m', order_date)</code>, PostgreSQL uses <code>date_trunc('month', order_date)</code>, and MySQL uses <code>DATE_FORMAT(order_date, '%Y-%m')</code>. If a date query fails after you copied it from the internet, check which database it was written for before you check anything else.</p>
 <p>One more date trap: <code>BETWEEN '2026-02-01' AND '2026-02-28'</code> misses most of the last day when the column also stores a time. The safer pattern is <code>&gt;= '2026-02-01' AND &lt; '2026-03-01'</code>.</p>
-
-<h2>Practice questions</h2>
+<h2 id="s17">Practice questions</h2>
 <p>Use the five orders above. The answers are below, so write yours first.</p>
 <ol>
 <li>How much did each city spend, highest first?</li>
@@ -243,8 +306,7 @@ WHERE amount &gt; (SELECT AVG(amount) FROM orders);</code></pre>
 <li>What happens if you write <code>SELECT COUNT(*) FROM customers, orders</code>?</li>
 </ol>
 <p><b>Answers.</b> (1) Davao 4,000, then Cebu 2,400. (2) <code>WHERE name LIKE '%a'</code> gives Ana and Carla. (3) Orders 103 and 104. (4) You get 20, because without a join condition every one of the 4 customers is paired with every one of the 5 orders. If a total in your report is suddenly far too large, look for this first.</p>
-
-<h2>Building a longer query in steps</h2>
+<h2 id="s18">Building a longer query in steps</h2>
 <p>Nobody writes a twenty-line query in one go. Start with the table that has the thing you are counting, check it, and add one piece at a time. For the question "how much did each customer spend in February?", the steps look like this:</p>
 <ol>
 <li><code>SELECT * FROM orders</code> gives five rows. Good, that is all of them.</li>
@@ -253,8 +315,7 @@ WHERE amount &gt; (SELECT AVG(amount) FROM orders);</code></pre>
 <li>Now group and add up. Ben has 2,500 and Carla has 400.</li>
 </ol>
 <p>The habit in step three saves the most time. A join to a table where the key appears twice quietly doubles your totals, and the result looks perfectly reasonable. Count the rows before and after every join.</p>
-
-<h2>Give a step a name</h2>
+<h2 id="s19">Give a step a name</h2>
 <p>When a query needs a result as an ingredient, <code>WITH</code> lets you name it first. It reads from top to bottom like a recipe:</p>
 <pre><code>WITH spent AS (
   SELECT customer_id, SUM(amount) AS total
@@ -266,19 +327,23 @@ FROM spent s
 JOIN customers c ON c.id = s.customer_id
 WHERE s.total &gt;= 2000;</code></pre>
 <p>This returns Ana with 2,000 and Ben with 4,000. You could write it with <code>HAVING</code> too. The named version becomes much easier to read once there are three or four steps, and you can test each one alone.</p>
-
-<h2>Changing data without regret</h2>
+<h2 id="s20">Changing data without regret</h2>
 <p>Reading is safe. <code>UPDATE</code> and <code>DELETE</code> are not, and there is no undo button in most tools. Before you change anything, write the same condition as a <code>SELECT</code> and look at the rows it returns. If you see exactly the rows you meant, replace the first line:</p>
 <pre><code>SELECT * FROM orders WHERE id = 104;
 UPDATE orders SET amount = 450 WHERE id = 104;</code></pre>
 <p>In databases that support transactions, start with <code>BEGIN</code>, make the change, check it, and only then type <code>COMMIT</code>. If something looks wrong, <code>ROLLBACK</code> puts everything back.</p>
-
-<h2>What to learn next</h2>
+<h2 id="s21">What to learn next</h2>
 <p>When these feel comfortable, go in this order: more joins, including a table joined to itself, then window functions such as <code>ROW_NUMBER()</code> and running totals, then indexes, which explain why some queries are slow. You don't need any of them to be useful at work this week. Filtering, joining and grouping already answer most questions people bring to you.</p>
-
-<h2>Practice safely</h2>
+<h2 id="s22">Practice safely</h2>
 <p><a href="https://sqlplayground.useful-indeed.com">SQL Playground</a> runs a real SQL database inside your browser with sample tables, so you can try every query above, break things and reset — nothing is sent to a server and nothing you do can affect a real database.</p>
-<div class="cta"><img src="../logos/sqlplayground.svg" alt=""><div><b>SQL Playground</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://sqlplayground.useful-indeed.com">Open SQL Playground →</a></div><h2>More guides</h2><ul class="glist"><li><a href="focus-sessions-that-work.html"><b>Focus sessions that work: a simple system for deep work</b><span>How to use timed focus sessions and breaks to get meaningful work done, with tips on session length, distractions and planning. · 9 min read</span></a></li><li><a href="raffle-excel-vs-name-wheel.html"><b>Raffle in Excel or a name wheel: which is fairer?</b><span>How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice. · 9 min read</span></a></li><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/sqlplayground.svg" alt=""><div><b>SQL Playground</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://sqlplayground.useful-indeed.com">Open SQL Playground</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="code" data-t="keyboard &amp; mouse tester code and data"><a class="gd-c" style="--k:#c6a9ff" href="test-your-keyboard-ghosting-chatter.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="64" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="64" y="84" width="62" height="56" rx="10" fill="#fffdf7"/><text x="95.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">Q</text><rect x="134" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="134" y="84" width="62" height="56" rx="10" fill="#ffd23f"/><text x="165.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">W</text><rect x="204" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="204" y="84" width="62" height="56" rx="10" fill="#fffdf7"/><text x="235.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">E</text><rect x="84" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="84" y="156" width="62" height="56" rx="10" fill="#ffd23f"/><text x="115.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">A</text><rect x="154" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="154" y="156" width="62" height="56" rx="10" fill="#ffd23f"/><text x="185.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">S</text><rect x="224" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="224" y="156" width="62" height="56" rx="10" fill="#fffdf7"/><text x="255.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">D</text><path d="M318 212v-74q0-34 32-34t32 34v74l-11-12-11 12-10-12-11 12-10-12z" fill="#fffdf7"/><path d="M340 142h.1M360 142h.1" fill="none" stroke="#17140f" stroke-width="9"/></svg></span><span class="tx"><b>How to test a keyboard: dead keys, ghosting and key chatter</b><em>Press A. Get aa. Meet chatter.</em><small>9 min read · Keyboard &amp; Mouse Tester</small></span></a></li><li data-c="code" data-t="code formatter code and data"><a class="gd-c" style="--k:#c6a9ff" href="fix-invalid-json-common-errors.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="84" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">{</text><text x="316" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">}</text><rect x="146" y="102" width="76" height="20" rx="9" fill="#5b8cff"/><rect x="146" y="140" width="108" height="20" rx="9" fill="#16a34a"/><rect x="146" y="178" width="58" height="20" rx="9" fill="#ffb14a"/><path d="M222 178q26-6 26 18 0 24-28 36 12-20 4-30-10-4-2-24z" fill="#e5484d"/></svg></span><span class="tx"><b>Invalid JSON? The 8 most common errors and how to fix them</b><em>One comma too many, and nothing works.</em><small>9 min read · Code Formatter</small></span></a></li><li data-c="code" data-t="random data generator code and data"><a class="gd-c" style="--k:#c6a9ff" href="fake-test-data-instead-of-real-data.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="66" width="300" height="176" rx="16" fill="#fffdf7"/><rect x="76" y="98" width="92" height="108" rx="8" fill="#9fd0e8"/><circle cx="122" cy="136" r="22" fill="#f0c9a0"/><path d="M84 206q4-38 38-38t38 38z" fill="#5b8cff"/><path d="M88 130q34-18 68 0-4 22-18 18-10-4-16-4t-16 4q-14 4-18-18z" fill="#17140f"/><path d="M194 112h128M194 138h92M194 164h110" fill="none" stroke="#17140f" stroke-width="8"/><text x="262" y="220" font-size="30" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">SAMPLE</text></svg></span><span class="tx"><b>Why you should test with fake data, not real customer records</b><em>Juan Dela Cruz ordered 14 pizzas. Juan does not exist.</em><small>9 min read · Random Data Generator</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

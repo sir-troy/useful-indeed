@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cron expressions explained, with examples you can copy", "description": "Learn the five fields of a cron expression, the special characters, common schedules, and the time-zone mistakes that catch everyone.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/cron-expressions-explained.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Cron expressions explained, with examples you can copy</h1><p class="lead">Learn the five fields of a cron expression, the special characters, common schedules, and the time-zone mistakes that catch everyone.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>The time-zone and day-of-week traps in this guide catch almost everyone. I built the Cron Expression Builder to double-check a schedule before it goes live.</p></aside>
-<p>Cron is the classic way to schedule jobs on servers: backups at midnight, reports every Monday, cleanup every 15 minutes. A cron expression packs the whole schedule into one short line, which is great once you can read it — and confusing until you can.</p>
+<main class="gd-page" style="--k:#c6a9ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Code and data · 9 min read</div><h1>Cron expressions explained, with examples you can copy</h1><p class="gd-hook">Five little boxes that wake up the whole server.</p><p class="gd-by">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M28 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="59" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">0</text><rect x="98" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M98 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="129" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">9</text><rect x="168" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M168 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="199" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><rect x="238" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M238 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="269" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><rect x="308" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M308 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="339" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">1</text><path d="M300 34a40 40 0 1 0 44 56 34 34 0 1 1-44-56z" fill="#ffd23f"/><path d="M60 70l10 10M90 44l6 13M44 98h14" fill="none" stroke="#17140f" stroke-width="5"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">The five fields</a></li><li><a href="#s2">The special characters</a></li><li><a href="#s3">Common schedules</a></li><li><a href="#s4">The mistakes that catch everyone</a></li><li><a href="#s5">Reading a schedule out loud</a></li><li><a href="#s6">Steps do not mean "every N minutes"</a></li><li><a href="#s7">Editing your crontab without losing it</a></li><li><a href="#s8">Why it works by hand and fails in cron</a></li><li><a href="#s9">Save the output, or you will be guessing</a></li><li><a href="#s10">When one run is still going and the next one starts</a></li><li><a href="#s11">Don't start everything at midnight</a></li><li><a href="#s12">Cron in other places</a></li><li><a href="#s13">Is cron the right tool?</a></li><li><a href="#s14">Practice: what do these mean?</a></li><li><a href="#s15">A checklist before you save</a></li><li><a href="#s16">Test before you deploy</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Learn the five fields of a cron expression, the special characters, common schedules, and the time-zone mistakes that catch everyone.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">The five fields</a></li><li><a href="#s2">The special characters</a></li><li><a href="#s3">Common schedules</a></li><li><a href="#s4">The mistakes that catch everyone</a></li><li><a href="#s5">Reading a schedule out loud</a></li><li><a href="#s6">Steps do not mean "every N minutes"</a></li><li><a href="#s7">Editing your crontab without losing it</a></li><li><a href="#s8">Why it works by hand and fails in cron</a></li><li><a href="#s9">Save the output, or you will be guessing</a></li><li><a href="#s10">When one run is still going and the next one starts</a></li><li><a href="#s11">Don't start everything at midnight</a></li><li><a href="#s12">Cron in other places</a></li><li><a href="#s13">Is cron the right tool?</a></li><li><a href="#s14">Practice: what do these mean?</a></li><li><a href="#s15">A checklist before you save</a></li><li><a href="#s16">Test before you deploy</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Read it in order: minute, hour, day, month, weekday.</span></li><li><span>Fill in only one of the two day fields.</span></li><li><span>Check the time zone of the machine before you blame cron.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>The time-zone and day-of-week traps in this guide catch almost everyone. I built the Cron Expression Builder to double-check a schedule before it goes live.</p></aside>
+<span class="gd-start" hidden></span><p>Cron is the classic way to schedule jobs on servers: backups at midnight, reports every Monday, cleanup every 15 minutes. A cron expression packs the whole schedule into one short line, which is great once you can read it — and confusing until you can.</p>
 
-<h2>The five fields</h2>
+<h2 id="s1">The five fields</h2>
 <p>A standard cron expression has five fields separated by spaces:</p>
 <pre><code>┌ minute (0–59)
 │ ┌ hour (0–23)
@@ -123,16 +201,15 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 │ │ │ │ ┌ day of week (0–6, Sunday = 0)
 * * * * *</code></pre>
 <p>Read it left to right: "at this minute, of this hour, on this day of the month, in this month, on this day of the week".</p>
-
-<h2>The special characters</h2>
+<figure class="gd-fig"><h3>One expression, taken apart</h3><div class="gd-fb gd-pic" tabindex="0" role="group" aria-label="One expression, taken apart"><svg class="gd-art" viewBox="0 0 760 300" role="img" aria-label="One expression, taken apart. A star means every value. A dash means from and to." stroke="#17140f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="40" width="136" height="112" rx="12" fill="#ffd23f"/><text x="82" y="114" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">30</text><text x="82" y="190" font-size="23" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">minute</text><text x="82" y="216" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">0 to 59</text><rect x="162" y="40" width="136" height="112" rx="12" fill="#ffd23f"/><text x="230" y="114" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">8</text><text x="230" y="190" font-size="23" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">hour</text><text x="230" y="216" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">0 to 23</text><rect x="310" y="40" width="136" height="112" rx="12" fill="#fffdf7"/><text x="378" y="114" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><text x="378" y="190" font-size="23" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">day of month</text><text x="378" y="216" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">1 to 31</text><rect x="458" y="40" width="136" height="112" rx="12" fill="#fffdf7"/><text x="526" y="114" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><text x="526" y="190" font-size="23" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">month</text><text x="526" y="216" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">1 to 12</text><rect x="606" y="40" width="136" height="112" rx="12" fill="#ffd23f"/><text x="674" y="114" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">1-5</text><text x="674" y="190" font-size="23" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">day of week</text><text x="674" y="216" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">0 to 6, Sunday = 0</text><text x="380" y="276" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Every weekday at 8:30 in the morning</text></svg></div><figcaption><span class="gd-sw">Swipe the picture sideways to see all of it.</span>A star means every value. A dash means from and to.</figcaption></figure>
+<h2 id="s2">The special characters</h2>
 <ul>
 <li><code>*</code> — every value. <code>*</code> in the hour field means every hour.</li>
 <li><code>,</code> — a list. <code>1,15</code> in the day field means the 1st and the 15th.</li>
 <li><code>-</code> — a range. <code>1-5</code> in the weekday field means Monday to Friday.</li>
 <li><code>/</code> — a step. <code>*/15</code> in the minute field means every 15 minutes.</li>
 </ul>
-
-<h2>Common schedules</h2>
+<h2 id="s3">Common schedules</h2>
 <ul>
 <li><code>0 * * * *</code> — every hour, on the hour</li>
 <li><code>*/15 * * * *</code> — every 15 minutes</li>
@@ -142,27 +219,23 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><code>0 18 * * 5</code> — every Friday at 6:00 PM</li>
 <li><code>0 0 1 1 *</code> — once a year, at midnight on January 1</li>
 </ul>
-
-<h2>The mistakes that catch everyone</h2>
+<h2 id="s4">The mistakes that catch everyone</h2>
 <p><b>Day of month and day of week together.</b> In standard cron, if you set both fields (for example <code>0 9 13 * 5</code>), the job runs when <i>either</i> matches — on every 13th <i>and</i> every Friday — not only on Friday the 13th. This surprises almost everyone the first time.</p>
 <p><b>Time zones.</b> Cron runs in the server's time zone, which is often UTC. "Every day at 9 AM" on a UTC server is 5 PM in Manila. Check the server's zone, or use a scheduler that lets you set one.</p>
 <p><b>Daylight saving time.</b> In zones that change their clocks, a job scheduled during the skipped hour may not run that day, and a job in the repeated hour may run twice. Schedule important jobs outside the change window, or run them in UTC.</p>
 <p><b>Different flavors.</b> Some systems (such as Quartz or certain cloud schedulers) add a seconds field or a year field, or use 1–7 for weekdays. Always check which flavor your platform expects.</p>
-
-<h2>Reading a schedule out loud</h2>
+<h2 id="s5">Reading a schedule out loud</h2>
 <p>The quickest way to understand an unfamiliar expression is to read it from right to left, from the biggest unit to the smallest. Take this one:</p>
 <pre><code>15 6 1-7 * 1</code></pre>
 <p>Right to left: Mondays, every month, days 1 to 7, at 6, at minute 15. Many people write this to mean "the first Monday of the month at 6:15". Now remember the rule about the two day fields. Because both are filled in, cron runs the job when <i>either</i> matches. So it runs on every one of the first seven days <b>and</b> on every Monday. That is about ten runs a month instead of one.</p>
 <p>To get the real first Monday, let cron choose the days and let the command check the weekday:</p>
 <pre><code>15 6 1-7 * * [ "$(date +\%u)" = 1 ] &amp;&amp; /opt/jobs/monthly-report.sh</code></pre>
 <p>The backslash before the percent sign is needed in a crontab file, because a plain <code>%</code> there means a new line.</p>
-
-<h2>Steps do not mean "every N minutes"</h2>
+<h2 id="s6">Steps do not mean "every N minutes"</h2>
 <p>A step counts inside its own field and starts again when the field starts again. That is why <code>*/20</code> in the minute field is perfect (0, 20, 40, and then 0 again) and <code>*/25</code> is not. It runs at minutes 0, 25 and 50, waits ten minutes, and starts over at 0.</p>
 <p>Only numbers that divide evenly give even gaps. For minutes, those are 1, 2, 3, 4, 5, 6, 10, 12, 15, 20 and 30. For hours, they are 1, 2, 3, 4, 6, 8 and 12. If you truly need every 25 minutes, use a scheduler that supports intervals, such as a systemd timer, or a script that runs every 5 minutes and checks when it last did the work.</p>
 <p>You can also combine a range and a step. <code>0 8-18/2 * * 1-5</code> runs at 8, 10, 12, 14, 16 and 18 on weekdays.</p>
-
-<h2>Editing your crontab without losing it</h2>
+<h2 id="s7">Editing your crontab without losing it</h2>
 <p>On Linux and macOS, each user has a personal list of jobs called a crontab. Three commands are enough:</p>
 <ul>
 <li><code>crontab -l</code> shows your current jobs.</li>
@@ -170,8 +243,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><code>crontab -r</code> deletes all of them, without asking on many systems. The <code>r</code> key sits right beside <code>e</code>, so this accident happens to everyone once.</li>
 </ul>
 <p>Protect yourself with a copy before every edit: <code>crontab -l &gt; crontab-backup.txt</code>. Better still, keep the file in your project's repository, so that the schedule has a history and other people can find it.</p>
-
-<h2>Why it works by hand and fails in cron</h2>
+<h2 id="s8">Why it works by hand and fails in cron</h2>
 <p>This is the classic cron mystery. The script runs perfectly when you type it, and does nothing at 2 AM. Cron starts jobs with a very small environment, and that breaks scripts in predictable ways:</p>
 <ul>
 <li><b>Commands are not found.</b> Cron's <code>PATH</code> is short. Use full paths such as <code>/usr/bin/python3</code>, or set <code>PATH</code> at the top of the crontab.</li>
@@ -180,26 +252,22 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>It is a different user.</b> A job in root's crontab and a job in yours don't have the same permissions or files.</li>
 </ul>
 <p>To see what cron sees, add a temporary job, <code>* * * * * env &gt; /tmp/cron-env.txt</code>, wait a minute, read the file, and remove the job.</p>
-
-<h2>Save the output, or you will be guessing</h2>
+<h2 id="s9">Save the output, or you will be guessing</h2>
 <p>A job that fails silently is worse than no job, because you believe it is working. Send everything to a log file:</p>
 <pre><code>30 2 * * * /opt/jobs/backup.sh &gt;&gt; /var/log/backup.log 2&gt;&amp;1</code></pre>
 <p>The <code>&gt;&gt;</code> adds to the file instead of replacing it, and <code>2&gt;&amp;1</code> sends errors to the same place. Print the date at the start and the end of the script, so that the log shows how long each run takes. For anything important, add a check that complains when the job did <i>not</i> run. A simple version is a second job that looks at the age of the newest backup file and sends you a message if it is older than 26 hours.</p>
-
-<h2>When one run is still going and the next one starts</h2>
+<h2 id="s10">When one run is still going and the next one starts</h2>
 <p>A job that runs every five minutes and usually takes one minute is fine, until the day it takes seven. Then two copies work on the same files. On Linux, <code>flock</code> solves this in one line:</p>
 <pre><code>*/5 * * * * flock -n /tmp/sync.lock /opt/jobs/sync.sh</code></pre>
 <p>The <code>-n</code> means "if somebody else holds the lock, give up quietly". The next run gets its chance five minutes later.</p>
-
-<h2>Don't start everything at midnight</h2>
+<h2 id="s11">Don't start everything at midnight</h2>
 <p>Midnight, and minute zero in general, is when every scheduled job in the world wakes up. Your database, your backup service and the API you call may all be slower at that moment. Unless the exact time matters, choose something odd, such as <code>17 3 * * *</code>. It is also easier to find in a log, because very little else happens at 3:17.</p>
 <p>If you have several nightly jobs, spread them out and write the reason beside each one. Lines that start with <code>#</code> are comments:</p>
 <pre><code># export must finish before the 04:10 report
 17 3 * * * /opt/jobs/export.sh
 10 4 * * * /opt/jobs/report.sh</code></pre>
 <p>If the second job truly depends on the first, don't trust the clock. Call both from one script, in order, and stop if the first one fails.</p>
-
-<h2>Cron in other places</h2>
+<h2 id="s12">Cron in other places</h2>
 <p>The five fields show up in many tools, with small differences that bite:</p>
 <ul>
 <li><b>GitHub Actions</b> uses five fields in UTC by default. Runs can start late when the service is busy, so don't use it for anything that must happen on the minute.</li>
@@ -207,11 +275,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Quartz</b> and some Java tools put seconds first, so a five-field line pasted there is wrong by one position. They also use <code>?</code> for "no specific value" in one of the day fields.</li>
 <li><b>Windows</b> has no cron. Task Scheduler does the same job with a window instead of an expression.</li>
 </ul>
-
-<h2>Is cron the right tool?</h2>
+<h2 id="s13">Is cron the right tool?</h2>
 <p>Cron is wonderful at one thing: starting a command at a time. It does not retry, it does not know whether the last run worked, and it skips jobs if the machine is asleep or switched off. For a nightly cleanup on a server that is always on, that is all you need. For a chain of steps where each one depends on the last, or for jobs on a laptop that sleeps, look at a workflow tool, or at <code>anacron</code>, which catches up on missed daily jobs.</p>
-
-<h2>Practice: what do these mean?</h2>
+<h2 id="s14">Practice: what do these mean?</h2>
 <p>Cover the answers and try each one.</p>
 <ol>
 <li><code>0 0 * * 0</code></li>
@@ -222,8 +288,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ol>
 <p><b>Answers.</b> (1) Every Sunday at midnight, so late on Saturday night for most people. (2) Twice an hour, at five and thirty-five past. (3) At the start of each hour from 9 AM to 5 PM on weekdays, which is nine runs a day and not eight. (4) Every minute from 9:00 to 9:59, sixty runs, which is almost never what the writer wanted. (5) Midnight on the first day of January, April, July and October.</p>
 <p>Number four is the mistake worth remembering. If you want one run, the minute field must hold a number and not a star.</p>
-
-<h2>A checklist before you save</h2>
+<h2 id="s15">A checklist before you save</h2>
 <ul>
 <li>Is the minute field a number?</li>
 <li>Is only one of the two day fields filled in?</li>
@@ -232,11 +297,17 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Where does the output go, and who will notice if it fails?</li>
 <li>What happens if two runs overlap?</li>
 </ul>
-
-<h2>Test before you deploy</h2>
+<h2 id="s16">Test before you deploy</h2>
 <p>The safest habit is to look at the next few run times before saving a schedule. If "every weekday at 8:30" shows a Saturday, you will catch it in seconds instead of finding out from a missed report.</p>
 <p>Our <a href="https://cronbuilder.useful-indeed.com">Cron Expression Builder</a> lets you build an expression by picking options, explains it in plain English, and lists the next run times in the time zone you choose — including daylight-saving changes. It works entirely in your browser.</p>
-<div class="cta"><img src="../logos/cronbuilder.svg" alt=""><div><b>Cron Expression Builder</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://cronbuilder.useful-indeed.com">Open Cron Expression Builder →</a></div><h2>More guides</h2><ul class="glist"><li><a href="merge-and-compress-pdfs-privately.html"><b>How to merge, split and compress PDFs without uploading them</b><span>Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs. · 9 min read</span></a></li><li><a href="test-your-microphone-before-a-call.html"><b>How to test your microphone before an important call</b><span>A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes. · 9 min read</span></a></li><li><a href="practice-with-a-metronome.html"><b>How to practice with a metronome (and actually get better)</b><span>A practical metronome routine for musicians and singers: finding your starting tempo, slow practice, speed building and subdivisions. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/cronbuilder.svg" alt=""><div><b>Cron Expression Builder</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://cronbuilder.useful-indeed.com">Open Cron Expression Builder</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="code" data-t="sql playground code and data"><a class="gd-c" style="--k:#c6a9ff" href="learn-sql-basics.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="54" width="142" height="128" rx="8" fill="#fffdf7"/><rect x="30" y="54" width="142" height="32" rx="8" fill="#5b8cff"/><path d="M30 118h142M30 150h142M78 86v96" fill="none" stroke="#17140f" stroke-width="3"/><rect x="228" y="118" width="142" height="128" rx="8" fill="#fffdf7"/><rect x="228" y="118" width="142" height="32" rx="8" fill="#e5484d"/><path d="M228 182h142M228 214h142M276 150v96" fill="none" stroke="#17140f" stroke-width="3"/><path d="M54 134q-34 92 60 96h134" fill="none" stroke="#ffd23f" stroke-width="6"/><circle cx="54" cy="134" r="9" fill="#ffd23f"/><circle cx="252" cy="230" r="9" fill="#ffd23f"/></svg></span><span class="tx"><b>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</b><em>Ask the table a question. It answers in rows.</em><small>9 min read · SQL Playground</small></span></a></li><li data-c="code" data-t="keyboard &amp; mouse tester code and data"><a class="gd-c" style="--k:#c6a9ff" href="test-your-keyboard-ghosting-chatter.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="64" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="64" y="84" width="62" height="56" rx="10" fill="#fffdf7"/><text x="95.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">Q</text><rect x="134" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="134" y="84" width="62" height="56" rx="10" fill="#ffd23f"/><text x="165.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">W</text><rect x="204" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="204" y="84" width="62" height="56" rx="10" fill="#fffdf7"/><text x="235.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">E</text><rect x="84" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="84" y="156" width="62" height="56" rx="10" fill="#ffd23f"/><text x="115.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">A</text><rect x="154" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="154" y="156" width="62" height="56" rx="10" fill="#ffd23f"/><text x="185.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">S</text><rect x="224" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="224" y="156" width="62" height="56" rx="10" fill="#fffdf7"/><text x="255.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">D</text><path d="M318 212v-74q0-34 32-34t32 34v74l-11-12-11 12-10-12-11 12-10-12z" fill="#fffdf7"/><path d="M340 142h.1M360 142h.1" fill="none" stroke="#17140f" stroke-width="9"/></svg></span><span class="tx"><b>How to test a keyboard: dead keys, ghosting and key chatter</b><em>Press A. Get aa. Meet chatter.</em><small>9 min read · Keyboard &amp; Mouse Tester</small></span></a></li><li data-c="code" data-t="code formatter code and data"><a class="gd-c" style="--k:#c6a9ff" href="fix-invalid-json-common-errors.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="84" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">{</text><text x="316" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">}</text><rect x="146" y="102" width="76" height="20" rx="9" fill="#5b8cff"/><rect x="146" y="140" width="108" height="20" rx="9" fill="#16a34a"/><rect x="146" y="178" width="58" height="20" rx="9" fill="#ffb14a"/><path d="M222 178q26-6 26 18 0 24-28 36 12-20 4-30-10-4-2-24z" fill="#e5484d"/></svg></span><span class="tx"><b>Invalid JSON? The 8 most common errors and how to fix them</b><em>One comma too many, and nothing works.</em><small>9 min read · Code Formatter</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

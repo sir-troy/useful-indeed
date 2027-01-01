@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Salary negotiation in the Philippines: what to say, and when to say it", "description": "How to answer the expected salary question, reply to an offer without sounding greedy, compare HMO and allowances, and ask for a raise, with scripts in English and Taglish.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/salary-negotiation-philippines.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Salary negotiation in the Philippines: what to say, and when to say it</h1><p class="lead">How to answer the expected salary question, reply to an offer without sounding greedy, compare HMO and allowances, and ask for a raise, with scripts in English and Taglish.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
-<aside class="note"><b>From the maker</b><p>Kitamo gives you the number. Saying it out loud is the harder part, so this guide is mostly about the words.</p></aside>
-<p>Most people say yes to the first number. They're relieved to have the job, nahihiya pa, and the recruiter sounds like the decision has been made. Often it hasn't. Many companies have a range for each role and open somewhere below the top of it. A calm, polite question rarely costs you an offer, and it can change your pay for years, since the next raise is usually a percentage of this one.</p>
+<main class="gd-page" style="--k:#8fd6a4;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Money and work · 9 min read</div><h1>Salary negotiation in the Philippines: what to say, and when to say it</h1><p class="gd-hook">There is one best moment to ask. Most people miss it.</p><p class="gd-by">By Sir Troy · December 24, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 52h180q16 0 16 16v72q0 16-16 16h-96l-40 36v-36H56q-16 0-16-16V68q0-16 16-16z" fill="#fffdf7"/><path d="M190 128h154q16 0 16 16v64q0 16-16 16h-14v34l-38-34H206q-16 0-16-16v-64q0-16 16-16z" fill="#ffd23f"/><text x="136" y="120" font-size="40" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱35,000</text><text x="275" y="192" font-size="40" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱37,000?</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Know your number before the first call</a></li><li><a href="#s2">&quot;What's your expected salary?&quot;</a></li><li><a href="#s3">&quot;How much is your current salary?&quot;</a></li><li><a href="#s4">When to negotiate</a></li><li><a href="#s5">What to say about the offer</a></li><li><a href="#s6">Look at the whole package</a></li><li><a href="#s7">Worked example: two offers</a></li><li><a href="#s8">If you work from home for a foreign client</a></li><li><a href="#s9">Asking for a raise where you are</a></li><li><a href="#s10">Mistakes that cost money</a></li><li><a href="#s11">Questions people ask</a></li><li><a href="#s12">Practise once</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">How to answer the expected salary question, reply to an offer without sounding greedy, compare HMO and allowances, and ask for a raise, with scripts in English and Taglish.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Know your number before the first call</a></li><li><a href="#s2">&quot;What's your expected salary?&quot;</a></li><li><a href="#s3">&quot;How much is your current salary?&quot;</a></li><li><a href="#s4">When to negotiate</a></li><li><a href="#s5">What to say about the offer</a></li><li><a href="#s6">Look at the whole package</a></li><li><a href="#s7">Worked example: two offers</a></li><li><a href="#s8">If you work from home for a foreign client</a></li><li><a href="#s9">Asking for a raise where you are</a></li><li><a href="#s10">Mistakes that cost money</a></li><li><a href="#s11">Questions people ask</a></li><li><a href="#s12">Practise once</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Know three numbers before the first call: the market range, your goal, and the least you accept.</span></li><li><span>Negotiate after the offer and before you sign.</span></li><li><span>Say one number and one reason. Then stop talking.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>Kitamo gives you the number. Saying it out loud is the harder part, so this guide is mostly about the words.</p></aside>
+<span class="gd-start" hidden></span><p>Most people say yes to the first number. They're relieved to have the job, nahihiya pa, and the recruiter sounds like the decision has been made. Often it hasn't. Many companies have a range for each role and open somewhere below the top of it. A calm, polite question rarely costs you an offer, and it can change your pay for years, since the next raise is usually a percentage of this one.</p>
 
-<h2>Know your number before the first call</h2>
+<h2 id="s1">Know your number before the first call</h2>
 <p>You can't negotiate from a feeling. Get three figures and write them down.</p>
 <ol>
 <li><b>Market range:</b> what people in this job, at your level, usually earn here. <a href="https://kitamo.useful-indeed.com">Kitamo</a> estimates it from government wage data and shows its sources. Compare that with job posts that list pay, and with two or three people in the field.</li>
@@ -122,8 +200,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Your walk-away number:</b> the lowest you'd accept without resenting it by March. Work it out from your bills, commute and current pay. Don't tell anyone this number.</li>
 </ol>
 <p>Decide now if you're talking about basic pay or the whole package, gross or after deductions. Mixing these up causes more bad surprises than tough recruiters do. In the Philippines, offers are normally quoted as gross monthly pay.</p>
-
-<h2>&quot;What's your expected salary?&quot;</h2>
+<h2 id="s2">&quot;What's your expected salary?&quot;</h2>
 <p>This often comes early, before you know what the job is. You have three good replies.</p>
 <h3>Ask for their range</h3>
 <p>&quot;I'd like to understand the role a bit more first. May I ask what range you've set for this position?&quot;</p>
@@ -133,19 +210,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>People hear the low end of a range. If ₱42,000 would disappoint you, don't say it.</p>
 <h3>Fill in the form</h3>
 <p>Some online forms demand a number. Write your target, or &quot;negotiable&quot; if the box allows it. Writing 1 or 0 can get you filtered out by software.</p>
-
-<h2>&quot;How much is your current salary?&quot;</h2>
+<h2 id="s3">&quot;How much is your current salary?&quot;</h2>
 <p>You'll be asked this a lot here. You can answer without letting it set your next pay:</p>
 <p>&quot;I'd prefer to focus on this role. For the responsibilities you described, my expectation is ₱42,000 to ₱48,000.&quot;</p>
 <p>If they insist and you choose to share it, tell the truth and include everything: basic, allowances, 13th month, bonuses. Some employers ask for a payslip or a certificate of employment with pay before the final offer. A lie at that point can cost you the job.</p>
-
-<h2>When to negotiate</h2>
+<h2 id="s4">When to negotiate</h2>
 <p>There's one best moment: after they've offered and before you've signed. Before the offer, you're one of many candidates. After you sign, there's nothing left to discuss. In between, they've chosen you, told the other applicants to wait, and want this finished.</p>
 <p>So when the call comes, don't answer the number on the spot. Say:</p>
 <p>&quot;Thank you, I'm really glad to hear that. Could you send the full offer by email, including the benefits? I'll go through it and reply by Thursday.&quot;</p>
 <p>That buys you time and gets everything in writing. Asking for two or three working days is normal.</p>
-
-<h2>What to say about the offer</h2>
+<h2 id="s5">What to say about the offer</h2>
 <p>A good reply has four parts: thanks, a clear yes to the job, a number, and a reason. Keep it short.</p>
 <h3>By email</h3>
 <p>&quot;Hi Ms. Reyes, thank you for the offer. I'm excited about the team and I'd like to join. Before I sign, I'd like to discuss the base pay. The role includes handling the month-end reports on my own, which I've done for the past three years, and the market range I found for that is ₱42,000 to ₱50,000. Would you be able to bring the basic pay to ₱44,000? If that works, I can confirm today.&quot;</p>
@@ -156,8 +230,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <h3>If they say no</h3>
 <p>&quot;I understand. Is there room in other parts of the package, like a signing bonus, the allowance or an earlier salary review?&quot;</p>
 <p>If the answer is still no, you've lost nothing. You can accept with a clear head, or leave politely.</p>
-
-<h2>Look at the whole package</h2>
+<figure class="gd-fig"><h3>A good reply has four parts</h3><div class="gd-fb gd-st wide"><div><b>Thanks</b><span>Thank you for the offer.</span></div><div><b>Yes</b><span>I would like to join.</span></div><div><b>Number</b><span>Could the basic be ₱37,000?</span></div><div><b>Reason</b><span>Because of the experience I bring.</span></div></div><figcaption>Short is strong. Say it aloud once before you send it.</figcaption></figure>
+<h2 id="s6">Look at the whole package</h2>
 <p>Two offers with the same monthly pay can be far apart. Ask about each of these:</p>
 <ul>
 <li><b>HMO:</b> when does it start, how high is the limit, and are your parents or children covered? Paying for a parent's plan yourself is expensive, so free dependents are worth real money.</li>
@@ -168,8 +242,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Work setup:</b> three days at home saves fare, food and hours. Put a peso value on it.</li>
 <li><b>Bonds:</b> some offers include a training bond. Find out how long it lasts and what you'd owe if you left.</li>
 </ul>
-
-<h2>Worked example: two offers</h2>
+<h2 id="s7">Worked example: two offers</h2>
 <p>Marco has two offers.</p>
 <ul>
 <li><b>Company A:</b> ₱35,000 basic plus ₱2,000 monthly allowance. 40 hours a week, two days in the office. HMO for him and one parent.</li>
@@ -178,8 +251,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>Yearly pay with the 13th month: A gives 35,000 × 13 + 2,000 × 12 = <b>₱479,000</b>. B gives 38,000 × 13 = <b>₱494,000</b>. B wins by ₱15,000.</p>
 <p>Now divide by hours. A is 40 hours × 52 weeks, so about <b>₱230 an hour</b>. B is 48 × 52, so about <b>₱198 an hour</b>, before counting the commute. And his mother's HMO is included in A.</p>
 <p>He prefers A, and B's offer gives him a fair reason to ask. He writes: &quot;I have another offer at ₱38,000 basic, but I'd rather work with your team. Could you bring the basic to ₱37,000?&quot; He doesn't pretend the other offer is higher, and he'd be able to show it if asked.</p>
-
-<h2>If you work from home for a foreign client</h2>
+<h2 id="s8">If you work from home for a foreign client</h2>
 <p>Remote and freelance work changes a few of the rules.</p>
 <ul>
 <li><b>Quote for the work, not for your address.</b> Clients sometimes ask for a &quot;Philippine rate&quot;. Answer with your rate for the result they want.</li>
@@ -189,8 +261,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>A quick check: if a local job pays ₱45,000 a month with full benefits, a contract at ₱45,000 is a pay cut. Add the yearly value of the benefits, divide by twelve, and start your number from there.</p>
 <p>Also settle the hours. A client in New York who wants you online from 9 to 5 their time is asking you to work nights. That's worth something, and the moment to say so is before you agree.</p>
-
-<h2>Asking for a raise where you are</h2>
+<h2 id="s9">Asking for a raise where you are</h2>
 <p>The same rules apply, with different timing. Budgets are often settled months before the raises are announced, so ask early.</p>
 <ol>
 <li><b>Keep a list.</b> Every month, write down one result with a number: hours saved, errors reduced, sales closed, people trained.</li>
@@ -199,8 +270,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>If it's a no, ask what a yes needs.</b> &quot;What would you need to see by June for this to be approved?&quot; Write down the answer and send it back by email.</li>
 </ol>
 <p>Talk about your work, not your bills. Rising rent is real, but your manager can't use it to convince finance. Results they can use.</p>
-
-<h2>Mistakes that cost money</h2>
+<h2 id="s10">Mistakes that cost money</h2>
 <ul>
 <li><b>Accepting on the call.</b> You can be warm without saying yes.</li>
 <li><b>Inventing another offer.</b> Industries here are small and recruiters talk.</li>
@@ -208,8 +278,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Resigning before the contract is signed.</b> Wait for the signed copy, with the pay and start date in it.</li>
 <li><b>Trusting &quot;we'll adjust it after regularization&quot;.</b> Ask for the amount and the month in writing. If they won't write it, value it at zero.</li>
 </ul>
-
-<h2>Questions people ask</h2>
+<h2 id="s11">Questions people ask</h2>
 <h3>Can they withdraw the offer because I asked?</h3>
 <p>It's rare when the request is polite and reasonable. If a company takes back an offer because of one respectful question, you've learned how they'd treat you later.</p>
 <h3>I'm a fresh graduate. Can I negotiate?</h3>
@@ -220,10 +289,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>Yes. It gives you time to choose your words and leaves a record. Use the phone if they call you, and confirm by email after.</p>
 <h3>Is my 13th month pay taxed?</h3>
 <p>Under current tax law, 13th month pay and similar benefits are tax-free up to ₱90,000 a year combined. The part above that is taxed.</p>
-
-<h2>Practise once</h2>
+<h2 id="s12">Practise once</h2>
 <p>Say your number aloud to a friend or a mirror until it sounds ordinary. Check your range in <a href="https://kitamo.useful-indeed.com">Kitamo</a> first, and read <a href="is-your-salary-fair.html">how to benchmark your pay</a> if you want to go deeper on the number itself. Rules on benefits can change, so check with DOLE for your case.</p>
-<div class="cta"><img src="../logos/kitamo.svg" alt=""><div><b>Kitamo</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://kitamo.useful-indeed.com">Open Kitamo →</a></div><h2>More guides</h2><ul class="glist"><li><a href="sari-sari-store-inventory.html"><b>Sari-sari store inventory: a simple system that stops losses</b><span>A notebook system for counting stock, pricing tingi, controlling the utang list and finding where the money goes, with a worked example and signs that it&#x27;s time for a POS. · 10 min read</span></a></li><li><a href="make-a-soundboard.html"><b>Make a soundboard for streams, class or events</b><span>Plan a board, record clean clips, set levels so nothing hurts, get the sound into a call or stream, and stay clear of copyright trouble, with three ready-made board plans. · 9 min read</span></a></li><li><a href="how-to-read-crypto-stock-charts.html"><b>How to read crypto and stock charts without getting fooled</b><span>What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/kitamo.svg" alt=""><div><b>Kitamo</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://kitamo.useful-indeed.com">Open Kitamo</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="money" data-t="ventaco pos money and work"><a class="gd-c" style="--k:#8fd6a4" href="sari-sari-store-inventory.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="70" y="104" width="260" height="150" rx="0" fill="#f6e9cf"/><path d="M56 60h38v44q0 16-19 16t-19-16z" fill="#e5484d"/><path d="M94 60h38v44q0 16-19 16t-19-16z" fill="#fffdf7"/><path d="M132 60h38v44q0 16-19 16t-19-16z" fill="#e5484d"/><path d="M170 60h38v44q0 16-19 16t-19-16z" fill="#fffdf7"/><path d="M208 60h38v44q0 16-19 16t-19-16z" fill="#e5484d"/><path d="M246 60h38v44q0 16-19 16t-19-16z" fill="#fffdf7"/><path d="M284 60h38v44q0 16-19 16t-19-16z" fill="#e5484d"/><path d="M322 60h38v44q0 16-19 16t-19-16z" fill="#fffdf7"/><rect x="98" y="146" width="126" height="64" rx="0" fill="#17140f"/><rect x="106" y="140" width="22" height="40" rx="3" fill="#ffd23f"/><rect x="135" y="140" width="22" height="40" rx="3" fill="#5b8cff"/><rect x="164" y="140" width="22" height="40" rx="3" fill="#16a34a"/><rect x="193" y="140" width="22" height="40" rx="3" fill="#e5484d"/><rect x="252" y="150" width="54" height="104" rx="0" fill="#8a5a34"/><circle cx="296" cy="206" r="4" fill="#ffd23f"/></svg></span><span class="tx"><b>Sari-sari store inventory: a simple system that stops losses</b><em>The coffee is gone. The money is not here. Where did it go?</em><small>10 min read · VentaCo POS</small></span></a></li><li data-c="money" data-t="pulse markets money and work"><a class="gd-c" style="--k:#8fd6a4" href="how-to-read-crypto-stock-charts.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 40V256H372" fill="none" stroke="#17140f" stroke-width="7"/><path d="M88 150V238" fill="none" stroke="#17140f" stroke-width="4"/><rect x="73" y="172" width="30" height="50" rx="0" fill="#e5484d"/><path d="M140 128V222" fill="none" stroke="#17140f" stroke-width="4"/><rect x="125" y="146" width="30" height="58" rx="0" fill="#16a34a"/><path d="M192 110V186" fill="none" stroke="#17140f" stroke-width="4"/><rect x="177" y="128" width="30" height="42" rx="0" fill="#16a34a"/><path d="M244 92V190" fill="none" stroke="#17140f" stroke-width="4"/><rect x="229" y="104" width="30" height="62" rx="0" fill="#e5484d"/><path d="M296 50V150" fill="none" stroke="#17140f" stroke-width="4"/><rect x="281" y="66" width="30" height="66" rx="0" fill="#16a34a"/><path d="M330 44l30-14-10 32" fill="#ffd23f"/></svg></span><span class="tx"><b>How to read crypto and stock charts without getting fooled</b><em>A rocket, or a cut axis?</em><small>9 min read · Pulse Markets</small></span></a></li><li data-c="money" data-t="mp2 calculator money and work"><a class="gd-c" style="--k:#8fd6a4" href="mp2-savings-explained.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="44" y="210" width="52" height="26" rx="0" fill="#ffd23f"/><rect x="108" y="184" width="52" height="52" rx="0" fill="#ffd23f"/><path d="M108 210h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="172" y="158" width="52" height="78" rx="0" fill="#ffd23f"/><path d="M172 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M172 184h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="236" y="132" width="52" height="104" rx="0" fill="#ffd23f"/><path d="M236 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M236 184h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M236 158h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="300" y="106" width="52" height="130" rx="0" fill="#ffd23f"/><path d="M300 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 184h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 158h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 132h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M30 238h340" fill="none" stroke="#17140f" stroke-width="7"/><path d="M316 92q-4-46 36-52 2 42-36 52z" fill="#16a34a"/><path d="M316 106V74" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><em>Five years is a long time. That is the point.</em><small>9 min read · MP2 Calculator</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why you should test with fake data, not real customer records", "description": "The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/fake-test-data-instead-of-real-data.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,20 +187,19 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Why you should test with fake data, not real customer records</h1><p class="lead">The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built the Random Data Generator for my own data engineering work: I needed big, realistic CSVs to test pipelines without touching anyone's real records.</p></aside>
-<p>When you're building a report, a database, or a data pipeline, you need data to test it with. The easiest option is often to copy a slice of real customer data. It's also one of the riskiest habits in software and data work. Here's why, and what to use instead.</p>
+<main class="gd-page" style="--k:#c6a9ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Code and data · 9 min read</div><h1>Why you should test with fake data, not real customer records</h1><p class="gd-hook">Juan Dela Cruz ordered 14 pizzas. Juan does not exist.</p><p class="gd-by">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="66" width="300" height="176" rx="16" fill="#fffdf7"/><rect x="76" y="98" width="92" height="108" rx="8" fill="#9fd0e8"/><circle cx="122" cy="136" r="22" fill="#f0c9a0"/><path d="M84 206q4-38 38-38t38 38z" fill="#5b8cff"/><path d="M88 130q34-18 68 0-4 22-18 18-10-4-16-4t-16 4q-14 4-18-18z" fill="#17140f"/><path d="M194 112h128M194 138h92M194 164h110" fill="none" stroke="#17140f" stroke-width="8"/><text x="262" y="220" font-size="30" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">SAMPLE</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">The problem with copying real data</a></li><li><a href="#s2">What makes fake data useful</a></li><li><a href="#s3">How much data do you need?</a></li><li><a href="#s4">When you really must use real data</a></li><li><a href="#s5">A story that happens every week</a></li><li><a href="#s6">Is it still personal data without the names?</a></li><li><a href="#s7">Design the file before you make it</a></li><li><a href="#s8">Make the boring parts realistic too</a></li><li><a href="#s9">Edge cases worth adding by hand</a></li><li><a href="#s10">Never send test messages to real people</a></li><li><a href="#s11">Several tables that fit together</a></li><li><a href="#s12">Keep the recipe, not only the file</a></li><li><a href="#s13">When fake data is not enough</a></li><li><a href="#s14">A short policy you can use</a></li><li><a href="#s15">Before you share the file</a></li><li><a href="#s16">Create a sample file</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">The problem with copying real data</a></li><li><a href="#s2">What makes fake data useful</a></li><li><a href="#s3">How much data do you need?</a></li><li><a href="#s4">When you really must use real data</a></li><li><a href="#s5">A story that happens every week</a></li><li><a href="#s6">Is it still personal data without the names?</a></li><li><a href="#s7">Design the file before you make it</a></li><li><a href="#s8">Make the boring parts realistic too</a></li><li><a href="#s9">Edge cases worth adding by hand</a></li><li><a href="#s10">Never send test messages to real people</a></li><li><a href="#s11">Several tables that fit together</a></li><li><a href="#s12">Keep the recipe, not only the file</a></li><li><a href="#s13">When fake data is not enough</a></li><li><a href="#s14">A short policy you can use</a></li><li><a href="#s15">Before you share the file</a></li><li><a href="#s16">Create a sample file</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>A copy of real customers in a test system is a leak that waits for its day.</span></li><li><span>Good fake data has the right shape and a few ugly rows.</span></li><li><span>Save the recipe, so anybody can make the same file again.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built the Random Data Generator for my own data engineering work: I needed big, realistic CSVs to test pipelines without touching anyone's real records.</p></aside>
+<span class="gd-start" hidden></span><p>When you're building a report, a database, or a data pipeline, you need data to test it with. The easiest option is often to copy a slice of real customer data. It's also one of the riskiest habits in software and data work. Here's why, and what to use instead.</p>
 
-<h2>The problem with copying real data</h2>
+<h2 id="s1">The problem with copying real data</h2>
 <ul>
 <li><b>Privacy law.</b> Personal data is protected in most countries. In the Philippines, the Data Privacy Act of 2012 (Republic Act 10173) expects organizations to use personal data only for its stated purpose and to protect it properly. A test copy on a laptop or a shared drive is still personal data.</li>
 <li><b>Test systems are less protected.</b> Development databases, spreadsheets and old exports rarely get the same access controls, backups and monitoring as production. They are a common source of leaks.</li>
 <li><b>Copies multiply.</b> A file sent "just for testing" gets forwarded, downloaded and forgotten. Each copy is one more thing that can go wrong.</li>
 <li><b>It's often not even good test data.</b> Real data rarely contains the edge cases you need to test: very long names, missing values, duplicates, odd characters, the maximum number of rows.</li>
 </ul>
-
-<h2>What makes fake data useful</h2>
+<h2 id="s2">What makes fake data useful</h2>
 <p>Good sample data looks and behaves like the real thing without belonging to anyone. Aim for:</p>
 <ul>
 <li><b>Realistic formats.</b> Names, emails, phone numbers, addresses and dates that look right, so your validation rules and layouts are tested properly.</li>
@@ -130,23 +207,20 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Rules your system depends on.</b> Unique IDs that never repeat, required fields that are never empty, keys that match between related tables.</li>
 <li><b>Some deliberate mess.</b> Blank values, extra spaces, inconsistent capitalization and duplicates. Real-world data is messy, and your code should handle it before production does.</li>
 </ul>
-
-<h2>How much data do you need?</h2>
+<h2 id="s3">How much data do you need?</h2>
 <ul>
 <li><b>10 to 100 rows</b> for checking a layout, a form, or a formula by eye.</li>
 <li><b>Thousands of rows</b> for testing sorting, filtering, pagination and reports.</li>
 <li><b>Hundreds of thousands to millions of rows</b> for performance testing: how long a query, an import or a pipeline really takes at full size.</li>
 </ul>
 <p>Start small to confirm the shape is right, then scale up. A file that is wrong at 100 rows is also wrong at 10 million, just slower to find out.</p>
-
-<h2>When you really must use real data</h2>
+<figure class="gd-fig"><h3>How many rows?</h3><div class="gd-fb gd-st wide"><div><b>10 to 100</b><span>to check a layout by eye</span></div><div><b>Thousands</b><span>for sorting, filters and reports</span></div><div><b>100,000 and up</b><span>to see if it is still fast</span></div></div><figcaption>More is not better. It is only slower to open.</figcaption></figure>
+<h2 id="s4">When you really must use real data</h2>
 <p>Sometimes a bug only happens with real records. If so, follow your organization's data policy, use the smallest sample that reproduces the problem, mask or remove names and contact details, keep it in an approved place, and delete it when you're done.</p>
-
-<h2>A story that happens every week</h2>
+<h2 id="s5">A story that happens every week</h2>
 <p>A small company is building a new delivery app. The developer asks for "some orders to test with", and somebody in operations exports last month's orders into a spreadsheet: 4,200 rows with names, mobile numbers and home addresses. The file goes into a chat group. From there it lands on three laptops, one personal phone and a shared folder. A freelancer downloads it, finishes the job, and leaves. Two years later nobody knows where the copies are.</p>
 <p>No one in this story was careless in a dramatic way. Each step was convenient. That is how most leaks begin, and it is why the answer has to be convenient as well. If a realistic fake file takes five minutes to make, people will use it. If the policy only says "don't", they will not.</p>
-
-<h2>Is it still personal data without the names?</h2>
+<h2 id="s6">Is it still personal data without the names?</h2>
 <p>Often, yes. Removing the name column feels safe, but a birthday, a barangay and a job title together can point to exactly one person. The same is true for a mobile number, an employee number, or a delivery address. If somebody who knows the person could recognise them from the row, treat it as personal data.</p>
 <p>There are three levels, and people mix up the words:</p>
 <ul>
@@ -155,8 +229,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Synthetic:</b> the row never belonged to anybody. Nothing can be reversed, because there is nothing behind it.</li>
 </ul>
 <p>Only the last one can be passed around without worry.</p>
-
-<h2>Design the file before you make it</h2>
+<h2 id="s7">Design the file before you make it</h2>
 <p>Take a sheet of paper and write one line for each column: name, type, rule, and what could go wrong. For a table of customers, it might look like this:</p>
 <ul>
 <li><code>customer_id</code>: number, never empty, never repeated. This is the key.</li>
@@ -167,12 +240,10 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><code>credit_limit</code>: 0 to 100,000 in steps of 500, with many zeros.</li>
 </ul>
 <p>This sheet is worth keeping even after the test. It is the first honest description of what your system expects, and a new colleague will understand it in two minutes.</p>
-
-<h2>Make the boring parts realistic too</h2>
+<h2 id="s8">Make the boring parts realistic too</h2>
 <p>Evenly random data looks real from far away and behaves strangely up close. In real life, a few customers place most of the orders, some cities are much bigger than others, and nobody buys anything at 4 AM. If every customer in your test has exactly three orders, your "top customers" report will look fine and mean nothing.</p>
 <p>You can fake this simply. If a list of choices is picked at random, repeat the popular ones: <code>Manila, Manila, Manila, Cebu, Cebu, Davao</code>. About half of the rows will now say Manila. For amounts, mix two groups, for example many small orders between 200 and 1,500, and a few large ones up to 50,000.</p>
-
-<h2>Edge cases worth adding by hand</h2>
+<h2 id="s9">Edge cases worth adding by hand</h2>
 <p>Ten special rows find more bugs than ten million ordinary ones. Add these to every test file:</p>
 <ol>
 <li>A name with one letter, and a name with sixty.</li>
@@ -186,23 +257,18 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Text with an emoji or with letters from another alphabet.</li>
 <li>A row that is completely empty except for its ID.</li>
 </ol>
-
-<h2>Never send test messages to real people</h2>
+<h2 id="s10">Never send test messages to real people</h2>
 <p>Many companies have sent "TEST TEST 123" to thousands of customers. It happens when a test system holds real email addresses. With invented data you must still be careful, because an address such as <code>juan@gmail.com</code> may belong to someone.</p>
 <p>Use the domains that are reserved for this purpose: <code>example.com</code>, <code>example.org</code> and <code>example.net</code>. No one can receive mail there. For phone numbers, there is no such safe list in most countries, so switch off text messages completely in the test system and don't rely on the numbers being fake.</p>
-
-<h2>Several tables that fit together</h2>
+<h2 id="s11">Several tables that fit together</h2>
 <p>If you test a database, the tables have to agree. Create the parents first, for example 500 customers with IDs from 1 to 500. Then create the children, for example 4,000 orders, where the customer number is a random number from 1 to 500. Every order now has a real owner, and some customers have none, which is exactly the situation you want to test.</p>
 <p>Check it with one query that looks for orders without a customer. If it returns zero rows, your data is consistent. Then break it on purpose. Add three orders with customer number 999 and see whether your system complains, hides them, or crashes.</p>
-
-<h2>Keep the recipe, not only the file</h2>
+<h2 id="s12">Keep the recipe, not only the file</h2>
 <p>Write down the settings you used: columns, rules, number of rows, share of blanks. Then anybody can create the same kind of file again next month, with fresh rows. When a bug appears, save the small piece of data that caused it and add it to your special rows. After a year you will have a test file that knows all your old mistakes.</p>
 <p>Give the file an obvious name as well, such as <code>FAKE_customers_10k.csv</code>. Somebody will find it in a folder one day, and the name should answer their first question.</p>
-
-<h2>When fake data is not enough</h2>
+<h2 id="s13">When fake data is not enough</h2>
 <p>Synthetic data can't tell you what your customers are really like. Don't use it for business decisions, for training a model that will judge real people, or as proof that a report is correct. Its job is to test the machine and not the market. Before a launch, one careful final check with real data, in a protected place and by a person who is allowed to see it, is still a good idea.</p>
-
-<h2>A short policy you can use</h2>
+<h2 id="s14">A short policy you can use</h2>
 <ul>
 <li>Test systems contain only invented data.</li>
 <li>If a real record is needed to find a bug, the data owner agrees in writing, and we use as few rows as possible.</li>
@@ -210,8 +276,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>No customer data in chat groups, tickets or screenshots.</li>
 </ul>
 <p>Four lines that people read are better than forty that they don't.</p>
-
-<h2>Before you share the file</h2>
+<h2 id="s15">Before you share the file</h2>
 <p>Even invented data deserves a quick check, since a mistake here is copied into every test that follows. Open the file and answer these questions:</p>
 <ul>
 <li>Does the number of rows match what you asked for, without the heading?</li>
@@ -222,10 +287,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Did the spreadsheet change anything by itself? Long numbers may turn into 1.23E+15, and codes such as 1-2 may turn into dates. Import these columns as text.</li>
 </ul>
 <p>Five minutes here can save a day of searching for a bug that lives in the test file and not in your program. And if you find a mistake, correct the recipe and create the file again. Repairing single cells by hand means that the next version will have the same problem.</p>
-
-<h2>Create a sample file</h2>
+<h2 id="s16">Create a sample file</h2>
 <p>The <a href="https://randomdata.useful-indeed.com">Random Data Generator</a> builds realistic CSV files step by step, up to 10 million rows, with Unique, Required and Key rules and an option for clean or messy data. It runs entirely in your browser, so nothing is uploaded.</p>
-<div class="cta"><img src="../logos/randomdata.svg" alt=""><div><b>Random Data Generator</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://randomdata.useful-indeed.com">Open Random Data Generator →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 9 min read</span></a></li><li><a href="arrange-a-balanced-choir.html"><b>How to arrange a balanced choir lineup and seat plan</b><span>How to balance sections when attendance changes, where to place each voice part, how to handle musicians and soloists, and a simple sign-off routine for performances. · 9 min read</span></a></li><li><a href="cafe-drinks-explained.html"><b>Latte, cappuccino or flat white? Café drinks explained</b><span>What&#x27;s actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/randomdata.svg" alt=""><div><b>Random Data Generator</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://randomdata.useful-indeed.com">Open Random Data Generator</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="code" data-t="cron expression builder code and data"><a class="gd-c" style="--k:#c6a9ff" href="cron-nightly-backup-for-beginners.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="12" width="372" height="276" rx="26" fill="#22305a"/><circle cx="318" cy="84" r="38" fill="#ffd23f"/><circle cx="60" cy="50" r="4" fill="#fff" stroke="none"/><circle cx="120" cy="90" r="4" fill="#fff" stroke="none"/><circle cx="210" cy="40" r="4" fill="#fff" stroke="none"/><circle cx="250" cy="110" r="4" fill="#fff" stroke="none"/><circle cx="40" cy="130" r="4" fill="#fff" stroke="none"/><circle cx="370" cy="150" r="4" fill="#fff" stroke="none"/><rect x="52" y="150" width="120" height="100" rx="10" fill="#cfd6dd"/><rect x="228" y="150" width="120" height="100" rx="10" fill="#cfd6dd"/><circle cx="112" cy="192" r="24" fill="#fffdf7"/><circle cx="288" cy="192" r="24" fill="#fffdf7"/><circle cx="112" cy="192" r="5" fill="#17140f"/><circle cx="288" cy="192" r="5" fill="#17140f"/><path d="M180 192h34m-12-12l12 12-12 12" fill="none" stroke="#ffd23f" stroke-width="7"/></svg></span><span class="tx"><b>Cron for beginners: set up a nightly backup that you can trust</b><em>Make the copy before the day you need it.</em><small>10 min read · Cron Expression Builder</small></span></a></li><li data-c="code" data-t="cron expression builder code and data"><a class="gd-c" style="--k:#c6a9ff" href="cron-expressions-explained.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="28" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M28 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="59" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">0</text><rect x="98" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M98 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="129" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">9</text><rect x="168" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M168 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="199" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><rect x="238" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M238 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="269" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">*</text><rect x="308" y="118" width="62" height="92" rx="9" fill="#fffdf7"/><path d="M308 164h62" fill="none" stroke="#17140f" stroke-width="3"/><text x="339" y="182" font-size="42" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">1</text><path d="M300 34a40 40 0 1 0 44 56 34 34 0 1 1-44-56z" fill="#ffd23f"/><path d="M60 70l10 10M90 44l6 13M44 98h14" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>Cron expressions explained, with examples you can copy</b><em>Five little boxes that wake up the whole server.</em><small>9 min read · Cron Expression Builder</small></span></a></li><li data-c="code" data-t="sql playground code and data"><a class="gd-c" style="--k:#c6a9ff" href="learn-sql-basics.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="54" width="142" height="128" rx="8" fill="#fffdf7"/><rect x="30" y="54" width="142" height="32" rx="8" fill="#5b8cff"/><path d="M30 118h142M30 150h142M78 86v96" fill="none" stroke="#17140f" stroke-width="3"/><rect x="228" y="118" width="142" height="128" rx="8" fill="#fffdf7"/><rect x="228" y="118" width="142" height="32" rx="8" fill="#e5484d"/><path d="M228 182h142M228 214h142M276 150v96" fill="none" stroke="#17140f" stroke-width="3"/><path d="M54 134q-34 92 60 96h134" fill="none" stroke="#ffd23f" stroke-width="6"/><circle cx="54" cy="134" r="9" fill="#ffd23f"/><circle cx="252" cy="230" r="9" fill="#ffd23f"/></svg></span><span class="tx"><b>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</b><em>Ask the table a question. It answers in rows.</em><small>9 min read · SQL Playground</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

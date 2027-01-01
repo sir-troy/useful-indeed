@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to make a resume PDF that software can read (and people want to)", "description": "Many companies let software read your resume before a person does. How that works, a two-minute test for your own PDF, the layouts that break it, and an example you can copy.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/resume-pdf-that-passes-ats.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,16 +187,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>How to make a resume PDF that software can read (and people want to)</h1><p class="lead">Many companies let software read your resume before a person does. How that works, a two-minute test for your own PDF, the layouts that break it, and an example you can copy.</p><p class="meta-line">By Sir Troy · December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>The copy-and-paste test in this guide takes two minutes, and it is the first thing I would do with any resume before sending it.</p></aside>
-<p>You send forty applications and hear nothing. It is easy to believe that your experience is the problem. Sometimes the problem is much smaller: the software that received your file could not read it, and your profile arrived as an empty form with a name in the wrong place.</p>
+<main class="gd-page" style="--k:#8fb4ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Papers and office · 10 min read</div><h1>How to make a resume PDF that software can read (and people want to)</h1><p class="gd-hook">A robot reads it first. Be kind to the robot.</p><p class="gd-by">By Sir Troy · December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="84" y="36" width="172" height="226" rx="5" fill="#fffdf7"/><circle cx="126" cy="78" r="18" fill="#5b8cff"/><path d="M160 70h66M160 88h44" fill="none" stroke="#17140f" stroke-width="6"/><path d="M108 124h124M108 146h124M108 168h88M108 200h124M108 222h70" fill="none" stroke="#17140f" stroke-width="5"/><circle cx="286" cy="186" r="50" fill="#ffffffb0"/><path d="M322 222l44 44" fill="none" stroke="#17140f" stroke-width="15"/><text x="286" y="204" font-size="52" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">What an ATS really does</a></li><li><a href="#s2">The two-minute test</a></li><li><a href="#s3">Six layouts that break the reading</a></li><li><a href="#s4">A structure that always works</a></li><li><a href="#s5">Words: match them, don't stuff them</a></li><li><a href="#s6">Numbers make a line believable</a></li><li><a href="#s7">Making the PDF correctly</a></li><li><a href="#s8">PDF or Word?</a></li><li><a href="#s9">When the file is too big</a></li><li><a href="#s10">Photo, age and other local questions</a></li><li><a href="#s11">How long should it be?</a></li><li><a href="#s12">One resume, small changes</a></li><li><a href="#s13">What an AI tool can and cannot do for you</a></li><li><a href="#s14">If you have little or no experience</a></li><li><a href="#s15">After you send it</a></li><li><a href="#s16">Last check before you press send</a></li><li><a href="#s17">Turn it into a PDF without sending it anywhere</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Many companies let software read your resume before a person does. How that works, a two-minute test for your own PDF, the layouts that break it, and an example you can copy.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">What an ATS really does</a></li><li><a href="#s2">The two-minute test</a></li><li><a href="#s3">Six layouts that break the reading</a></li><li><a href="#s4">A structure that always works</a></li><li><a href="#s5">Words: match them, don't stuff them</a></li><li><a href="#s6">Numbers make a line believable</a></li><li><a href="#s7">Making the PDF correctly</a></li><li><a href="#s8">PDF or Word?</a></li><li><a href="#s9">When the file is too big</a></li><li><a href="#s10">Photo, age and other local questions</a></li><li><a href="#s11">How long should it be?</a></li><li><a href="#s12">One resume, small changes</a></li><li><a href="#s13">What an AI tool can and cannot do for you</a></li><li><a href="#s14">If you have little or no experience</a></li><li><a href="#s15">After you send it</a></li><li><a href="#s16">Last check before you press send</a></li><li><a href="#s17">Turn it into a PDF without sending it anywhere</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Press Ctrl+A, copy, and paste into Notepad. What you see is roughly what the software sees.</span></li><li><span>One column and plain headings always work.</span></li><li><span>Use the words of the job ad where they are true.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>The copy-and-paste test in this guide takes two minutes, and it is the first thing I would do with any resume before sending it.</p></aside>
+<span class="gd-start" hidden></span><p>You send forty applications and hear nothing. It is easy to believe that your experience is the problem. Sometimes the problem is much smaller: the software that received your file could not read it, and your profile arrived as an empty form with a name in the wrong place.</p>
 <p>The software is called an applicant tracking system, or ATS. It is not a monster, and you don't need tricks to beat it. You only need a file that a simple reader can understand from top to bottom.</p>
-<h2>What an ATS really does</h2>
+<h2 id="s1">What an ATS really does</h2>
 <p>There is a popular story that robots reject 75% of resumes. Nobody can show where that number comes from. In most companies the system does three quiet things. It takes the text out of your file. It sorts that text into boxes, such as name, last job, years and school. And it lets a recruiter search and filter, the way you search your email.</p>
 <p>So the usual danger is not a robot that says no. It is a recruiter who types "payroll" and does not see you, because the word was inside a picture. Or a form that shows your last job as "Page 2 of 2".</p>
 <p>Some companies do use automatic questions with a hard limit, for example "Do you have a licence?" These are answered in the form and not in your PDF, so read them slowly.</p>
-<h2>The two-minute test</h2>
+<h2 id="s2">The two-minute test</h2>
 <p>This is the most useful part of this page. Do it with the exact PDF that you send:</p>
 <ol>
 <li>Open the PDF and press Ctrl+A to select everything. On a Mac, press Command+A.</li>
@@ -134,7 +212,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Are there strange symbols where the bullets or the letters "fi" should be?</li>
 </ul>
 <p>If a tired friend could rebuild your career from that plain text, you are safe. If not, the next section shows the usual reasons.</p>
-<h2>Six layouts that break the reading</h2>
+<h2 id="s3">Six layouts that break the reading</h2>
 <ul>
 <li><b>Two columns.</b> Some systems read straight across the page. "Accountant, 2019 to 2024" and "Skills: Excel" become one sentence. A single column is always safe.</li>
 <li><b>Text boxes and tables.</b> The words may be read last, or not at all. If you use a table for your skills, test it.</li>
@@ -143,7 +221,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Bars and stars for skills.</b> Four stars out of five for English is invisible to software, and it says little to people too. "English: daily calls with clients in Australia" says a lot.</li>
 <li><b>A scanned resume.</b> A photo of a printed page contains no letters. Go back to the original document and export it again.</li>
 </ul>
-<h2>A structure that always works</h2>
+<figure class="gd-fig"><h3>Easy to read, hard to read</h3><div class="gd-vs"><div><b>Goes through</b><ul><li>One column</li><li>Calibri or Arial, 10.5 to 12 points</li><li>“Work experience” as a heading</li><li>Phone number in normal text</li></ul></div><div><b>Gets lost</b><ul><li>Two columns side by side</li><li>Text boxes</li><li>Contact details in the header</li><li>Stars for skills, icons for words</li></ul></div></div><figcaption>Pretty for people and clear for software can be the same page.</figcaption></figure>
+<h2 id="s4">A structure that always works</h2>
 <p>Use one column, a common font such as Calibri or Arial at 10.5 to 12 points, and headings that everybody expects. A creative heading such as "My journey" may not be recognised, while "Work experience" always is.</p>
 <pre><code>MARIA L. SANTOS
 Quezon City | 0917 000 0000 | maria.santos@example.com
@@ -161,14 +240,14 @@ BS Accountancy, University of Example, 2019
 SKILLS
 Excel (pivot tables, lookups), QuickBooks, SQL (basic)</code></pre>
 <p>It looks plain here. With good spacing and one dark colour for the headings, it looks calm and confident on paper. Recruiters read hundreds of pages. Calm is a gift.</p>
-<h2>Words: match them, don't stuff them</h2>
+<h2 id="s5">Words: match them, don't stuff them</h2>
 <p>Recruiters search with the words of the job ad. If the ad says "accounts payable" and your resume says "supplier payments", you did the same work and you will not be found. Read the ad with a pen, underline the five or six words that appear in the tasks and the requirements, and use them wherever they are true.</p>
 <p>Write the long form and the short form once: "accounts payable (AP)", "Search Engine Optimization (SEO)". Then either search will find you.</p>
 <p>Don't copy the whole ad in white letters at the bottom. This old trick is easy to see, because the software shows all text in black. The same goes for a list of fifty skills. If you can't talk about a word for two minutes in an interview, leave it out.</p>
-<h2>Numbers make a line believable</h2>
+<h2 id="s6">Numbers make a line believable</h2>
 <p>Compare these two sentences. "Responsible for customer service." "Answered about 60 customers a day and trained four new colleagues." Both are true, and only the second one describes a person.</p>
 <p>If you have no exact number, use an honest estimate and say "about". Think of how many, how often, how fast, how much, or how it was before you came. Two good numbers in each job are enough.</p>
-<h2>Making the PDF correctly</h2>
+<h2 id="s7">Making the PDF correctly</h2>
 <ol>
 <li>Finish the text in Word or Google Docs. Keep that file, because you will need it for the next version.</li>
 <li>Export it. In Word, use Save As and choose PDF. In Google Docs, use File, Download, PDF. Don't print it and scan it.</li>
@@ -176,29 +255,29 @@ Excel (pivot tables, lookups), QuickBooks, SQL (basic)</code></pre>
 <li>Do the two-minute test.</li>
 <li>Name the file so that it makes sense in somebody else's folder: <code>Santos_Maria_Payroll_Accountant.pdf</code>. "Resume final 3 (1).pdf" tells them more than you want.</li>
 </ol>
-<h2>PDF or Word?</h2>
+<h2 id="s8">PDF or Word?</h2>
 <p>If the ad names a format, follow it. If it doesn't, a PDF made from a text document is a safe choice today, since the layout stays the same everywhere. Some older systems still read Word files better. If a portal accepts both and its preview shows your PDF as nonsense, upload the Word file and check again.</p>
 <p>That preview is important. Many portals fill in a form from your file and let you correct it. Take the three minutes. The recruiter will see the form first and your beautiful PDF second.</p>
-<h2>When the file is too big</h2>
+<h2 id="s9">When the file is too big</h2>
 <p>A text resume of two pages is usually smaller than 200 KB. If yours has 6 MB, there is a large photo or a scanned certificate inside. Make the photo smaller in the original document, and send certificates as a separate file when the portal allows it.</p>
 <p>If everything must be in one file, merge the certificates <i>behind</i> the resume and compress only the scans. Never compress a resume with a tool that turns its pages into pictures, because the text will disappear for the software. Repeat the test after every change.</p>
-<h2>Photo, age and other local questions</h2>
+<h2 id="s10">Photo, age and other local questions</h2>
 <p>Habits are different in each country. In the Philippines, a small photo is still common, and some employers expect it. In the United States, Canada and the United Kingdom, leave the photo, age, religion and marital status out, since companies there avoid that information. For a job abroad, look at the advice of that country and not at the template of a friend.</p>
 <p>Wherever you apply, a resume does not need your full home address, your ID numbers or your signature. A city is enough. These details belong in the contract later, and not in the inbox of a hundred companies.</p>
-<h2>How long should it be?</h2>
+<h2 id="s11">How long should it be?</h2>
 <p>One page if you have less than about ten years of experience, and two if you have more. The number of pages matters less than the first half of page one. Put the best things there: who you are, your last job, and one result with a number. If a reader stops after ten seconds, they should still know what you do.</p>
-<h2>One resume, small changes</h2>
+<h2 id="s12">One resume, small changes</h2>
 <p>You don't need a new resume for each job. Keep one complete version with everything you have ever done, as long as it wants to be. For each application, make a copy, change the summary, move the most relevant points to the top of each job, and remove what this company does not need. Ten minutes are enough, and it beats sending the same page two hundred times.</p>
 <p>Write down which version went where. When they call three weeks later, you will want to know what they are looking at.</p>
-<h2>What an AI tool can and cannot do for you</h2>
+<h2 id="s13">What an AI tool can and cannot do for you</h2>
 <p>A chatbot can turn your notes into clean sentences and find the words that you missed in the ad. It also likes to invent. If you ask for "stronger" lines, you may get a 35% increase in sales that never happened, and an interviewer will ask you about exactly that number. Use it for grammar and structure, check each fact, and read the result aloud. If it doesn't sound like you, change it until it does.</p>
 <p>Recruiters now see hundreds of resumes that begin with "results-driven professional with a proven track record". A plain sentence about your real work stands out today, because it has become rare.</p>
-<h2>If you have little or no experience</h2>
+<h2 id="s14">If you have little or no experience</h2>
 <p>A first resume feels empty because you are looking for jobs, when you should be looking for proof. A thesis, a group project, the school paper, a church choir that you organized, or the family store you helped to run are all real work. Treat them like a job, with a name, a date and two lines about what you did. "Kept the stock list of our sari-sari store for two years, about 150 items" tells an employer that you are careful and that you finish things.</p>
 <p>Then put your education above your experience, and add courses that fit the job. Leave out hobbies unless they show something useful. "Watching movies" fills a line and says nothing.</p>
-<h2>After you send it</h2>
+<h2 id="s15">After you send it</h2>
 <p>Save the job ad as a PDF on the same day, because many ads disappear before the interview, and you will want to read the tasks again. If you hear nothing after ten working days, one short and friendly message is fine: your name, the role, the date of your application, and one sentence about why you still want it. If you get no answer after that, let it go. Silence is usually about their schedule and their budget, and not about you.</p>
-<h2>Last check before you press send</h2>
+<h2 id="s16">Last check before you press send</h2>
 <ul>
 <li>The plain-text test looks good.</li>
 <li>The email address is spelled correctly. Send yourself a message to be sure.</li>
@@ -206,9 +285,16 @@ Excel (pivot tables, lookups), QuickBooks, SQL (basic)</code></pre>
 <li>Somebody else has read it once. You can't see your own mistakes any more.</li>
 <li>The company name in your letter is the right company.</li>
 </ul>
-<h2>Turn it into a PDF without sending it anywhere</h2>
+<h2 id="s17">Turn it into a PDF without sending it anywhere</h2>
 <p><a href="https://mypdf.useful-indeed.com">myPDF</a> turns a Word file into a PDF, merges certificates behind it, and makes scans smaller, all inside your browser. Your resume, with your phone number on it, goes to the company you choose and to nobody else.</p>
-<div class="cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF →</a></div><h2>More guides</h2><ul class="glist"><li><a href="solitaire-strategy-win-more.html"><b>Solitaire strategy: 9 habits that win more Klondike games</b><span>Klondike is not only luck. Nine habits that good players follow, why they work, when to break them, and a short plan for the first two minutes of every deal. · 10 min read</span></a></li><li><a href="how-to-order-coffee-at-a-cafe.html"><b>How to order at a café without freezing: size, milk, shots and sweetness</b><span>The order in which baristas want to hear your drink, what each choice changes in the cup, ready-made sentences for common wishes, and how to get less sugar without losing the taste. · 10 min read</span></a></li><li><a href="choir-vocal-warm-up-10-minutes.html"><b>A 10-minute vocal warm-up for choir, minute by minute</b><span>A simple warm-up you can do in a corridor before rehearsal: body, breath, hum, slides, vowels and one real phrase. What each minute is for, what to skip when you are tired, and mistakes that hurt. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="office" data-t="mypdf papers and office"><a class="gd-c" style="--k:#8fb4ff" href="merge-and-compress-pdfs-privately.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="56" width="110" height="144" rx="4" fill="#fffdf7" transform="rotate(-9 95 128)"/><rect x="74" y="84" width="110" height="144" rx="4" fill="#fffdf7" transform="rotate(4 129 156)"/><path d="M100 120h58M98 142h58M96 164h40" fill="none" stroke="#17140f" stroke-width="5"/><path d="M206 156h52m-18-18l18 18-18 18" fill="none" stroke="#17140f" stroke-width="8"/><rect x="276" y="86" width="96" height="128" rx="4" fill="#ffd23f"/><path d="M294 120h60M294 142h60M294 164h36" fill="none" stroke="#17140f" stroke-width="5"/><text x="324" y="256" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">2 MB</text></svg></span><span class="tx"><b>How to merge, split and compress PDFs without uploading them</b><em>Your payslip does not need to travel to another country to lose weight.</em><small>9 min read · myPDF</small></span></a></li><li data-c="office" data-t="stilldusk papers and office"><a class="gd-c" style="--k:#8fb4ff" href="focus-sessions-that-work.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 40h140v20q0 46-46 86 46 40 46 86v20H130v-20q0-46 46-86-46-40-46-86z" fill="#fffdf7"/><path d="M150 72h100q-8 32-50 66-42-34-50-66z" fill="#ffd23f"/><path d="M146 236q8-34 54-50 46 16 54 50z" fill="#ffd23f"/><path d="M200 140v46" fill="none" stroke="#17140f" stroke-width="4"/><path d="M112 40h176M112 252h176" fill="none" stroke="#17140f" stroke-width="10"/><rect x="318" y="168" width="50" height="88" rx="9" fill="#17140f" transform="rotate(14 343 212)"/></svg></span><span class="tx"><b>Focus sessions that work: a simple system for deep work</b><em>One thing. Written down. Then the timer.</em><small>9 min read · Stilldusk</small></span></a></li><li data-c="office" data-t="mohon papers and office"><a class="gd-c" style="--k:#8fb4ff" href="buying-land-papers-to-check.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 226l130-58 230 48-120 62z" fill="#8fbf74"/><path d="M150 168l-14 60M380 216l-16-18" fill="none" stroke="#17140f" stroke-width="4"/><path d="M150 168v-92l70 26-70 26" fill="#e5484d"/><rect x="214" y="34" width="130" height="158" rx="4" fill="#fffdf7" transform="rotate(8 279 113)"/><path d="M240 78l78 11M236 104l78 11M233 130l50 7" fill="none" stroke="#17140f" stroke-width="5"/><circle cx="304" cy="160" r="15" fill="#ffd23f"/></svg></span><span class="tx"><b>Buying land in the Philippines: the 10 papers to check first</b><em>Ten papers stand between you and a very expensive mistake.</em><small>10 min read · Mohon</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

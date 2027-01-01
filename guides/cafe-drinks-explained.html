@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Latte, cappuccino or flat white? Café drinks explained", "description": "What's actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/cafe-drinks-explained.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,15 +187,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Latte, cappuccino or flat white? Café drinks explained</h1><p class="lead">What&#x27;s actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I made Perfect Cup for friends who stare at café menus for five minutes and then order the same thing again.</p></aside>
-<p>Café menus can be confusing. Many drinks use the same two ingredients, espresso and milk, in different amounts, and the names don't explain much. Once you know the basic recipes, choosing gets a lot easier.</p>
+<main class="gd-page" style="--k:#ffb14a;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Coffee, clothes, online life · 9 min read</div><h1>Latte, cappuccino or flat white? Café drinks explained</h1><p class="gd-hook">It is the same shot in every cup. The milk does the talking.</p><p class="gd-by">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M135.8 254.0L248.2 254.0L252.9 207.7L131.1 207.7z" fill="#5a3420"/><path d="M131.1 207.7L252.9 207.7L262.1 115.2L121.9 115.2z" fill="#f6e3c5"/><path d="M121.9 115.2L262.1 115.2L266.0 76.0L118.0 76.0z" fill="#fffdf7"/><path d="M118 76L135.8 254H248.2L266 76" fill="none" stroke="#17140f" stroke-width="5"/><path d="M258 112h32q26 0 22 34t-34 34h-26" fill="none" stroke="#17140f" stroke-width="8"/><path d="M160 54q12-18 0-34M194 54q12-18 0-34M228 54q12-18 0-34" fill="none" stroke="#17140f" stroke-width="6"/><path d="M92 268h204" fill="none" stroke="#17140f" stroke-width="9"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">It starts with espresso</a></li><li><a href="#s2">The classic espresso drinks</a></li><li><a href="#s3">Favorites you'll see in the Philippines</a></li><li><a href="#s4">How much caffeine?</a></li><li><a href="#s5">Milk options</a></li><li><a href="#s6">Ordering tips</a></li><li><a href="#s7">The same shot in five cups</a></li><li><a href="#s8">Cold drinks are not just hot drinks with ice</a></li><li><a href="#s9">Words on the menu that confuse people</a></li><li><a href="#s10">Where the sugar hides</a></li><li><a href="#s11">If you don't like coffee</a></li><li><a href="#s12">What to order in five situations</a></li><li><a href="#s13">How to tell a good cup from a bad one</a></li><li><a href="#s14">Making it at home for less</a></li><li><a href="#s15">Quick answers</a></li><li><a href="#s16">Ordering for a group without a mistake</a></li><li><a href="#s17">Find your drink</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">What&#x27;s actually in the most common café drinks, how they differ in strength, milk and sweetness, roughly how much caffeine they have, and tips for ordering.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">It starts with espresso</a></li><li><a href="#s2">The classic espresso drinks</a></li><li><a href="#s3">Favorites you'll see in the Philippines</a></li><li><a href="#s4">How much caffeine?</a></li><li><a href="#s5">Milk options</a></li><li><a href="#s6">Ordering tips</a></li><li><a href="#s7">The same shot in five cups</a></li><li><a href="#s8">Cold drinks are not just hot drinks with ice</a></li><li><a href="#s9">Words on the menu that confuse people</a></li><li><a href="#s10">Where the sugar hides</a></li><li><a href="#s11">If you don't like coffee</a></li><li><a href="#s12">What to order in five situations</a></li><li><a href="#s13">How to tell a good cup from a bad one</a></li><li><a href="#s14">Making it at home for less</a></li><li><a href="#s15">Quick answers</a></li><li><a href="#s16">Ordering for a group without a mistake</a></li><li><a href="#s17">Find your drink</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Almost everything is one or two shots of espresso plus something.</span></li><li><span>A bigger size usually means more milk, not more coffee.</span></li><li><span>Start with a latte. Go to a flat white when you want more coffee.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I made Perfect Cup for friends who stare at café menus for five minutes and then order the same thing again.</p></aside>
+<span class="gd-start" hidden></span><p>Café menus can be confusing. Many drinks use the same two ingredients, espresso and milk, in different amounts, and the names don't explain much. Once you know the basic recipes, choosing gets a lot easier.</p>
 
-<h2>It starts with espresso</h2>
+<h2 id="s1">It starts with espresso</h2>
 <p>Espresso is a small, strong shot of coffee made by pushing hot water through finely ground coffee under pressure. A single shot is about 30 ml. Most café drinks are one or two shots of espresso plus water, milk, foam, or flavoring.</p>
-
-<h2>The classic espresso drinks</h2>
+<h2 id="s2">The classic espresso drinks</h2>
 <ul>
 <li><b>Espresso</b>: just the shot. Strong, intense, gone in a few sips.</li>
 <li><b>Americano</b>: espresso topped up with hot water. Similar strength to brewed coffee, with no milk.</li>
@@ -129,34 +206,29 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Mocha</b>: a latte with chocolate. Sweet and dessert-like.</li>
 </ul>
 <p>From strongest coffee taste to mildest: espresso, macchiato, cortado, flat white, cappuccino, latte.</p>
-
-<h2>Favorites you'll see in the Philippines</h2>
+<h2 id="s3">Favorites you'll see in the Philippines</h2>
 <ul>
 <li><b>Spanish latte</b>: a latte sweetened with condensed milk. Rich and sweet.</li>
 <li><b>Iced versions</b> of almost everything: the same recipe poured over ice, often with a little extra espresso so it doesn't taste watery.</li>
 <li><b>Non-coffee drinks</b> such as matcha latte, chocolate and fruit coolers, for when you want the café without the coffee.</li>
 </ul>
-
-<h2>How much caffeine?</h2>
+<h2 id="s4">How much caffeine?</h2>
 <p>Caffeine varies with the beans and how the drink is made, but as a rough guide one espresso shot has around 60 to 75 mg, and a regular cup of brewed coffee around 95 mg. A drink with a double shot has about twice as much as a single, whatever the milk. Many health authorities say up to about 400 mg a day is fine for most healthy adults; less if you're pregnant, sensitive to caffeine, or drinking it late in the day. If you want the taste without the buzz, ask for decaf.</p>
-
-<h2>Milk options</h2>
+<h2 id="s5">Milk options</h2>
 <ul>
 <li><b>Whole milk</b> foams well and tastes the richest.</li>
 <li><b>Oat milk</b> is creamy and the most popular plant milk for coffee.</li>
 <li><b>Almond milk</b> is lighter with a nutty taste.</li>
 <li><b>Soy milk</b> has more protein and foams nicely.</li>
 </ul>
-
-<h2>Ordering tips</h2>
+<h2 id="s6">Ordering tips</h2>
 <ul>
 <li>Not sure? Start with a latte, then try a flat white or cappuccino when you want more coffee taste.</li>
 <li>Ask for <b>less syrup</b> or <b>half sweet</b>. Flavored drinks can be much sweeter than people expect.</li>
 <li>Say <b>"extra shot"</b> for a stronger drink, or <b>"single shot"</b> for a lighter one.</li>
 <li>Sizes change the milk more than the coffee. A large latte is often the same number of shots as a medium, with more milk.</li>
 </ul>
-
-<h2>The same shot in five cups</h2>
+<h2 id="s7">The same shot in five cups</h2>
 <p>It helps to see the drinks as amounts and not as names. Every café has its own recipe, so take these as typical sizes for one hot drink:</p>
 <ul>
 <li><b>Macchiato:</b> 30 ml of espresso and a spoonful of foam. About 40 ml in total.</li>
@@ -166,8 +238,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Latte:</b> 30 to 60 ml of espresso and 200 ml of milk or more.</li>
 </ul>
 <p>The coffee hardly changes from one line to the next. The milk does. That is why a flat white tastes stronger than a latte even when both contain a double shot, and why it wakes you up exactly as much. Strength of <i>taste</i> comes from the ratio. Strength of <i>effect</i> comes from the number of shots.</p>
-
-<h2>Cold drinks are not just hot drinks with ice</h2>
+<figure class="gd-fig"><h3>The same coffee in five cups</h3><div class="gd-fb gd-pic" tabindex="0" role="group" aria-label="The same coffee in five cups"><svg class="gd-art" viewBox="0 0 760 300" role="img" aria-label="The same coffee in five cups. Coffee, milk, foam. Typical sizes for one hot drink; every café has its own recipe." stroke="#17140f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M52.4 200.0L99.6 200.0L104.9 161.1L47.1 161.1z" fill="#5a3420"/><path d="M47.1 161.1L104.9 161.1L107.0 146.0L45.0 146.0z" fill="#ffffff"/><path d="M45.0 146L52.4 200H99.6L107.0 146" fill="none" stroke="#17140f" stroke-width="5"/><text x="76" y="236" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Macchiato</text><text x="76" y="262" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">30 ml + foam</text><path d="M197.6 200.0L258.4 200.0L263.2 154.0L192.8 154.0z" fill="#5a3420"/><path d="M192.8 154.0L263.2 154.0L268.0 108.0L188.0 108.0z" fill="#f6e3c5"/><path d="M188.0 108L197.6 200H258.4L268.0 108" fill="none" stroke="#17140f" stroke-width="5"/><text x="228" y="236" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Cortado</text><text x="228" y="262" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">60 + 60 ml</text><path d="M345.0 200.0L415.0 200.0L418.8 157.3L341.2 157.3z" fill="#5a3420"/><path d="M341.2 157.3L418.8 157.3L425.2 86.5L334.8 86.5z" fill="#f6e3c5"/><path d="M334.8 86.5L425.2 86.5L426.0 78.0L334.0 78.0z" fill="#ffffff"/><path d="M334.0 78L345.0 200H415.0L426.0 78" fill="none" stroke="#17140f" stroke-width="5"/><text x="380" y="236" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Flat white</text><text x="380" y="262" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">60 + 110 ml</text><path d="M494.8 200.0L569.2 200.0L572.8 160.4L491.2 160.4z" fill="#5a3420"/><path d="M491.2 160.4L572.8 160.4L576.9 114.2L487.1 114.2z" fill="#f6e3c5"/><path d="M487.1 114.2L576.9 114.2L581.0 68.0L483.0 68.0z" fill="#ffffff"/><path d="M483.0 68L494.8 200H569.2L581.0 68" fill="none" stroke="#17140f" stroke-width="5"/><text x="532" y="236" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Cappuccino</text><text x="532" y="262" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">30-60 + 60 ml</text><path d="M642.2 200.0L725.8 200.0L728.4 164.4L639.6 164.4z" fill="#5a3420"/><path d="M639.6 164.4L728.4 164.4L737.9 36.2L630.1 36.2z" fill="#f6e3c5"/><path d="M630.1 36.2L737.9 36.2L739.0 22.0L629.0 22.0z" fill="#ffffff"/><path d="M629.0 22L642.2 200H725.8L739.0 22" fill="none" stroke="#17140f" stroke-width="5"/><text x="684" y="236" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">Latte</text><text x="684" y="262" font-size="15" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">30-60 + 200 ml</text></svg></div><figcaption><span class="gd-sw">Swipe the picture sideways to see all of it.</span>Coffee, milk, foam. Typical sizes for one hot drink; every café has its own recipe.</figcaption></figure>
+<h2 id="s8">Cold drinks are not just hot drinks with ice</h2>
 <ul>
 <li><b>Iced latte</b> is espresso, cold milk and ice. The milk is not steamed, so it tastes less sweet than a hot latte from the same shop.</li>
 <li><b>Iced americano</b> is espresso, water and ice. Clean, a little sharp, and usually the drink on the menu with the fewest calories.</li>
@@ -176,8 +248,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Blended drinks</b> are ice, milk, syrup and sometimes coffee, mixed together. Many have more in common with a milkshake. Some contain no coffee at all.</li>
 </ul>
 <p>If an iced drink always tastes watery to you, drink it faster, ask for less ice, or add a shot. Ordering a larger size makes it worse.</p>
-
-<h2>Words on the menu that confuse people</h2>
+<h2 id="s9">Words on the menu that confuse people</h2>
 <ul>
 <li><b>Single origin:</b> the beans come from one country, region or farm. It describes where, and does not promise that it is better.</li>
 <li><b>Arabica and robusta:</b> two species of coffee. Arabica is usually sweeter and more delicate. Robusta is stronger, more bitter, and has close to twice the caffeine. The Philippines grows both, along with Liberica, known here as <i>barako</i>, which has a bold and slightly woody character.</li>
@@ -186,8 +257,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Ristretto:</b> a shorter shot with less water. Small, thick and a little sweeter.</li>
 <li><b>Affogato:</b> a scoop of vanilla ice cream with a hot shot poured over it. A dessert that pretends to be coffee.</li>
 </ul>
-
-<h2>Where the sugar hides</h2>
+<h2 id="s10">Where the sugar hides</h2>
 <p>A plain latte has only the natural sugar of the milk. The numbers climb with everything that comes after: flavoured syrup, condensed milk, sauce, whipped cream and sweetened powder. One pump of syrup in a large chain is often around five grams of sugar, which is more than a teaspoon, and a large flavoured drink may contain four or five pumps.</p>
 <p>You can cut it without losing the pleasure:</p>
 <ul>
@@ -196,11 +266,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>For a Spanish latte, ask for half the condensed milk. It is still a Spanish latte.</li>
 <li>Oat milk tastes sweeter than soy or almond, so it needs less syrup.</li>
 </ul>
-
-<h2>If you don't like coffee</h2>
+<h2 id="s11">If you don't like coffee</h2>
 <p>You can still enjoy a café without pretending. Matcha latte is made with ground green tea. It is grassy, creamy and has some caffeine. Hojicha is roasted green tea, softer and with a toasted taste. Chai is black tea with spices such as cinnamon and ginger. Hot chocolate has very little caffeine and needs no explanation. And if somebody insists that you try coffee, begin with a mocha, where chocolate does most of the talking.</p>
-
-<h2>What to order in five situations</h2>
+<h2 id="s12">What to order in five situations</h2>
 <ul>
 <li><b>First meeting with a client.</b> Something small without foam or cream, such as a flat white or an americano. Nothing on your lip, nothing to spill.</li>
 <li><b>Four hours of work with a laptop.</b> A large iced americano or a pot of tea. It lasts, and it does not become unpleasant when it gets warm.</li>
@@ -208,30 +276,32 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Late afternoon.</b> Decaf, or a drink without coffee. Caffeine stays in the body for hours, and tomorrow begins tonight.</li>
 <li><b>A hot day in April.</b> Cold brew if you love coffee, and an iced matcha or a fruit tea if you don't.</li>
 </ul>
-
-<h2>How to tell a good cup from a bad one</h2>
+<h2 id="s13">How to tell a good cup from a bad one</h2>
 <p>You don't need a special vocabulary. Take one sip before you add sugar and ask three questions. Is it sour in a sharp way that makes your mouth pull together? The coffee was probably brewed too quickly. Is it dry and bitter, like burnt toast? It was brewed too long, or the roast is very dark. Is it thin, with almost no taste at the end? Too much water or milk.</p>
 <p>A good cup has some sweetness of its own, and you still taste something pleasant a few seconds after you swallow. If you find a café that does this every time, stop looking.</p>
-
-<h2>Making it at home for less</h2>
+<h2 id="s14">Making it at home for less</h2>
 <p>You can come surprisingly close without a machine. Strong coffee from a moka pot or an AeroPress takes the place of espresso. For the milk, warm it until it is hot but not boiling, pour it into a jar with a tight lid, fill the jar only halfway, and shake it for thirty seconds. Tap it on the table to break the big bubbles, and pour.</p>
 <p>Fresh beans matter more than equipment. Buy small bags, keep them closed and away from light, and grind just before you brew if you can. If your coffee tastes flat, the bag is usually older than you think.</p>
-
-<h2>Quick answers</h2>
+<h2 id="s15">Quick answers</h2>
 <ul>
 <li><b>Which drink is the strongest?</b> The one with the most shots. A big cold brew can beat them all, so ask how it is made.</li>
 <li><b>Is a cappuccino only for the morning?</b> In Italy, many people think so. Here, drink it whenever you like.</li>
 <li><b>Does decaf have zero caffeine?</b> Almost. A few milligrams remain.</li>
 <li><b>What if I am lactose intolerant?</b> Choose oat, soy or almond, or lactose-free milk if the café has it. An americano avoids the question. For an allergy, tell the staff, because pitchers and steam wands are shared.</li>
 </ul>
-
-<h2>Ordering for a group without a mistake</h2>
+<h2 id="s16">Ordering for a group without a mistake</h2>
 <p>Write the order in the same pattern for every person: hot or iced, size, drink, milk, sweetness, name. "Iced, medium, latte, oat, half sweet, Paolo." Read it to the barista one drink at a time, and wait until each has been typed. When you collect, check the labels at the counter and not at your desk.</p>
 <p>If you order for a meeting and don't know the people, a safe mix for ten is four iced lattes, two americanos, two drinks without coffee, one with plant milk, and one plain hot tea. Somebody will still ask for water, so get that too.</p>
-
-<h2>Find your drink</h2>
+<h2 id="s17">Find your drink</h2>
 <p><a href="https://perfectcup.useful-indeed.com">Perfect Cup</a> asks a few quick questions about taste, caffeine, sweetness and milk, and matches you with a café drink you're likely to enjoy. It's free and needs no sign-up.</p>
-<div class="cta"><img src="../logos/perfectcup.svg" alt=""><div><b>Perfect Cup</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://perfectcup.useful-indeed.com">Open Perfect Cup →</a></div><h2>More guides</h2><ul class="glist"><li><a href="remove-location-from-photos.html"><b>Remove GPS and hidden data from your photos before you post them</b><span>What your photos quietly reveal, how to check them on Android and iPhone, how to clean them in a minute, and the clues no metadata cleaner can remove. · 10 min read</span></a></li><li><a href="shopee-lazada-tiktok-seller-fees.html"><b>Shopee vs Lazada vs TikTok Shop fees: what a ₱499 item really earns</b><span>One ₱499 product, followed through every fee on each platform: commission, payment, programmes, tax on fees, vouchers and ads. With the break-even price and when your own channel wins. · 10 min read</span></a></li><li><a href="buying-land-papers-to-check.html"><b>Buying land in the Philippines: the 10 papers to check first</b><span>The ten documents that tell you whether a lot is safe to buy, where to get each one, what to look for, and the red flags that mean stop. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/perfectcup.svg" alt=""><div><b>Perfect Cup</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://perfectcup.useful-indeed.com">Open Perfect Cup</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="life" data-t="unpinned coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="remove-location-from-photos.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="56" y="60" width="236" height="186" rx="4" fill="#fffdf7" transform="rotate(-5 174 153)"/><rect x="74" y="78" width="200" height="132" rx="0" fill="#9fd0e8" transform="rotate(-5 174 153)"/><rect x="122" y="108" width="92" height="92" rx="3" fill="#c98a55" transform="rotate(-5 174 153)"/><path d="M170 112l6 82" fill="none" stroke="#17140f" stroke-width="4"/><path d="M310 176c-38-46-46-62-46-80a46 46 0 0 1 92 0c0 18-8 34-46 80z" fill="#e5484d"/><circle cx="310" cy="96" r="17" fill="#fffdf7"/></svg></span><span class="tx"><b>Remove GPS and hidden data from your photos before you post them</b><em>You posted a cabinet. You also posted your address.</em><small>10 min read · Unpinned</small></span></a></li><li data-c="life" data-t="wordrobe coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="fancy-fonts-for-your-bio.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="92" y="146" font-size="110" text-anchor="middle" fill="#17140f" stroke="none" font-family="Georgia,serif" font-style="italic">A</text><rect x="160" y="52" width="92" height="100" rx="12" fill="#17140f"/><text x="206" y="134" font-size="92" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><circle cx="322" cy="102" r="50" fill="#fffdf7"/><text x="322" y="128" font-size="76" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">A</text><rect x="42" y="180" width="318" height="72" rx="36" fill="#fffdf7"/><text x="200" y="228" font-size="36" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">a b c, in costume</text></svg></span><span class="tx"><b>Fancy fonts for your bio: what works on Facebook, Instagram and TikTok</b><em>It is not a font. It is maths in a costume.</em><small>10 min read · Wordrobe</small></span></a></li><li data-c="life" data-t="perfect cup coffee, clothes, online life"><a class="gd-c" style="--k:#ffb14a" href="how-to-order-coffee-at-a-cafe.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M112 96h130l-16 166H128z" fill="#fffdf7"/><rect x="104" y="76" width="146" height="24" rx="6" fill="#17140f"/><rect x="118" y="142" width="118" height="66" rx="0" fill="#c98a55"/><text x="177" y="188" font-size="34" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'Instrument Serif',Georgia,serif">Troy?</text><path d="M256 30h112q12 0 12 12v50q0 12-12 12h-62l-30 26 4-26h-24q-12 0-12-12V42q0-12 12-12z" fill="#ffd23f"/><text x="312" y="78" font-size="38" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">50%</text></svg></span><span class="tx"><b>How to order at a café without freezing: size, milk, shots and sweetness</b><em>“The sweet one, but not so sweet” is a start.</em><small>10 min read · Perfect Cup</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

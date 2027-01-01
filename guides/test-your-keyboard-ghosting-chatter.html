@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to test a keyboard: dead keys, ghosting and key chatter", "description": "A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/test-your-keyboard-ghosting-chatter.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to test a keyboard: dead keys, ghosting and key chatter</h1><p class="lead">A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first.</p><p class="meta-line">By Sir Troy · December 6, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built the Keyboard & Mouse Tester after buying a second-hand keyboard with a key that typed twice. A quick test before paying would have caught it.</p></aside>
-<p>Whether you just bought a keyboard, picked one up second-hand, or one key has started acting strange, a five-minute test tells you a lot. This guide explains what to check, what the common faults are called, and what you can fix yourself before you send anything back.</p>
+<main class="gd-page" style="--k:#c6a9ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Code and data · 9 min read</div><h1>How to test a keyboard: dead keys, ghosting and key chatter</h1><p class="gd-hook">Press A. Get aa. Meet chatter.</p><p class="gd-by">By Sir Troy · December 6, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="64" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="64" y="84" width="62" height="56" rx="10" fill="#fffdf7"/><text x="95.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">Q</text><rect x="134" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="134" y="84" width="62" height="56" rx="10" fill="#ffd23f"/><text x="165.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">W</text><rect x="204" y="91" width="62" height="58" rx="10" fill="#17140f"/><rect x="204" y="84" width="62" height="56" rx="10" fill="#fffdf7"/><text x="235.0" y="123" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">E</text><rect x="84" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="84" y="156" width="62" height="56" rx="10" fill="#ffd23f"/><text x="115.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">A</text><rect x="154" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="154" y="156" width="62" height="56" rx="10" fill="#ffd23f"/><text x="185.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">S</text><rect x="224" y="163" width="62" height="58" rx="10" fill="#17140f"/><rect x="224" y="156" width="62" height="56" rx="10" fill="#fffdf7"/><text x="255.0" y="195" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">D</text><path d="M318 212v-74q0-34 32-34t32 34v74l-11-12-11 12-10-12-11 12-10-12z" fill="#fffdf7"/><path d="M340 142h.1M360 142h.1" fill="none" stroke="#17140f" stroke-width="9"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">The five-minute test</a></li><li><a href="#s2">Ghosting, blocking and rollover, in plain words</a></li><li><a href="#s3">Key chatter: when one press types twice</a></li><li><a href="#s4">Simple fixes to try first</a></li><li><a href="#s5">Testing a mouse too</a></li><li><a href="#s6">Buying second-hand? Test before you pay</a></li><li><a href="#s7">Reading the tester's event log</a></li><li><a href="#s8">Laptop keyboards need a different plan</a></li><li><a href="#s9">Wireless problems that look like broken keys</a></li><li><a href="#s10">Keys that type the wrong character</a></li><li><a href="#s11">Testing at a store or meetup</a></li><li><a href="#s12">Repair, replace or return?</a></li><li><a href="#s13">What the gaming box claims, tested</a></li><li><a href="#s14">A checklist to keep</a></li><li><a href="#s15">Run the test</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">The five-minute test</a></li><li><a href="#s2">Ghosting, blocking and rollover, in plain words</a></li><li><a href="#s3">Key chatter: when one press types twice</a></li><li><a href="#s4">Simple fixes to try first</a></li><li><a href="#s5">Testing a mouse too</a></li><li><a href="#s6">Buying second-hand? Test before you pay</a></li><li><a href="#s7">Reading the tester's event log</a></li><li><a href="#s8">Laptop keyboards need a different plan</a></li><li><a href="#s9">Wireless problems that look like broken keys</a></li><li><a href="#s10">Keys that type the wrong character</a></li><li><a href="#s11">Testing at a store or meetup</a></li><li><a href="#s12">Repair, replace or return?</a></li><li><a href="#s13">What the gaming box claims, tested</a></li><li><a href="#s14">A checklist to keep</a></li><li><a href="#s15">Run the test</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Press every key once. A key that stays dark is dead.</span></li><li><span>Ghosting invents a key, blocking drops one, chatter repeats one.</span></li><li><span>Clean it and try another port before you buy another.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built the Keyboard & Mouse Tester after buying a second-hand keyboard with a key that typed twice. A quick test before paying would have caught it.</p></aside>
+<span class="gd-start" hidden></span><p>Whether you just bought a keyboard, picked one up second-hand, or one key has started acting strange, a five-minute test tells you a lot. This guide explains what to check, what the common faults are called, and what you can fix yourself before you send anything back.</p>
 
-<h2>The five-minute test</h2>
+<h2 id="s1">The five-minute test</h2>
 <ol>
 <li><b>Press every key once</b>, row by row, including Function keys, the number pad, arrows, and keys like Print Screen and Menu. A tester should light each key up as you press it. Any key that never lights up is a <i>dead key</i>.</li>
 <li><b>Hold each key for a second.</b> The key should stay "down" for as long as you hold it and release cleanly. A key that flickers on and off while held has a bad contact.</li>
@@ -122,8 +200,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Press combinations</b> you actually use, such as W+A+Shift+Space for games or Ctrl+Shift+arrow for editing. If one key in the group doesn't register, you have hit the keyboard's rollover limit or a ghosting block.</li>
 <li><b>Check the modifiers on both sides.</b> Left and right Shift, Ctrl and Alt are separate keys and fail separately.</li>
 </ol>
-
-<h2>Ghosting, blocking and rollover, in plain words</h2>
+<h2 id="s2">Ghosting, blocking and rollover, in plain words</h2>
 <p>Most keyboards don't wire every key separately. Keys sit on a grid of rows and columns, and the keyboard works out which key is down by checking where a row and a column meet. That's cheap and works fine for typing, but pressing several keys at once can confuse it.</p>
 <ul>
 <li><b>Ghosting</b> is when the keyboard reports a key you didn't press, because three pressed keys on the grid make a fourth look pressed too.</li>
@@ -131,12 +208,11 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Rollover</b> is the number of keys that can be held at once and still all register. You'll see it written as 2KRO, 6KRO or NKRO (n-key rollover, meaning every key).</li>
 </ul>
 <p>For typing, almost any keyboard is fine. For games or music software where you hold several keys, look for at least 6KRO or anti-ghosting on the keys you use together.</p>
-
-<h2>Key chatter: when one press types twice</h2>
+<figure class="gd-fig"><h3>Three faults, three signs</h3><div class="gd-fb gd-st wide"><div><b>Ghosting</b><span>a key you did not press appears</span></div><div><b>Blocking</b><span>one key of a combination does nothing</span></div><div><b>Chatter</b><span>one press types two letters</span></div></div><figcaption>A missing key in a game is usually blocking, not a broken switch.</figcaption></figure>
+<h2 id="s3">Key chatter: when one press types twice</h2>
 <p>Chatter is common on mechanical keyboards as switches wear out or get dirty. Inside, the metal contacts bounce for a few milliseconds when they close. The keyboard is meant to wait out that bounce (this is called <i>debounce</i>), but a worn switch bounces longer and the extra bounce is read as a second press.</p>
 <p>Signs of chatter: double letters while typing ("helllo"), or a tester showing two presses a few milliseconds apart from a single tap.</p>
-
-<h2>Simple fixes to try first</h2>
+<h2 id="s4">Simple fixes to try first</h2>
 <ul>
 <li><b>Clean it.</b> Turn the keyboard upside down and tap it, then use compressed air between the keys. Crumbs and dust cause a lot of sticky and chattering keys.</li>
 <li><b>Try another USB port and cable</b>, and avoid unpowered USB hubs. For wireless keyboards, replace or charge the batteries and move the receiver closer.</li>
@@ -144,8 +220,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>For a mechanical keyboard</b>, pull the keycap and blow air into the switch, or press it quickly 20 to 30 times to clear debris. If the board is hot-swappable, replacing a single switch costs very little.</li>
 <li><b>Check the layout setting</b> in your operating system. A wrong layout makes keys type the "wrong" character even though the hardware is fine.</li>
 </ul>
-
-<h2>Testing a mouse too</h2>
+<h2 id="s5">Testing a mouse too</h2>
 <p>Mice have their own classic fault: a worn left button that sends a <b>double-click when you click once</b>. That shows up as files opening when you only meant to select them, or drag-and-drop letting go mid-drag. To test it, click slowly and steadily for a while and watch for two clicks logged from one press.</p>
 <p>Also check:</p>
 <ul>
@@ -153,11 +228,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Scrolling in both directions, a notch at a time. A wheel that jumps the wrong way usually needs cleaning.</li>
 <li><b>Polling rate</b>: how many times per second the mouse reports its position. Office mice are usually 125 Hz; gaming mice often 500 or 1000 Hz. Higher feels smoother on fast monitors but uses a little more battery.</li>
 </ul>
-
-<h2>Buying second-hand? Test before you pay</h2>
+<h2 id="s6">Buying second-hand? Test before you pay</h2>
 <p>Bring a laptop or ask the seller to open a tester. Press every key, hold a few combinations, and do twenty quick taps on the space bar. It takes five minutes and catches the faults that are expensive to fix later.</p>
-
-<h2>Reading the tester's event log</h2>
+<h2 id="s7">Reading the tester's event log</h2>
 <p>The keyboard picture tells you whether a key works. The event log tells you how it works. Each line is one key going down or coming back up, with the time it happened.</p>
 <ul>
 <li><b>A normal tap</b> shows one "down" and one "up", usually 50 to 150 milliseconds apart, depending on how hard and fast you type.</li>
@@ -166,8 +239,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>A wrong key</b> shows a different key name than the one you pressed. That is usually a layout setting, not a hardware fault.</li>
 </ul>
 <p>When you report a fault to a seller or a warranty desk, a screenshot of the log is much more convincing than "the E key sometimes types twice".</p>
-
-<h2>Laptop keyboards need a different plan</h2>
+<h2 id="s8">Laptop keyboards need a different plan</h2>
 <p>A laptop keyboard is tested the same way, but the fixes are different. You usually can't pull a single switch out. Many keyboards are riveted to the top case, so a "keyboard replacement" can mean replacing the whole palm rest.</p>
 <ul>
 <li><b>Check the Fn lock first.</b> If the top row changes volume instead of typing F1 to F12, or the other way around, the Fn lock is on. Most laptops toggle it with Fn plus Esc or a key with a small lock icon.</li>
@@ -175,8 +247,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>After a spill,</b> turn the laptop off, unplug it, tip it upside down and let it dry for at least a day before testing. Testing right away can short something that would have survived.</li>
 <li><b>A cheap workaround:</b> if only a few keys fail and the laptop is otherwise fine, a USB keyboard costs far less than a repair while you decide what to do.</li>
 </ul>
-
-<h2>Wireless problems that look like broken keys</h2>
+<h2 id="s9">Wireless problems that look like broken keys</h2>
 <p>Missed or late letters on a wireless keyboard are often not the keyboard's fault. Before you call it broken, rule these out:</p>
 <ul>
 <li><b>Low batteries.</b> Many wireless keyboards start dropping keys long before they stop working completely.</li>
@@ -185,28 +256,23 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Bluetooth pairing.</b> If the keyboard is paired with a phone or tablet too, it may jump to the wrong device. Remove old pairings you don't use.</li>
 </ul>
 <p>Plug the keyboard in with a cable if it supports one. If the problem disappears on the cable, the keys are fine and the wireless link is the issue.</p>
-
-<h2>Keys that type the wrong character</h2>
+<h2 id="s10">Keys that type the wrong character</h2>
 <p>If Shift+2 types " instead of @, or the key next to Enter types the wrong symbol, your operating system is set to a different layout, such as UK instead of US. On Windows, Alt+Shift or Windows key+Space can switch layouts by accident. Check the language bar near the clock. On a Mac, look under Keyboard settings for the input sources. Remove the layouts you don't use, so a stray shortcut can't switch them again.</p>
-
-<h2>Testing at a store or meetup</h2>
+<h2 id="s11">Testing at a store or meetup</h2>
 <p>Buying at a mall stall or meeting a seller from an online marketplace? You can test without a laptop. Many Android phones accept a USB keyboard through a small OTG adapter. Plug the keyboard in, open the tester in your phone's browser, and press keys as usual. Bring the adapter yourself. It costs a little and saves you from buying a dud.</p>
 <p>For a mouse, ask to use the seller's laptop or the store's demo unit. A worn left button is the most common fault on used mice, and it takes a minute to spot in the click test.</p>
-
-<h2>Repair, replace or return?</h2>
+<h2 id="s12">Repair, replace or return?</h2>
 <ul>
 <li><b>New and under warranty:</b> don't open it or clean inside it. Save the tester screenshot and contact the seller or the brand. Opening it can void the warranty.</li>
 <li><b>Mechanical, out of warranty:</b> if the board is hot-swappable, replace the bad switch. If it isn't, a repair shop can desolder and replace one, which is usually cheaper than a new keyboard.</li>
 <li><b>Cheap membrane keyboard:</b> cleaning is worth a try. If keys still fail, replacing it usually costs less than fixing it.</li>
 <li><b>Laptop:</b> get a quote for the keyboard part and the labor before deciding. Sometimes the top case is the part, which costs more than you expect.</li>
 </ul>
-
-<h2>What the gaming box claims, tested</h2>
+<h2 id="s13">What the gaming box claims, tested</h2>
 <p>Gaming keyboards often print "100% anti-ghosting" or "26-key rollover" on the box. You can check it in a minute. Hold down as many keys as you can with both hands and count how many the tester shows at once. A board that claims n-key rollover should show every key you hold. A 26-key board should show up to 26.</p>
 <p>One catch: some keyboards only reach full rollover over a USB cable, or only after you switch a mode with a key combination listed in the manual. Over Bluetooth, many drop back to 6 keys. If the count looks low, check the manual for a rollover or gaming mode before you decide the claim is false.</p>
 <p>For most games, 6-key rollover is plenty. The test matters most for rhythm games, music software and anyone sharing one keyboard between two players.</p>
-
-<h2>A checklist to keep</h2>
+<h2 id="s14">A checklist to keep</h2>
 <ol>
 <li>Every key lights up once.</li>
 <li>Held keys stay down and release cleanly.</li>
@@ -216,10 +282,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Mouse: every button, the wheel both ways, and no double-clicks from single clicks.</li>
 </ol>
 <p>If everything passes, the keyboard is fine. If one item fails, you now know what to ask for: a fix, a replacement or a lower price.</p>
-
-<h2>Run the test</h2>
+<h2 id="s15">Run the test</h2>
 <p>The <a href="https://keytester.useful-indeed.com">Keyboard &amp; Mouse Tester</a> shows a full keyboard that lights up as you press, keeps an event log that makes chatter easy to spot, and tests mouse buttons, the scroll wheel, double-click faults and polling rate. It runs in your browser with nothing to install.</p>
-<div class="cta"><img src="../logos/keytester.svg" alt=""><div><b>Keyboard &amp; Mouse Tester</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://keytester.useful-indeed.com">Open Keyboard &amp; Mouse Tester →</a></div><h2>More guides</h2><ul class="glist"><li><a href="fix-invalid-json-common-errors.html"><b>Invalid JSON? The 8 most common errors and how to fix them</b><span>Trailing commas, single quotes, comments and other small mistakes that break JSON, how to read the error position, and habits that keep config files valid. · 9 min read</span></a></li><li><a href="fake-test-data-instead-of-real-data.html"><b>Why you should test with fake data, not real customer records</b><span>The privacy and practical risks of copying production data into test systems, what makes sample data realistic, and how to size a test file. · 9 min read</span></a></li><li><a href="find-your-voice-type-satb.html"><b>Soprano, alto, tenor or bass? How to find your voice type</b><span>What the four choir voice types are, their usual ranges, how to find your lowest and highest comfortable notes, and why range isn&#x27;t the only thing that matters. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/keytester.svg" alt=""><div><b>Keyboard &amp; Mouse Tester</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://keytester.useful-indeed.com">Open Keyboard &amp; Mouse Tester</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="code" data-t="code formatter code and data"><a class="gd-c" style="--k:#c6a9ff" href="fix-invalid-json-common-errors.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><text x="84" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">{</text><text x="316" y="212" font-size="190" text-anchor="middle" fill="#17140f" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">}</text><rect x="146" y="102" width="76" height="20" rx="9" fill="#5b8cff"/><rect x="146" y="140" width="108" height="20" rx="9" fill="#16a34a"/><rect x="146" y="178" width="58" height="20" rx="9" fill="#ffb14a"/><path d="M222 178q26-6 26 18 0 24-28 36 12-20 4-30-10-4-2-24z" fill="#e5484d"/></svg></span><span class="tx"><b>Invalid JSON? The 8 most common errors and how to fix them</b><em>One comma too many, and nothing works.</em><small>9 min read · Code Formatter</small></span></a></li><li data-c="code" data-t="random data generator code and data"><a class="gd-c" style="--k:#c6a9ff" href="fake-test-data-instead-of-real-data.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="66" width="300" height="176" rx="16" fill="#fffdf7"/><rect x="76" y="98" width="92" height="108" rx="8" fill="#9fd0e8"/><circle cx="122" cy="136" r="22" fill="#f0c9a0"/><path d="M84 206q4-38 38-38t38 38z" fill="#5b8cff"/><path d="M88 130q34-18 68 0-4 22-18 18-10-4-16-4t-16 4q-14 4-18-18z" fill="#17140f"/><path d="M194 112h128M194 138h92M194 164h110" fill="none" stroke="#17140f" stroke-width="8"/><text x="262" y="220" font-size="30" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">SAMPLE</text></svg></span><span class="tx"><b>Why you should test with fake data, not real customer records</b><em>Juan Dela Cruz ordered 14 pizzas. Juan does not exist.</em><small>9 min read · Random Data Generator</small></span></a></li><li data-c="code" data-t="cron expression builder code and data"><a class="gd-c" style="--k:#c6a9ff" href="cron-nightly-backup-for-beginners.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="12" width="372" height="276" rx="26" fill="#22305a"/><circle cx="318" cy="84" r="38" fill="#ffd23f"/><circle cx="60" cy="50" r="4" fill="#fff" stroke="none"/><circle cx="120" cy="90" r="4" fill="#fff" stroke="none"/><circle cx="210" cy="40" r="4" fill="#fff" stroke="none"/><circle cx="250" cy="110" r="4" fill="#fff" stroke="none"/><circle cx="40" cy="130" r="4" fill="#fff" stroke="none"/><circle cx="370" cy="150" r="4" fill="#fff" stroke="none"/><rect x="52" y="150" width="120" height="100" rx="10" fill="#cfd6dd"/><rect x="228" y="150" width="120" height="100" rx="10" fill="#cfd6dd"/><circle cx="112" cy="192" r="24" fill="#fffdf7"/><circle cx="288" cy="192" r="24" fill="#fffdf7"/><circle cx="112" cy="192" r="5" fill="#17140f"/><circle cx="288" cy="192" r="5" fill="#17140f"/><path d="M180 192h34m-12-12l12 12-12 12" fill="none" stroke="#ffd23f" stroke-width="7"/></svg></span><span class="tx"><b>Cron for beginners: set up a nightly backup that you can trust</b><em>Make the copy before the day you need it.</em><small>10 min read · Cron Expression Builder</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

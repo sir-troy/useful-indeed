@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A 10-minute vocal warm-up for choir, minute by minute", "description": "A simple warm-up you can do in a corridor before rehearsal: body, breath, hum, slides, vowels and one real phrase. What each minute is for, what to skip when you are tired, and mistakes that hurt.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/choir-vocal-warm-up-10-minutes.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,32 +187,33 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 10 min read</div><h1>A 10-minute vocal warm-up for choir, minute by minute</h1><p class="lead">A simple warm-up you can do in a corridor before rehearsal: body, breath, hum, slides, vowels and one real phrase. What each minute is for, what to skip when you are tired, and mistakes that hurt.</p><p class="meta-line">By Sir Troy · December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>Most of the choir warm-ups I know were written for people with a piano and half an hour. This one is for the ten minutes you really have.</p></aside>
-<p>The first song always sounds the worst. The voices are stiff, the high notes are narrow, and everybody looks a little surprised. Then, after twenty minutes, the choir suddenly sounds like itself. What happened in those twenty minutes was a warm-up. It was only a slow and expensive one, paid for with the first song.</p>
+<main class="gd-page" style="--k:#ff94a8;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Music and sound · 10 min read</div><h1>A 10-minute vocal warm-up for choir, minute by minute</h1><p class="gd-hook">The first song always sounds the worst. Ten minutes fix that.</p><p class="gd-by">By Sir Troy · December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="160" cy="156" r="100" fill="#f0c9a0"/><path d="M62 140a100 100 0 0 1 196 0q-40-50-98-50t-98 50z" fill="#17140f"/><path d="M118 138q12-12 24 0M178 138q12-12 24 0" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="160" cy="198" rx="30" ry="36" fill="#e5484d"/><path d="M138 216q22-16 44 0-8 18-22 18t-22-18z" fill="#ff94a8"/><path d="M280 190q18-16 0-36M306 208q36-34 0-72" fill="none" stroke="#17140f" stroke-width="7"/><circle cx="338" cy="70" r="38" fill="#ffd23f"/><path d="M338 48v22l14 10" fill="none" stroke="#17140f" stroke-width="5"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">Why a voice needs warming up</a></li><li><a href="#s2">Minute 1: Shake off the day</a></li><li><a href="#s3">Minute 2: Breathe low</a></li><li><a href="#s4">Minutes 3 and 4: Hum and trill</a></li><li><a href="#s5">Minutes 5 and 6: Sirens</a></li><li><a href="#s6">Minutes 7 and 8: Five notes and five vowels</a></li><li><a href="#s7">Minute 9: Words</a></li><li><a href="#s8">Minute 10: One real phrase</a></li><li><a href="#s9">If you only have three minutes</a></li><li><a href="#s10">How to know that you are ready</a></li><li><a href="#s11">Small changes for each section</a></li><li><a href="#s12">When you are tired, or have a cold</a></li><li><a href="#s13">Water, coffee and mangoes</a></li><li><a href="#s14">Mistakes that cost you your voice</a></li><li><a href="#s15">For the person who leads the choir</a></li><li><a href="#s16">After the rehearsal</a></li><li><a href="#s17">Make it a habit</a></li><li><a href="#s18">See your voice while you warm up</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">A simple warm-up you can do in a corridor before rehearsal: body, breath, hum, slides, vowels and one real phrase. What each minute is for, what to skip when you are tired, and mistakes that hurt.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">Why a voice needs warming up</a></li><li><a href="#s2">Minute 1: Shake off the day</a></li><li><a href="#s3">Minute 2: Breathe low</a></li><li><a href="#s4">Minutes 3 and 4: Hum and trill</a></li><li><a href="#s5">Minutes 5 and 6: Sirens</a></li><li><a href="#s6">Minutes 7 and 8: Five notes and five vowels</a></li><li><a href="#s7">Minute 9: Words</a></li><li><a href="#s8">Minute 10: One real phrase</a></li><li><a href="#s9">If you only have three minutes</a></li><li><a href="#s10">How to know that you are ready</a></li><li><a href="#s11">Small changes for each section</a></li><li><a href="#s12">When you are tired, or have a cold</a></li><li><a href="#s13">Water, coffee and mangoes</a></li><li><a href="#s14">Mistakes that cost you your voice</a></li><li><a href="#s15">For the person who leads the choir</a></li><li><a href="#s16">After the rehearsal</a></li><li><a href="#s17">Make it a habit</a></li><li><a href="#s18">See your voice while you warm up</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Body first, then breath, then sound.</span></li><li><span>Hum before you sing, and sing small before you sing loud.</span></li><li><span>A tired voice needs a longer and softer warm-up, not a shorter one.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>Most of the choir warm-ups I know were written for people with a piano and half an hour. This one is for the ten minutes you really have.</p></aside>
+<span class="gd-start" hidden></span><p>The first song always sounds the worst. The voices are stiff, the high notes are narrow, and everybody looks a little surprised. Then, after twenty minutes, the choir suddenly sounds like itself. What happened in those twenty minutes was a warm-up. It was only a slow and expensive one, paid for with the first song.</p>
 <p>You can get there in ten minutes, alone, in a corridor or in a parked car. You need no piano. This is a routine that works for all four voices, and it also explains the reason for each step, so that you can shorten it on a bad day.</p>
-<h2>Why a voice needs warming up</h2>
+<h2 id="s1">Why a voice needs warming up</h2>
 <p>Your voice comes from two small folds of muscle and soft tissue in your throat. When you speak, they vibrate gently in a comfortable range. When you sing high, they stretch and become thin, and they vibrate several hundred times each second. Like any muscle, they do this better after some easy movement.</p>
 <p>A warm-up also wakes up three other things: your breath, your ears, and your attention. The last one matters more than people think. Half of the wrong notes in the first song come from minds that are still in the traffic.</p>
-<h2>Minute 1: Shake off the day</h2>
+<figure class="gd-fig"><h3>The ten minutes</h3><div class="gd-fb gd-st"><div><b>1</b><span>Shake off the day</span></div><div><b>2</b><span>Breathe low</span></div><div><b>3-4</b><span>Hum and trill</span></div><div><b>5-6</b><span>Sirens</span></div><div><b>7-8</b><span>Five notes, five vowels</span></div><div><b>9</b><span>Words</span></div><div><b>10</b><span>One real phrase</span></div></div><figcaption>Only three minutes? Drop your shoulders, hum, and do one siren.</figcaption></figure>
+<h2 id="s2">Minute 1: Shake off the day</h2>
 <p>Stand with your feet as wide as your hips. Roll your shoulders backwards five times. Let your head fall slowly to one side, wait, and then to the other. Yawn on purpose, with your mouth closed if people are watching. Rub the muscles beside your ears where your jaw opens, and let your mouth hang open for a moment.</p>
 <p>You are looking for tight places. A tight jaw makes thin vowels, and a tight neck makes high notes sharp. Don't skip this minute because it is not singing. It is the one that makes the others work.</p>
-<h2>Minute 2: Breathe low</h2>
+<h2 id="s3">Minute 2: Breathe low</h2>
 <p>Put one hand on your belly. Breathe in through your nose as if you were smelling food, and feel your hand move out. Your shoulders should stay where they are. Then breathe out on a long "sss", like air leaving a tyre, slow and even.</p>
 <p>Count while you do it. Eight seconds is a good start, and twelve is better. The number is not the goal. A steady sound is. If your "sss" gets louder and softer, your singing line will do the same.</p>
-<h2>Minutes 3 and 4: Hum and trill</h2>
+<h2 id="s4">Minutes 3 and 4: Hum and trill</h2>
 <p>Close your lips and hum on a comfortable middle note, softly. You should feel a buzz around your nose and lips. If you feel it in your throat, sing even more softly and think of a small "ng" at the end of "song".</p>
 <p>Now do a lip trill. Blow air through loose lips, like a horse, and add your voice. Slide up a little and down again. If your lips stop, press your cheeks gently with two fingers. The trill is wonderful, because you can't push while you do it. The air has to flow, or the sound stops.</p>
 <p>Go through the middle of your range only. High notes come later.</p>
-<h2>Minutes 5 and 6: Sirens</h2>
+<h2 id="s5">Minutes 5 and 6: Sirens</h2>
 <p>On "oo", slide from a low note to a higher one and back, slowly, in one smooth line. Imagine a siren that is far away. Do it four or five times, and let each one go a little higher.</p>
 <p>Somewhere on the way, your voice will want to jump or crack. This is where it changes gear, and everybody has such a place. Don't avoid it, and don't push through it. Get softer just before it, keep the air moving, and the crack will become smaller each time. For altos and tenors this is the most valuable minute of the ten, because their lines live close to that place.</p>
-<h2>Minutes 7 and 8: Five notes and five vowels</h2>
+<h2 id="s6">Minutes 7 and 8: Five notes and five vowels</h2>
 <p>Sing the first five notes of a scale up and down: do, re, mi, fa, sol, fa, mi, re, do. Use "ee", then "eh", "ah", "oh" and "oo", one vowel for each round, and start half a step higher each time.</p>
 <p>Listen for two things. Do all five vowels sound as if they came from the same person? And does the pitch stay the same when only the vowel changes? "Ee" often goes a little sharp, and "ah" sinks. If you have a tuner or a pitch display, hold one note, change slowly from "ee" to "ah", and watch the line. Most people are surprised.</p>
 <p>Sopranos and tenors can go up until it becomes work, and then stop. Altos and basses should go down as well as up, until the lowest note turns into breath.</p>
-<h2>Minute 9: Words</h2>
+<h2 id="s7">Minute 9: Words</h2>
 <p>Choirs are hard to understand because lips are lazy. Say these quickly and clearly, without voice at first and then on one note:</p>
 <ul>
 <li>"Red leather, yellow leather."</li>
@@ -142,14 +221,14 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Or, in Filipino, "Minekaniko ni Monico ang makina ng Minica."</li>
 </ul>
 <p>Finish with the hardest line of today's song. Whisper it with very clear consonants. A whispered text that can be understood across the room will be understood when you sing it too.</p>
-<h2>Minute 10: One real phrase</h2>
+<h2 id="s8">Minute 10: One real phrase</h2>
 <p>Take a phrase from the music that you are about to sing, one with a long line. Sing it once on "vv" or "noo" with no words. Then sing it with the words, at half volume, as beautifully as you can. Stop there. You are ready, and you still have your voice.</p>
-<h2>If you only have three minutes</h2>
+<h2 id="s9">If you only have three minutes</h2>
 <p>The door opens, and the conductor is already lifting her arms. Do this: yawn and drop your shoulders, hum for thirty seconds, do three lip trills, and three slow sirens on "oo". Sing the first song at two thirds of your volume, and let it finish the warm-up.</p>
-<h2>How to know that you are ready</h2>
+<h2 id="s10">How to know that you are ready</h2>
 <p>Don't look at the clock only. Your voice gives you signs when it has woken up. Your speaking voice sounds a little brighter than before. A soft note starts cleanly, without a small cough of air in front of it. You can slide through the place where your voice changes gear, and the bump is smaller than it was ten minutes ago. And you feel the need to yawn less often.</p>
 <p>If you have these signs after six minutes, stop after six. If you don't have them after ten, do two more minutes of humming, and be kind to yourself in the first song. Early in the morning, almost everybody needs longer. A voice that has been asleep for eight hours is lower and heavier, so for a service at seven, start while you are getting dressed.</p>
-<h2>Small changes for each section</h2>
+<h2 id="s11">Small changes for each section</h2>
 <ul>
 <li><b>Sopranos:</b> spend more time on sirens and less on volume. High notes should feel like something that you let happen. If your chin goes up when the melody goes up, look at the floor two metres in front of you and try again.</li>
 <li><b>Altos:</b> sing the five notes in the lower half of your range, and keep the sound forward. Low notes get lost when they fall back into the throat. Think of humming while you sing them.</li>
@@ -157,13 +236,13 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Basses:</b> start in the middle and go down slowly. The lowest notes need relaxation and not pressure. If you push, they disappear.</li>
 </ul>
 <p>If you don't know your section yet, choose the range in which the five notes feel easy for a whole minute, and tell your director what you found. A guess after three calm warm-ups is better than a test on a nervous first evening.</p>
-<h2>When you are tired, or have a cold</h2>
+<h2 id="s12">When you are tired, or have a cold</h2>
 <p>A tired voice needs a longer and softer warm-up, not a shorter one. Stay with humming and trills, and leave out the top. If your throat feels scratchy, drink something warm and speak less during the day. Speaking quietly is good, and whispering for hours is not, since it can tire the voice as well.</p>
 <p>If it hurts to swallow, or if your voice is almost gone, don't sing. Go to the rehearsal, follow with your eyes, and mark your score. You will learn more than you expect. If hoarseness stays for more than two or three weeks, see a doctor.</p>
-<h2>Water, coffee and mangoes</h2>
+<h2 id="s13">Water, coffee and mangoes</h2>
 <p>Water does not touch the vocal folds directly. It helps after your body has taken it in, which needs an hour or more. So drink during the afternoon and not only five minutes before you sing. Coffee is fine for most people in normal amounts. Very cold drinks, very spicy food and a full stomach right before singing are uncomfortable for many.</p>
 <p>There are a hundred secret recipes with ginger, honey and calamansi. They are pleasant, and warm steam can feel good. None of them replaces the ten minutes.</p>
-<h2>Mistakes that cost you your voice</h2>
+<h2 id="s14">Mistakes that cost you your voice</h2>
 <ul>
 <li><b>Starting with the highest note of the concert</b> "to see if it is there today". It may not be there because you did this.</li>
 <li><b>Warming up as loudly as you can.</b> The goal is to feel easy and not to impress the neighbours.</li>
@@ -171,17 +250,24 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Doing everything on "ah".</b> It is the most difficult vowel to keep in tune. Begin with "oo" and "ee".</li>
 <li><b>Copying a warm-up of another voice.</b> A soprano exercise that a bass sings one octave lower is fine. The same high notes for everybody are not.</li>
 </ul>
-<h2>For the person who leads the choir</h2>
+<h2 id="s15">For the person who leads the choir</h2>
 <p>With a group, use the same order and add listening. Let the choir hum one note, and walk along the rows. Ask them to match the person on the left without looking. Build a chord on "noo", basses first, then tenors, altos and sopranos, and hold it until it stops moving. That chord will do more for the first song than another scale.</p>
 <p>Change one exercise each week, so that people stay awake, and keep the rest the same, so that they feel safe. Start on time, even if only seven people are there. The others will arrive earlier next week.</p>
-<h2>After the rehearsal</h2>
+<h2 id="s16">After the rehearsal</h2>
 <p>Runners walk for a few minutes after a race. Singers can do something similar. Hum down from a middle note to a low one, softly, three times. Do one slow lip trill going down. It takes one minute, on the way to the car, and your speaking voice will feel better the next morning.</p>
-<h2>Make it a habit</h2>
+<h2 id="s17">Make it a habit</h2>
 <p>Ten minutes, three times in a week, changes a voice more than one long practice before the concert. Tie it to something that you already do. Hum while the water boils. Trill in the shower. Do your sirens when you wait at a red light, and enjoy the faces in the next car.</p>
 <p>After a month, sing the same phrase that you recorded on the first day. Listen to both. That is your progress, and nobody has to tell you.</p>
-<h2>See your voice while you warm up</h2>
+<h2 id="s18">See your voice while you warm up</h2>
 <p>The <a href="https://choirtrainer.useful-indeed.com">Choir Voice Trainer</a> shows your pitch as a line while you sing, so you can watch your vowels drift and bring them back. It also has a voice type test and practice for all four parts. It runs in your browser, and it's free.</p>
-<div class="cta"><img src="../logos/choirtrainer.svg" alt=""><div><b>Choir Voice Trainer</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://choirtrainer.useful-indeed.com">Open Choir Voice Trainer →</a></div><h2>More guides</h2><ul class="glist"><li><a href="cron-nightly-backup-for-beginners.html"><b>Cron for beginners: set up a nightly backup that you can trust</b><span>A complete first cron job, step by step: write the script, test it by hand, schedule it, keep only the last two weeks, find out when it fails, and practise the restore. · 10 min read</span></a></li><li><a href="mp2-savings-explained.html"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><span>A plain-language guide to Pag-IBIG MP2: how dividends are earned, annual payout vs compounding, and how to estimate your 5-year total. · 9 min read</span></a></li><li><a href="true-cost-of-a-loan.html"><b>Before you take a loan: how to see the real cost</b><span>Add-on rates, effective interest and hidden fees, explained with a worked example — so you know what a loan really costs before you sign. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/choirtrainer.svg" alt=""><div><b>Choir Voice Trainer</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://choirtrainer.useful-indeed.com">Open Choir Voice Trainer</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="music" data-t="mic test music and sound"><a class="gd-c" style="--k:#ff94a8" href="test-your-microphone-before-a-call.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="158" y="40" width="84" height="140" rx="42" fill="#cfd6dd"/><path d="M166 84h68M166 108h68M166 132h68" fill="none" stroke="#17140f" stroke-width="4"/><path d="M128 130v14a72 72 0 0 0 144 0v-14M200 216v46M150 264h100" fill="none" stroke="#17140f" stroke-width="8"/><path d="M96 96q-26 34 0 68M66 80q-40 50 0 100M304 96q26 34 0 68M334 80q40 50 0 100" fill="none" stroke="#e5484d" stroke-width="7"/></svg></span><span class="tx"><b>How to test your microphone before an important call</b><em>“Can you hear me?” is a question for five minutes earlier.</em><small>9 min read · Mic Test</small></span></a></li><li data-c="music" data-t="pendulum metronome music and sound"><a class="gd-c" style="--k:#ff94a8" href="practice-with-a-metronome.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 268l40-222h60l40 222z" fill="#c98a55"/><path d="M152 216l28-150h40l28 150z" fill="#fffdf7"/><path d="M200 216L268 62" fill="none" stroke="#17140f" stroke-width="7"/><rect x="228" y="104" width="34" height="24" rx="4" fill="#e5484d" transform="rotate(24 245 116)"/><circle cx="200" cy="216" r="10" fill="#ffd23f"/><path d="M104 268h192" fill="none" stroke="#17140f" stroke-width="9"/><path d="M314 86q20 20 12 48M344 74q28 30 16 72" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>How to practice with a metronome (and actually get better)</b><em>It never speeds up. Sorry.</em><small>9 min read · Pendulum Metronome</small></span></a></li><li data-c="music" data-t="choir voice trainer music and sound"><a class="gd-c" style="--k:#ff94a8" href="find-your-voice-type-satb.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 92H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 122H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 152H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 182H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 212H370" fill="none" stroke="#17140f" stroke-width="4"/><ellipse cx="90" cy="107" rx="21" ry="16" fill="#e5484d" transform="rotate(-18 90 107)"/><path d="M110 103V23" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="166" cy="152" rx="21" ry="16" fill="#ffd23f" transform="rotate(-18 166 152)"/><path d="M186 148V68" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="242" cy="182" rx="21" ry="16" fill="#16a34a" transform="rotate(-18 242 182)"/><path d="M262 178V98" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="318" cy="227" rx="21" ry="16" fill="#5b8cff" transform="rotate(-18 318 227)"/><path d="M338 223V143" fill="none" stroke="#17140f" stroke-width="6"/></svg></span><span class="tx"><b>Soprano, alto, tenor or bass? How to find your voice type</b><em>Soprano, alto, tenor, bass, or “wherever there is space”?</em><small>9 min read · Choir Voice Trainer</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to test your microphone before an important call", "description": "A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/test-your-microphone-before-a-call.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,44 +187,37 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to test your microphone before an important call</h1><p class="lead">A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I built Mic Test as the quick check to run before an important call: level, playback and speakers in under a minute.</p></aside>
-<p>Nothing derails a job interview, client meeting or online class faster than "Can you hear me?" Most audio problems are easy to catch if you check a few things five minutes before the call. Here is a simple routine.</p>
+<main class="gd-page" style="--k:#ff94a8;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Music and sound · 9 min read</div><h1>How to test your microphone before an important call</h1><p class="gd-hook">“Can you hear me?” is a question for five minutes earlier.</p><p class="gd-by">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="158" y="40" width="84" height="140" rx="42" fill="#cfd6dd"/><path d="M166 84h68M166 108h68M166 132h68" fill="none" stroke="#17140f" stroke-width="4"/><path d="M128 130v14a72 72 0 0 0 144 0v-14M200 216v46M150 264h100" fill="none" stroke="#17140f" stroke-width="8"/><path d="M96 96q-26 34 0 68M66 80q-40 50 0 100M304 96q26 34 0 68M334 80q40 50 0 100" fill="none" stroke="#e5484d" stroke-width="7"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">1. Make sure the right microphone is selected</a></li><li><a href="#s2">2. Check the level</a></li><li><a href="#s3">3. Listen to yourself</a></li><li><a href="#s4">4. Reduce echo and noise</a></li><li><a href="#s5">5. Check browser permission</a></li><li><a href="#s6">6. Have a backup</a></li><li><a href="#s7">Find out which microphone you are really using</a></li><li><a href="#s8">The permission maze, step by step</a></li><li><a href="#s9">Distance matters more than price</a></li><li><a href="#s10">What your recording is telling you</a></li><li><a href="#s11">Three switches in every meeting app</a></li><li><a href="#s12">A real five-minute check before an interview</a></li><li><a href="#s13">The noise you can't control</a></li><li><a href="#s14">On a phone</a></li><li><a href="#s15">If it breaks in the middle of the call</a></li><li><a href="#s16">Quick answers</a></li><li><a href="#s17">Online classes and group calls</a></li><li><a href="#s18">Buying something better, in the right order</a></li><li><a href="#s19">Run the check in your browser</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">1. Make sure the right microphone is selected</a></li><li><a href="#s2">2. Check the level</a></li><li><a href="#s3">3. Listen to yourself</a></li><li><a href="#s4">4. Reduce echo and noise</a></li><li><a href="#s5">5. Check browser permission</a></li><li><a href="#s6">6. Have a backup</a></li><li><a href="#s7">Find out which microphone you are really using</a></li><li><a href="#s8">The permission maze, step by step</a></li><li><a href="#s9">Distance matters more than price</a></li><li><a href="#s10">What your recording is telling you</a></li><li><a href="#s11">Three switches in every meeting app</a></li><li><a href="#s12">A real five-minute check before an interview</a></li><li><a href="#s13">The noise you can't control</a></li><li><a href="#s14">On a phone</a></li><li><a href="#s15">If it breaks in the middle of the call</a></li><li><a href="#s16">Quick answers</a></li><li><a href="#s17">Online classes and group calls</a></li><li><a href="#s18">Buying something better, in the right order</a></li><li><a href="#s19">Run the check in your browser</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Check which microphone is chosen. It is often the wrong one.</span></li><li><span>Close beats expensive.</span></li><li><span>Record ten seconds and listen with headphones.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I built Mic Test as the quick check to run before an important call: level, playback and speakers in under a minute.</p></aside>
+<span class="gd-start" hidden></span><p>Nothing derails a job interview, client meeting or online class faster than "Can you hear me?" Most audio problems are easy to catch if you check a few things five minutes before the call. Here is a simple routine.</p>
 
-<h2>1. Make sure the right microphone is selected</h2>
+<h2 id="s1">1. Make sure the right microphone is selected</h2>
 <p>Laptops, webcams, headsets and Bluetooth earbuds each have their own microphone, and your computer may pick the wrong one. Check the input device both in your system sound settings and inside the meeting app. A common surprise: Bluetooth earbuds switch to a lower-quality "headset" mode when their mic is used, so a wired headset or the laptop mic can actually sound better.</p>
-
-<h2>2. Check the level</h2>
+<h2 id="s2">2. Check the level</h2>
 <p>Speak at your normal volume and watch the input meter.</p>
 <ul>
 <li><b>Too low:</b> the meter barely moves. Raise the input volume, move closer, or check that the mic isn't muted by a hardware switch.</li>
 <li><b>Too high:</b> the meter hits the top and your voice sounds harsh or distorted. Lower the input volume or move back a little.</li>
 <li><b>Just right:</b> normal speech moves the meter well into the middle, with loud words peaking below the top.</li>
 </ul>
-
-<h2>3. Listen to yourself</h2>
+<h2 id="s3">3. Listen to yourself</h2>
 <p>Record a few sentences and play them back with headphones. This catches problems a meter can't show: hum from a charger, fan noise, a muffled sound from a mic covered by your collar, or a hollow, echoey room.</p>
-
-<h2>4. Reduce echo and noise</h2>
+<h2 id="s4">4. Reduce echo and noise</h2>
 <ul>
 <li>Soft things absorb echo: curtains, a bed, a sofa, a bookshelf. A small room with soft surfaces sounds better than a big empty one.</li>
 <li>Face away from hard walls and windows if you can.</li>
 <li>Turn off fans and air purifiers near the mic during the call.</li>
 <li>Use headphones so the other person's voice doesn't leak back into your mic.</li>
 </ul>
-
-<h2>5. Check browser permission</h2>
+<h2 id="s5">5. Check browser permission</h2>
 <p>Browser-based meetings need permission to use the microphone. If the browser asked and you clicked "Block" once, it remembers. Click the lock or settings icon next to the address bar and allow the microphone for that site, then reload the page.</p>
-
-<h2>6. Have a backup</h2>
+<h2 id="s6">6. Have a backup</h2>
 <p>Before important calls, know your plan B: a second headset, the laptop mic, or joining by phone. Thirty seconds of switching is better than ten minutes of troubleshooting.</p>
-
-<h2>Find out which microphone you are really using</h2>
+<h2 id="s7">Find out which microphone you are really using</h2>
 <p>The name in the menu is often not helpful. "Microphone Array" is usually the one built into your laptop, "Headset" or "Hands-Free" is your Bluetooth device, and something like "USB PnP Audio Device" may be a cheap adapter you forgot about. Don't guess. Start a level meter, speak, and gently scratch each microphone with a fingernail. The one that makes the meter jump is the one that is live.</p>
 <p>Then check it in three places, because each can have its own setting: the operating system, the browser, and the meeting app. Zoom, Teams and Meet all remember a microphone, and they may remember the headset that is now in your other bag.</p>
-
-<h2>The permission maze, step by step</h2>
+<h2 id="s8">The permission maze, step by step</h2>
 <p>If the meter does not move at all, a permission is more likely than a broken microphone. Go through them from the outside in:</p>
 <ul>
 <li><b>A physical switch.</b> Many headsets have a mute button on the cable, and some laptops have a mute key with a small light.</li>
@@ -156,8 +227,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>The browser.</b> Click the icon beside the address and allow the microphone for that site.</li>
 <li><b>Another app.</b> On some systems, one program can hold the microphone and block the rest. Close the last meeting properly.</li>
 </ul>
-
-<h2>Distance matters more than price</h2>
+<h2 id="s9">Distance matters more than price</h2>
 <p>A cheap microphone close to your mouth beats an expensive one across the room. Every time you double the distance, your voice gets clearly weaker while the noise of the room stays the same. As a starting point:</p>
 <ul>
 <li><b>Headset with an arm:</b> two or three fingers from the corner of your mouth, not in front of your lips. That keeps breath and "p" sounds away.</li>
@@ -165,8 +235,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Laptop:</b> an arm's length at most, on a hard and steady surface. Don't type while you talk, because the microphone sits very near the keyboard.</li>
 <li><b>Earbuds with a cable:</b> hold nothing. Let the microphone hang free, away from hair, a collar or a necklace.</li>
 </ul>
-
-<h2>What your recording is telling you</h2>
+<figure class="gd-fig"><h3>How far from your mouth?</h3><div class="gd-fb gd-st wide"><div><b>Headset</b><span>two or three fingers from the corner of your mouth</span></div><div><b>Desk mic</b><span>one hand span, a little to the side</span></div><div><b>Laptop</b><span>an arm's length at most</span></div></div><figcaption>Every time you double the distance, your voice fades and the room does not.</figcaption></figure>
+<h2 id="s10">What your recording is telling you</h2>
 <p>Record ten seconds and listen with headphones. Compare what you hear with this list:</p>
 <ul>
 <li><b>A hollow sound, like a bathroom.</b> The room is too hard, or you are too far away. Move closer first, and then add something soft, such as a blanket on the table or an open wardrobe behind you.</li>
@@ -176,12 +246,10 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Words that disappear.</b> Noise suppression thinks that part of your voice is noise. Set it to low, or turn it off if your room is quiet.</li>
 <li><b>A robotic, thin voice.</b> Bluetooth has switched to call mode, or the connection is weak. Try a cable.</li>
 </ul>
-
-<h2>Three switches in every meeting app</h2>
+<h2 id="s11">Three switches in every meeting app</h2>
 <p>Most apps have the same three helpers, with slightly different names. <b>Echo cancellation</b> removes the other person's voice when it comes out of your speakers. Leave it on unless you always wear headphones. <b>Noise suppression</b> removes fans, rain and traffic. It is good for talking and bad for music. <b>Automatic gain</b> raises your volume when you are quiet, and it also raises the noise during your pauses.</p>
 <p>If you teach music, sing or play an instrument online, look for "original sound" or "music mode". It switches these off together. Otherwise the app will treat your violin as something to clean up.</p>
-
-<h2>A real five-minute check before an interview</h2>
+<h2 id="s12">A real five-minute check before an interview</h2>
 <p>Set an alarm for fifteen minutes before the call. That leaves ten to fix a problem and five to breathe.</p>
 <ol>
 <li><b>Minute one.</b> Restart the browser. Close music, games and other meeting apps. Plug in your headset <i>before</i> you open the meeting.</li>
@@ -190,35 +258,35 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Minute four.</b> Test your speakers too. Play a sound on the left and then on the right.</li>
 <li><b>Minute five.</b> Open the meeting link, choose the microphone by name in the preview screen, and mute your phone.</li>
 </ol>
-
-<h2>The noise you can't control</h2>
+<h2 id="s13">The noise you can't control</h2>
 <p>Roosters, karaoke, tricycles and the neighbour's renovation do not read calendars. You can still prepare. Choose the room farthest from the street, close the windows, and switch the fan to its lowest speed, pointed away from the microphone. A directional headset helps more than any software, because it hears mostly what is close to it.</p>
 <p>If something loud starts anyway, say it once: "Sorry, there is construction next door. I will mute when I am not speaking." People forgive noise that has been explained. What bothers them is noise that everybody pretends not to hear.</p>
-
-<h2>On a phone</h2>
+<h2 id="s14">On a phone</h2>
 <p>A phone is often the best backup, since it is made for voices. Put it on something stable at the height of your face, with the bottom edge free, because the main microphone is there. Use Wi-Fi if it is strong, close other apps, and turn on Do Not Disturb, so that an incoming call does not throw you out of the meeting. Keep the charger in, because video uses the battery quickly.</p>
-
-<h2>If it breaks in the middle of the call</h2>
+<h2 id="s15">If it breaks in the middle of the call</h2>
 <p>Don't spend five minutes on settings while three people watch you. Type "Audio problem, back in 30 seconds" in the chat. Then try only these, in this order: unmute, choose another microphone in the app, leave and join again, join by phone. One of the four works almost every time. When you are back, say thank you, and continue with the sentence where you stopped.</p>
-
-<h2>Quick answers</h2>
+<h2 id="s16">Quick answers</h2>
 <ul>
 <li><b>Do I need a special microphone for interviews?</b> No. A wired headset that costs a few hundred pesos is enough. Spend the rest of your energy on the quiet room.</li>
 <li><b>Why do I hate the sound of my own voice?</b> Everybody does. You normally hear yourself partly through the bones of your head, which adds bass. The recording is what others have always heard, and they are used to it.</li>
 <li><b>People say I am quiet, but my meter looks fine.</b> Ask one of them to check their own volume. If two people say it, raise your input by a small step.</li>
 </ul>
-
-<h2>Online classes and group calls</h2>
+<h2 id="s17">Online classes and group calls</h2>
 <p>In a class with thirty people, one open microphone can ruin the lesson for everybody. Mute yourself when you enter, and learn the shortcut to speak for a moment. In many apps you can hold the space bar to talk while you are muted. Teachers can switch off everybody's microphone at the start and ask for a raised hand.</p>
 <p>If two people join from the same room, only one device should have its sound on. Two laptops side by side create a loop, and the result is a howl that grows louder every second. When you hear it, don't look for the cause. Everyone in the same room mutes at once, and then you switch on a single device.</p>
-
-<h2>Buying something better, in the right order</h2>
+<h2 id="s18">Buying something better, in the right order</h2>
 <p>If you have calls every day, a small budget goes far when you spend it in this order. First, a wired headset with an arm. It fixes distance, echo and leaking sound in one step. Second, something soft for the room, such as a thick curtain or a rug. Third, a better internet connection or a cable to the router, because lost data sounds like a bad microphone. Only then think about a desk microphone, and choose a <i>dynamic</i> one if your room is noisy. The sensitive studio type hears your neighbour's karaoke in beautiful detail.</p>
 <p>Keep the old headset in a drawer. The day you need it will be the day of an important call.</p>
-
-<h2>Run the check in your browser</h2>
+<h2 id="s19">Run the check in your browser</h2>
 <p><a href="https://mictest.useful-indeed.com">Mic Test</a> shows a live level meter and waveform, lets you record and play back a sample, and includes a tone generator for checking speakers and headphones. The audio is processed on your device and never uploaded.</p>
-<div class="cta"><img src="../logos/mictest.svg" alt=""><div><b>Mic Test</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mictest.useful-indeed.com">Open Mic Test →</a></div><h2>More guides</h2><ul class="glist"><li><a href="practice-with-a-metronome.html"><b>How to practice with a metronome (and actually get better)</b><span>A practical metronome routine for musicians and singers: finding your starting tempo, slow practice, speed building and subdivisions. · 9 min read</span></a></li><li><a href="run-a-fair-online-raffle.html"><b>How to run a fair online raffle or giveaway</b><span>Practical steps for a transparent raffle: clean entry lists, true randomness, live draws and keeping a record people can trust. · 9 min read</span></a></li><li><a href="learn-sql-basics.html"><b>Learn SQL basics in 20 minutes: SELECT, WHERE, JOIN and GROUP BY</b><span>A beginner-friendly SQL tutorial with small examples you can run in your browser: filtering, sorting, joining tables and summarizing data. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/mictest.svg" alt=""><div><b>Mic Test</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mictest.useful-indeed.com">Open Mic Test</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="music" data-t="pendulum metronome music and sound"><a class="gd-c" style="--k:#ff94a8" href="practice-with-a-metronome.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 268l40-222h60l40 222z" fill="#c98a55"/><path d="M152 216l28-150h40l28 150z" fill="#fffdf7"/><path d="M200 216L268 62" fill="none" stroke="#17140f" stroke-width="7"/><rect x="228" y="104" width="34" height="24" rx="4" fill="#e5484d" transform="rotate(24 245 116)"/><circle cx="200" cy="216" r="10" fill="#ffd23f"/><path d="M104 268h192" fill="none" stroke="#17140f" stroke-width="9"/><path d="M314 86q20 20 12 48M344 74q28 30 16 72" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>How to practice with a metronome (and actually get better)</b><em>It never speeds up. Sorry.</em><small>9 min read · Pendulum Metronome</small></span></a></li><li data-c="music" data-t="choir voice trainer music and sound"><a class="gd-c" style="--k:#ff94a8" href="find-your-voice-type-satb.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M30 92H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 122H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 152H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 182H370" fill="none" stroke="#17140f" stroke-width="4"/><path d="M30 212H370" fill="none" stroke="#17140f" stroke-width="4"/><ellipse cx="90" cy="107" rx="21" ry="16" fill="#e5484d" transform="rotate(-18 90 107)"/><path d="M110 103V23" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="166" cy="152" rx="21" ry="16" fill="#ffd23f" transform="rotate(-18 166 152)"/><path d="M186 148V68" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="242" cy="182" rx="21" ry="16" fill="#16a34a" transform="rotate(-18 242 182)"/><path d="M262 178V98" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="318" cy="227" rx="21" ry="16" fill="#5b8cff" transform="rotate(-18 318 227)"/><path d="M338 223V143" fill="none" stroke="#17140f" stroke-width="6"/></svg></span><span class="tx"><b>Soprano, alto, tenor or bass? How to find your voice type</b><em>Soprano, alto, tenor, bass, or “wherever there is space”?</em><small>9 min read · Choir Voice Trainer</small></span></a></li><li data-c="music" data-t="choir arranger music and sound"><a class="gd-c" style="--k:#ff94a8" href="arrange-a-balanced-choir.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="62" cy="102" r="24" fill="#c98a62"/><path d="M37 98a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M54 104h.1M70 104h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="62" cy="115" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M36 144q26-20 52 0v44h-52z" fill="#e5484d"/><circle cx="131" cy="93" r="24" fill="#f0c9a0"/><path d="M106 89a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M123 95h.1M139 95h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="131" cy="106" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M105 135q26-20 52 0v44h-52z" fill="#e5484d"/><circle cx="200" cy="84" r="24" fill="#a86a48"/><path d="M175 80a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M192 86h.1M208 86h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="200" cy="97" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M174 126q26-20 52 0v44h-52z" fill="#ffd23f"/><circle cx="269" cy="93" r="24" fill="#c98a62"/><path d="M244 89a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M261 95h.1M277 95h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="269" cy="106" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M243 135q26-20 52 0v44h-52z" fill="#16a34a"/><circle cx="338" cy="102" r="24" fill="#f0c9a0"/><path d="M313 98a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M330 104h.1M346 104h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="338" cy="115" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M312 144q26-20 52 0v44h-52z" fill="#5b8cff"/><circle cx="96" cy="189.5" r="24" fill="#a86a48"/><path d="M71 185.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M88 191.5h.1M104 191.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="96" cy="202.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M70 231q26-20 52 0v60h-52z" fill="#e5484d"/><circle cx="165" cy="180.5" r="24" fill="#c98a62"/><path d="M140 176.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M157 182.5h.1M173 182.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="165" cy="193.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M139 222q26-20 52 0v60h-52z" fill="#ffd23f"/><circle cx="234" cy="180.5" r="24" fill="#f0c9a0"/><path d="M209 176.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#5a3420"/><path d="M226 182.5h.1M242 182.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="234" cy="193.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M208 222q26-20 52 0v60h-52z" fill="#16a34a"/><circle cx="303" cy="189.5" r="24" fill="#a86a48"/><path d="M278 185.5a25 25 0 0 1 50 0q-25-16-50 0z" fill="#17140f"/><path d="M295 191.5h.1M311 191.5h.1" fill="none" stroke="#17140f" stroke-width="6"/><ellipse cx="303" cy="202.5" rx="5" ry="6" fill="#e5484d" stroke-width="2"/><path d="M277 231q26-20 52 0v60h-52z" fill="#5b8cff"/></svg></span><span class="tx"><b>How to arrange a balanced choir lineup and seat plan</b><em>23 singers, one rainy Sunday, and nobody in the wrong place.</em><small>9 min read · Choir Arranger</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

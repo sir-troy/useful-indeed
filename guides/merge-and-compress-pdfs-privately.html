@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to merge, split and compress PDFs without uploading them", "description": "Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.", "datePublished": "2026-12-02", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/merge-and-compress-pdfs-privately.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,28 +187,24 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to merge, split and compress PDFs without uploading them</h1><p class="lead">Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.</p><p class="meta-line">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>myPDF exists because I didn't want to upload IDs and payslips to random converter sites. Everything happens on your own device, so the files never leave it.</p></aside>
-<p>Payslips, IDs, contracts, medical results, school records — the PDFs we need to merge or shrink are often the ones we least want to share. Yet most free online PDF tools work by uploading your file to their server, processing it there, and sending back the result. This guide explains the alternative and how to get good results.</p>
+<main class="gd-page" style="--k:#8fb4ff;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Papers and office · 9 min read</div><h1>How to merge, split and compress PDFs without uploading them</h1><p class="gd-hook">Your payslip does not need to travel to another country to lose weight.</p><p class="gd-by">By Sir Troy · December 2, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="56" width="110" height="144" rx="4" fill="#fffdf7" transform="rotate(-9 95 128)"/><rect x="74" y="84" width="110" height="144" rx="4" fill="#fffdf7" transform="rotate(4 129 156)"/><path d="M100 120h58M98 142h58M96 164h40" fill="none" stroke="#17140f" stroke-width="5"/><path d="M206 156h52m-18-18l18 18-18 18" fill="none" stroke="#17140f" stroke-width="8"/><rect x="276" y="86" width="96" height="128" rx="4" fill="#ffd23f"/><path d="M294 120h60M294 142h60M294 164h36" fill="none" stroke="#17140f" stroke-width="5"/><text x="324" y="256" font-size="30" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">2 MB</text></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">What happens when you "upload" a PDF</a></li><li><a href="#s2">Browser-based tools: the file never leaves</a></li><li><a href="#s3">Merging PDFs</a></li><li><a href="#s4">Splitting PDFs</a></li><li><a href="#s5">Compressing PDFs</a></li><li><a href="#s6">Signing and numbering</a></li><li><a href="#s7">First, find out why the file is big</a></li><li><a href="#s8">Better scans make smaller files</a></li><li><a href="#s9">A real example: an application with a 2 MB limit</a></li><li><a href="#s10">How to check that nothing was uploaded</a></li><li><a href="#s11">What travels with the file</a></li><li><a href="#s12">Passwords: what they do and don't do</a></li><li><a href="#s13">Sending IDs safely</a></li><li><a href="#s14">Common problems and quick answers</a></li><li><a href="#s15">Keep an original, always</a></li><li><a href="#s16">Page size, margins and printing</a></li><li><a href="#s17">Working on a phone</a></li><li><a href="#s18">Try it</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">Why most online PDF tools upload your files, how browser-based tools avoid it, and practical tips for smaller, cleaner PDFs.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">What happens when you "upload" a PDF</a></li><li><a href="#s2">Browser-based tools: the file never leaves</a></li><li><a href="#s3">Merging PDFs</a></li><li><a href="#s4">Splitting PDFs</a></li><li><a href="#s5">Compressing PDFs</a></li><li><a href="#s6">Signing and numbering</a></li><li><a href="#s7">First, find out why the file is big</a></li><li><a href="#s8">Better scans make smaller files</a></li><li><a href="#s9">A real example: an application with a 2 MB limit</a></li><li><a href="#s10">How to check that nothing was uploaded</a></li><li><a href="#s11">What travels with the file</a></li><li><a href="#s12">Passwords: what they do and don't do</a></li><li><a href="#s13">Sending IDs safely</a></li><li><a href="#s14">Common problems and quick answers</a></li><li><a href="#s15">Keep an original, always</a></li><li><a href="#s16">Page size, margins and printing</a></li><li><a href="#s17">Working on a phone</a></li><li><a href="#s18">Try it</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>A browser tool can merge and compress without sending the file anywhere.</span></li><li><span>First find out why the file is big. Usually it is the pictures.</span></li><li><span>150 DPI is plenty for a screen. Keep 300 DPI for print.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>myPDF exists because I didn't want to upload IDs and payslips to random converter sites. Everything happens on your own device, so the files never leave it.</p></aside>
+<span class="gd-start" hidden></span><p>Payslips, IDs, contracts, medical results, school records — the PDFs we need to merge or shrink are often the ones we least want to share. Yet most free online PDF tools work by uploading your file to their server, processing it there, and sending back the result. This guide explains the alternative and how to get good results.</p>
 
-<h2>What happens when you "upload" a PDF</h2>
+<h2 id="s1">What happens when you "upload" a PDF</h2>
 <p>With a typical online converter, your file travels over the internet to a company's server, is stored there at least for a while, and is processed by their software. Many services promise to delete files after an hour or a day, but you have no way to check. For sensitive documents, that is a real risk.</p>
-
-<h2>Browser-based tools: the file never leaves</h2>
+<h2 id="s2">Browser-based tools: the file never leaves</h2>
 <p>Modern browsers are powerful enough to read and write PDFs directly. A browser-based tool loads its code once, then does all the work on your own device. You can confirm it: open your browser's developer tools, go to the Network tab, and watch — no request carries your file anywhere. You can even disconnect from the internet after the page loads and it will keep working for most tasks.</p>
-
-<h2>Merging PDFs</h2>
+<h2 id="s3">Merging PDFs</h2>
 <ul>
 <li>Put the files in the order you want <i>before</i> merging — reordering pages afterward is extra work.</li>
 <li>Remove blank pages and duplicates first; they add size and confuse readers.</li>
 <li>Name the result clearly, for example <code>2026-12_Requirements_DelaCruz.pdf</code>, so the person receiving it knows what it is.</li>
 </ul>
-
-<h2>Splitting PDFs</h2>
+<h2 id="s4">Splitting PDFs</h2>
 <p>Splitting is useful when a portal only accepts one document per field, or when you only want to share some pages of a long file. Extract exactly the pages needed — sending a whole 40-page document when the recipient needs page 3 shares more of your information than necessary.</p>
-
-<h2>Compressing PDFs</h2>
+<h2 id="s5">Compressing PDFs</h2>
 <p>Most large PDFs are large because of images, especially scanned pages and phone photos. Compression works mainly by reducing image resolution and quality.</p>
 <ul>
 <li>For on-screen reading and uploads, around 150 DPI is usually plenty.</li>
@@ -139,11 +213,9 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Always open the compressed file and zoom in on small text before sending it.</li>
 </ul>
 <p>If a government or school portal has a size limit (often 1–5 MB), compress one step at a time instead of choosing the strongest setting first.</p>
-
-<h2>Signing and numbering</h2>
+<h2 id="s6">Signing and numbering</h2>
 <p>Adding page numbers helps when a document will be printed or discussed in a meeting. A drawn or image signature placed on a PDF is fine for many everyday forms, but legally binding contracts may need a proper digital signature — check what the receiving office accepts.</p>
-
-<h2>First, find out why the file is big</h2>
+<h2 id="s7">First, find out why the file is big</h2>
 <p>Two PDFs with ten pages each can be 90 KB and 60 MB. Before you compress, open the file and try to select a word with your mouse. That one test tells you which kind you have:</p>
 <ul>
 <li><b>You can select the text.</b> It is a real document. Its size comes from pictures, embedded fonts or a big logo repeated on every page. Compressing may save little.</li>
@@ -151,8 +223,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>You can select text, but the page looks like a scan.</b> Someone ran text recognition on it. Be careful with tools that turn pages into pictures, because the hidden text will be lost and searching will stop working.</li>
 </ul>
 <p>The numbers explain the difference. An A4 page scanned at 300 DPI is about 2,480 by 3,508 pixels. At 150 DPI it is 1,240 by 1,754, which is only a quarter of the pixels. On a phone or laptop screen you will hardly see a change.</p>
-
-<h2>Better scans make smaller files</h2>
+<figure class="gd-fig"><h3>Why is it big? Try to select a word</h3><div class="gd-vs"><div><b>The word is selected</b><ul><li>It is a real document</li><li>Size comes from pictures, fonts and logos</li><li>Compressing may save little</li></ul></div><div><b>A box is drawn instead</b><ul><li>It is a photo of a page</li><li>Everything is image data</li><li>Compressing can make it many times smaller</li></ul></div></div><figcaption>One click tells you which kind of file you have.</figcaption></figure>
+<h2 id="s8">Better scans make smaller files</h2>
 <p>The best compression happens before the PDF exists. If you are photographing documents with your phone, a little care saves a lot of trouble:</p>
 <ul>
 <li>Use the scan mode in your notes or files app and not the normal camera. It straightens the page, removes the table around it, and cleans the background.</li>
@@ -160,8 +232,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Stand by a window, with the light coming from the side. Shadows and yellow light turn into noise, and noise is expensive to store.</li>
 <li>Lay the paper on something dark and plain so that the edges are found correctly.</li>
 </ul>
-
-<h2>A real example: an application with a 2 MB limit</h2>
+<h2 id="s9">A real example: an application with a 2 MB limit</h2>
 <p>A job portal wants one PDF with your resume, diploma, transcript and two IDs, up to 2 MB. You have a Word file and six phone photos, and together they are 21 MB. This order works well:</p>
 <ol>
 <li>Turn the resume into a PDF directly from Word. Don't print and scan it. It will stay tiny and searchable.</li>
@@ -171,8 +242,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Open the final file on your phone. Zoom in on the smallest text, such as the ID number and the grades. If you can read it, so can they.</li>
 </ol>
 <p>If you merge first and compress everything together, a tool that works on whole pages may turn your clean resume into a picture. Then the software that reads applications can no longer read it. Order matters more than settings.</p>
-
-<h2>How to check that nothing was uploaded</h2>
+<h2 id="s10">How to check that nothing was uploaded</h2>
 <p>Any website can write "your files are safe". You can test it in one minute, and the test works on every tool, including ours:</p>
 <ol>
 <li>Open the page and wait until it has fully loaded.</li>
@@ -181,24 +251,20 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ol>
 <p>If it still works, the job is being done on your device, because there is no way for the file to leave. If it stops with an error, the tool needs a server. That is not always bad, since some tasks are too heavy for a browser, but you now know, and you can decide which files deserve that trust.</p>
 <p>One exception: a tool may download an extra part the first time you use a certain feature. Try the feature once with a harmless file while you are online, and then do the test.</p>
-
-<h2>What travels with the file</h2>
+<h2 id="s11">What travels with the file</h2>
 <p>A PDF can carry more than the pages you see. Before you send one to a stranger, think about these:</p>
 <ul>
 <li><b>Document properties.</b> The author name, the original title and the program are often stored inside. A file named <code>Quotation_ClientB.pdf</code> can still have "Quotation Client A" as its title. In most readers, look under File, then Properties.</li>
 <li><b>Black boxes that hide nothing.</b> Drawing a black rectangle over an account number does not remove the number. Anyone can select the text under it and copy it. To truly remove it, delete the text in the original document and make a new PDF, or turn that page into an image after covering it.</li>
 <li><b>Comments and form fields.</b> Notes from a review stay in the file unless you delete them.</li>
 </ul>
-
-<h2>Passwords: what they do and don't do</h2>
+<h2 id="s12">Passwords: what they do and don't do</h2>
 <p>A PDF can have two different locks. An <b>open password</b> encrypts the file, so nobody can read it without the password. This is real protection, as long as the password is long and you send it another way, for example by text message and not in the same email.</p>
 <p>A <b>permission lock</b> lets anyone open the file and asks programs not to print or copy. It is a polite request, and some programs ignore it. Use it to discourage casual copying, never to protect a secret.</p>
-
-<h2>Sending IDs safely</h2>
+<h2 id="s13">Sending IDs safely</h2>
 <p>When an office asks for a copy of your ID, write the purpose across the copy before you send it, for example "For bank application at XYZ, December 2026". Place it so that it crosses the photo and the details without hiding them. If the copy leaks, it is much harder to reuse for something else. A watermark tool can put the same line on every page of a PDF in one step.</p>
 <p>Then send only what was asked for. If they need the front of one ID, don't send the folder with all of them.</p>
-
-<h2>Common problems and quick answers</h2>
+<h2 id="s14">Common problems and quick answers</h2>
 <ul>
 <li><b>The compressed file is bigger than the original.</b> It was already efficient. Keep the original.</li>
 <li><b>Pages are sideways after merging.</b> Rotate them in a page organizer and save, because rotating only the view in your reader does not change the file.</li>
@@ -206,20 +272,23 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Letters look wrong after converting.</b> The font was not embedded. Export again from the original program with fonts included, or choose a common font.</li>
 <li><b>The browser runs out of memory.</b> Close other tabs, or do a large job in two halves and merge the results.</li>
 </ul>
-
-<h2>Keep an original, always</h2>
+<h2 id="s15">Keep an original, always</h2>
 <p>Compression is a one-way street. The detail that was thrown away does not come back. Keep the full-size version in a folder named "originals" and work on a copy. In five years, somebody will ask for a clear print of that certificate, and the 200 KB version will not be enough.</p>
-
-<h2>Page size, margins and printing</h2>
+<h2 id="s16">Page size, margins and printing</h2>
 <p>Mixed page sizes are a common surprise after merging. A photo becomes a page as large as a poster, the next one is Letter, and the certificate is A4. On a screen nobody cares, but a printer will cut or shrink some of them. Before you merge, decide on one size. Offices in the Philippines often use A4, and some still ask for Letter or for the longer "folio" size of 8.5 by 13 inches. When you turn images into a PDF, choose that size and a small margin, because most printers can't print right up to the edge.</p>
 <p>Then look at the page count. If the instructions say "maximum of five pages" and you have six, combine the front and the back of an ID on one page instead of making the letters smaller.</p>
-
-<h2>Working on a phone</h2>
+<h2 id="s17">Working on a phone</h2>
 <p>You can do all of this in a phone browser. Save the scans to the Files app and not only to your photos, since they are easier to find and to name there. Work with fewer pages at once, because phones have less memory than laptops. When you are done, open the finished file from your downloads folder and not from the preview, attach <i>that</i> one, and delete the scans of your IDs from the photo gallery. Many people protect the PDF carefully and leave the pictures in an album that is copied to three other devices.</p>
-
-<h2>Try it</h2>
+<h2 id="s18">Try it</h2>
 <p><a href="https://mypdf.useful-indeed.com">myPDF</a> merges, splits, compresses, numbers and signs PDFs, and converts between PDF and Office formats, all inside your browser. Your files stay on your device.</p>
-<div class="cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF →</a></div><h2>More guides</h2><ul class="glist"><li><a href="test-your-microphone-before-a-call.html"><b>How to test your microphone before an important call</b><span>A five-minute routine to check your mic, fix low or echoey audio, and sound clear on interviews, meetings and online classes. · 9 min read</span></a></li><li><a href="practice-with-a-metronome.html"><b>How to practice with a metronome (and actually get better)</b><span>A practical metronome routine for musicians and singers: finding your starting tempo, slow practice, speed building and subdivisions. · 9 min read</span></a></li><li><a href="run-a-fair-online-raffle.html"><b>How to run a fair online raffle or giveaway</b><span>Practical steps for a transparent raffle: clean entry lists, true randomness, live draws and keeping a record people can trust. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/mypdf.svg" alt=""><div><b>myPDF</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://mypdf.useful-indeed.com">Open myPDF</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="office" data-t="stilldusk papers and office"><a class="gd-c" style="--k:#8fb4ff" href="focus-sessions-that-work.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M130 40h140v20q0 46-46 86 46 40 46 86v20H130v-20q0-46 46-86-46-40-46-86z" fill="#fffdf7"/><path d="M150 72h100q-8 32-50 66-42-34-50-66z" fill="#ffd23f"/><path d="M146 236q8-34 54-50 46 16 54 50z" fill="#ffd23f"/><path d="M200 140v46" fill="none" stroke="#17140f" stroke-width="4"/><path d="M112 40h176M112 252h176" fill="none" stroke="#17140f" stroke-width="10"/><rect x="318" y="168" width="50" height="88" rx="9" fill="#17140f" transform="rotate(14 343 212)"/></svg></span><span class="tx"><b>Focus sessions that work: a simple system for deep work</b><em>One thing. Written down. Then the timer.</em><small>9 min read · Stilldusk</small></span></a></li><li data-c="office" data-t="mohon papers and office"><a class="gd-c" style="--k:#8fb4ff" href="buying-land-papers-to-check.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 226l130-58 230 48-120 62z" fill="#8fbf74"/><path d="M150 168l-14 60M380 216l-16-18" fill="none" stroke="#17140f" stroke-width="4"/><path d="M150 168v-92l70 26-70 26" fill="#e5484d"/><rect x="214" y="34" width="130" height="158" rx="4" fill="#fffdf7" transform="rotate(8 279 113)"/><path d="M240 78l78 11M236 104l78 11M233 130l50 7" fill="none" stroke="#17140f" stroke-width="5"/><circle cx="304" cy="160" r="15" fill="#ffd23f"/></svg></span><span class="tx"><b>Buying land in the Philippines: the 10 papers to check first</b><em>Ten papers stand between you and a very expensive mistake.</em><small>10 min read · Mohon</small></span></a></li><li data-c="office" data-t="email signature maker papers and office"><a class="gd-c" style="--k:#8fb4ff" href="email-signature-gmail-outlook.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="50" y="70" width="300" height="184" rx="8" fill="#fffdf7"/><path d="M50 78l150 100L350 78" fill="none" stroke="#17140f" stroke-width="5"/><rect x="182" y="178" width="168" height="76" rx="0" fill="#ffd23f"/><path d="M200 224q14-44 24-18t18-8 16 12 20-14 14 10 36-6" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>An email signature that works in Gmail and Outlook, and doesn&#x27;t break</b><em>One job: be there when somebody needs your number.</em><small>10 min read · Email Signature Maker</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read crypto and stock charts without getting fooled", "description": "What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/how-to-read-crypto-stock-charts.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,20 +187,19 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>How to read crypto and stock charts without getting fooled</h1><p class="lead">What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.</p><p class="meta-line">By Sir Troy · December 24, 2026</p>
-<aside class="note"><b>From the maker</b><p>Pulse Markets shows prices and mood on one page. It doesn't tell you what to buy, and neither does this guide. It's about not being misled by a line.</p></aside>
-<p>Someone in a group chat posts a chart. The line goes from the bottom left to the top right, and the message says it's not too late. The chart may be completely accurate and still leave you with the wrong idea. Charts are easy to read and easy to bend. This guide explains the parts, then shows the tricks, so you can look at any price chart and ask better questions.</p>
+<main class="gd-page" style="--k:#8fd6a4;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Money and work · 9 min read</div><h1>How to read crypto and stock charts without getting fooled</h1><p class="gd-hook">A rocket, or a cut axis?</p><p class="gd-by">By Sir Troy · December 24, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 40V256H372" fill="none" stroke="#17140f" stroke-width="7"/><path d="M88 150V238" fill="none" stroke="#17140f" stroke-width="4"/><rect x="73" y="172" width="30" height="50" rx="0" fill="#e5484d"/><path d="M140 128V222" fill="none" stroke="#17140f" stroke-width="4"/><rect x="125" y="146" width="30" height="58" rx="0" fill="#16a34a"/><path d="M192 110V186" fill="none" stroke="#17140f" stroke-width="4"/><rect x="177" y="128" width="30" height="42" rx="0" fill="#16a34a"/><path d="M244 92V190" fill="none" stroke="#17140f" stroke-width="4"/><rect x="229" y="104" width="30" height="62" rx="0" fill="#e5484d"/><path d="M296 50V150" fill="none" stroke="#17140f" stroke-width="4"/><rect x="281" y="66" width="30" height="66" rx="0" fill="#16a34a"/><path d="M330 44l30-14-10 32" fill="#ffd23f"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">The three things every chart has</a></li><li><a href="#s2">Line charts and candles</a></li><li><a href="#s3">Volume: how many people agreed</a></li><li><a href="#s4">Percentages play tricks</a></li><li><a href="#s5">Seven ways a chart fools you</a></li><li><a href="#s6">Worked example: one coin, three stories</a></li><li><a href="#s7">Look for yourself</a></li><li><a href="#s8">Words you'll see on charts</a></li><li><a href="#s9">What a chart can't tell you</a></li><li><a href="#s10">A checklist before you believe a chart</a></li><li><a href="#s11">Signs that it's a scam and not a trade</a></li><li><a href="#s12">Questions people ask</a></li><li><a href="#s13">One habit</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">What the axes, candles and volume really tell you, why percentages mislead, and seven ways a chart can fool you, with a checklist to use before you believe a screenshot.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">The three things every chart has</a></li><li><a href="#s2">Line charts and candles</a></li><li><a href="#s3">Volume: how many people agreed</a></li><li><a href="#s4">Percentages play tricks</a></li><li><a href="#s5">Seven ways a chart fools you</a></li><li><a href="#s6">Worked example: one coin, three stories</a></li><li><a href="#s7">Look for yourself</a></li><li><a href="#s8">Words you'll see on charts</a></li><li><a href="#s9">What a chart can't tell you</a></li><li><a href="#s10">A checklist before you believe a chart</a></li><li><a href="#s11">Signs that it's a scam and not a trade</a></li><li><a href="#s12">Questions people ask</a></li><li><a href="#s13">One habit</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>Read the lowest number on the axis before you look at the line.</span></li><li><span>Down 50% and up 50% is not even.</span></li><li><span>Guaranteed returns are a scam, not a chart.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>Pulse Markets shows prices and mood on one page. It doesn't tell you what to buy, and neither does this guide. It's about not being misled by a line.</p></aside>
+<span class="gd-start" hidden></span><p>Someone in a group chat posts a chart. The line goes from the bottom left to the top right, and the message says it's not too late. The chart may be completely accurate and still leave you with the wrong idea. Charts are easy to read and easy to bend. This guide explains the parts, then shows the tricks, so you can look at any price chart and ask better questions.</p>
 
-<h2>The three things every chart has</h2>
+<h2 id="s1">The three things every chart has</h2>
 <ul>
 <li><b>Price, up the side.</b> Check the lowest number. If the axis starts at 58,000 and ends at 60,000, a small move fills the whole picture.</li>
 <li><b>Time, along the bottom.</b> A day, a week, a year or ten years. The same asset can look like a disaster in one and a success in another.</li>
 <li><b>The unit.</b> Dollars or pesos? A coin can fall in dollars and stay flat in pesos in a week when the peso weakens. Compare like with like.</li>
 </ul>
 <p>Read these before you look at the line. It takes three seconds, and people who post misleading charts are counting on you to skip it.</p>
-
-<h2>Line charts and candles</h2>
+<h2 id="s2">Line charts and candles</h2>
 <p>A <b>line chart</b> joins one price per period, usually the closing price. It's clean and good for seeing the general direction. It hides what happened in between.</p>
 <p>A <b>candle chart</b> shows four prices for each period:</p>
 <ul>
@@ -132,13 +209,11 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>Here's one candle in words. A stock opens at ₱100, drops to ₱92 at lunch, climbs to ₱107 and closes at ₱104. The body runs from 100 to 104 and is green. The lower wick reaches 92 and the upper wick 107. A line chart would show 104 and nothing about the scare at lunch.</p>
 <p>Long wicks mean the price travelled far and came back. That tells you the day was unsettled. It doesn't tell you what tomorrow will do, whatever name the pattern has.</p>
-
-<h2>Volume: how many people agreed</h2>
+<h2 id="s3">Volume: how many people agreed</h2>
 <p>Volume is how much was traded during the period. It's usually drawn as bars at the bottom.</p>
 <p>Think of a house price. If one house in a street sells for ₱10 million, you've learned something. If thirty houses sell near ₱10 million, you've learned much more. Price with high volume has more people behind it.</p>
 <p>A big jump on tiny volume deserves suspicion, above all in small coins. A few buyers can push the price up, take a screenshot and sell to those who arrive because of it. Reported crypto volume can also be inflated by traders buying and selling to themselves, so treat it as a hint and not as proof.</p>
-
-<h2>Percentages play tricks</h2>
+<h2 id="s4">Percentages play tricks</h2>
 <p>This is the part that costs people the most money.</p>
 <h3>Down 50% and up 50% isn't even</h3>
 <p>You have ₱100. It falls 50% and you have ₱50. It then rises 50%. You have ₱75, not ₱100. To recover from a 50% loss, you need a gain of 100%. After an 80% loss you need 400%.</p>
@@ -147,8 +222,8 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>A coin that goes from ₱0.02 to ₱0.04 has doubled. It's also moved two centavos. If it can double on very little money, it can halve just as easily.</p>
 <h3>Price per unit says nothing about cheap</h3>
 <p>A coin at ₱1 isn't cheaper than one at ₱5 million. What matters is price times the number of coins, which is the <b>market cap</b>. If a ₱1 coin has a trillion units, &quot;what if it reaches ₱5,000?&quot; would make it worth more than the whole world's economy. The same applies to shares.</p>
-
-<h2>Seven ways a chart fools you</h2>
+<figure class="gd-fig"><h3>₱100, down 50%, then up 50%</h3><div class="gd-fb"><div class="gd-b" style="--v:100.0%"><div><span>You start with</span><b>₱100</b></div><i></i></div><div class="gd-b" style="--v:50.0%"><div><span>It falls 50%</span><b>₱50</b></div><i></i></div><div class="gd-b on" style="--v:75.0%"><div><span>It rises 50%</span><b>₱75</b></div><i></i></div></div><figcaption>The same percentage, and you are still ₱25 short.</figcaption></figure>
+<h2 id="s5">Seven ways a chart fools you</h2>
 <ol>
 <li><b>The cut axis.</b> Price goes from ₱58,000 to ₱60,000 on an axis that covers only that range. It looks like a rocket. It's 3.4%.</li>
 <li><b>The chosen start date.</b> Begin at the lowest day of the year and anything looks brilliant. Begin at the top and it looks dead. Ask why it starts there.</li>
@@ -158,8 +233,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>The normal scale over many years.</b> When a price has grown a hundred times, early moves look flat and recent ones look huge. Long charts are fairer on a <b>log scale</b>, where equal distances mean equal percentages.</li>
 <li><b>The drawn line into the future.</b> Everything to the right of today is decoration.</li>
 </ol>
-
-<h2>Worked example: one coin, three stories</h2>
+<h2 id="s6">Worked example: one coin, three stories</h2>
 <p>Take an invented coin. In January it was at ₱200. In June it fell to ₱40. Today, in December, it's ₱60, and last week it was ₱50.</p>
 <ul>
 <li><b>Seven-day chart:</b> up 20%. &quot;It's moving!&quot;</li>
@@ -168,8 +242,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 </ul>
 <p>All three are true. None is the whole truth. Someone who bought in January needs the price to go up 233% from here just to get back to even. Many of those people may sell as soon as it gets close, and no seven-day chart will tell you that.</p>
 <p>This is why the first question to ask about a screenshot is always: what does it look like over a longer time?</p>
-
-<h2>Look for yourself</h2>
+<h2 id="s7">Look for yourself</h2>
 <p><a href="https://pulsemarkets.useful-indeed.com">Pulse Markets</a> shows the top 50 coins and main exchange rates on one page, free and without an account. Use it to practise:</p>
 <ol>
 <li><b>Set the currency.</b> The markets table can show pesos. Decide if you're thinking in dollars or pesos and stay with one.</li>
@@ -181,8 +254,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>See the Fear &amp; Greed index</b> for the general mood. It describes how people feel. It isn't a signal to act.</li>
 </ol>
 <p>Pulse Markets covers crypto and currencies, not Philippine stocks. For shares, use the PSE's own site or your broker's charts. Everything above works the same way there.</p>
-
-<h2>Words you'll see on charts</h2>
+<h2 id="s8">Words you'll see on charts</h2>
 <ul>
 <li><b>Support and resistance:</b> price areas where buying or selling showed up before. They're places to watch, not floors or walls. Every support level holds until the day it doesn't.</li>
 <li><b>Moving average:</b> the average price of the last so many days, drawn as a smooth line. It makes the direction easier to see, and it's always late, because it's built from the past.</li>
@@ -192,8 +264,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Dominance:</b> bitcoin's share of the total crypto market. When it rises, money is moving toward bitcoin compared with smaller coins.</li>
 </ul>
 <p>You don't need all of these to read a chart well. Adding five indicators to a screen makes it look more scientific, but they're nearly all made from the same two ingredients, price and volume. If a person explains a trade using only the names of indicators, ask them to say it again in ordinary words.</p>
-
-<h2>What a chart can't tell you</h2>
+<h2 id="s9">What a chart can't tell you</h2>
 <ul>
 <li><b>Why the price moved.</b> The news story is often attached afterwards.</li>
 <li><b>Whether the company is healthy.</b> That's in its financial reports.</li>
@@ -201,8 +272,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>If you can sell.</b> The price on screen is for small amounts. In a thinly traded coin, selling pushes the price down against you.</li>
 <li><b>What happens next.</b> If chart patterns were dependable, everyone would use them and they'd stop working.</li>
 </ul>
-
-<h2>A checklist before you believe a chart</h2>
+<h2 id="s10">A checklist before you believe a chart</h2>
 <ol>
 <li>What's the lowest number on the axis?</li>
 <li>What's the time range, and what happened just before it?</li>
@@ -213,8 +283,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Can I find the same chart on a site that isn't theirs?</li>
 </ol>
 <p>The sixth question does the most work. Someone who already owns a coin benefits when you buy. That doesn't make them a liar, but it does make them an advertiser.</p>
-
-<h2>Signs that it's a scam and not a trade</h2>
+<h2 id="s11">Signs that it's a scam and not a trade</h2>
 <ul>
 <li>Guaranteed returns, or a fixed percentage per day.</li>
 <li>A &quot;mentor&quot; who trades for you, or an app you can only get from a link.</li>
@@ -223,8 +292,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Profit screenshots. Anyone can make one in a few minutes.</li>
 </ul>
 <p>In the Philippines, check the SEC website for advisories and registrations before sending money to anyone. If they aren't allowed to take investments from the public, the chart doesn't matter.</p>
-
-<h2>Questions people ask</h2>
+<h2 id="s12">Questions people ask</h2>
 <h3>Which timeframe should I use?</h3>
 <p>One that fits your plan. If you're thinking about years, a five-minute chart only gives you stress. Look at the longest view first either way.</p>
 <h3>Are candles better than lines?</h3>
@@ -235,10 +303,16 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <p>People see them clearly after they've happened. Studies disagree, and the results shrink once fees are counted. Don't risk money on a shape.</p>
 <h3>Is this advice to buy or avoid something?</h3>
 <p>No. It's general information about reading charts. Prices can fall to zero, so never use money you need, and speak with a licensed adviser about your own situation.</p>
-
-<h2>One habit</h2>
+<h2 id="s13">One habit</h2>
 <p>Whenever a chart excites you, change the time range before you do anything else. Open <a href="https://pulsemarkets.useful-indeed.com">Pulse Markets</a>, press 1Y, and see if you still feel the same.</p>
-<div class="cta"><img src="../logos/pulsemarkets.svg" alt=""><div><b>Pulse Markets</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://pulsemarkets.useful-indeed.com">Open Pulse Markets →</a></div><h2>More guides</h2><ul class="glist"><li><a href="pdf-tools-that-do-not-upload-your-files.html"><b>PDF tools that do not upload your files: how to tell, and when it matters</b><span>Some free PDF sites send your file to a server and some never do. A one-minute test that shows the difference, what to check in the fine print, and which files deserve the extra care. · 10 min read</span></a></li><li><a href="resume-pdf-that-passes-ats.html"><b>How to make a resume PDF that software can read (and people want to)</b><span>Many companies let software read your resume before a person does. How that works, a two-minute test for your own PDF, the layouts that break it, and an example you can copy. · 10 min read</span></a></li><li><a href="solitaire-strategy-win-more.html"><b>Solitaire strategy: 9 habits that win more Klondike games</b><span>Klondike is not only luck. Nine habits that good players follow, why they work, when to break them, and a short plan for the first two minutes of every deal. · 10 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/pulsemarkets.svg" alt=""><div><b>Pulse Markets</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://pulsemarkets.useful-indeed.com">Open Pulse Markets</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="money" data-t="mp2 calculator money and work"><a class="gd-c" style="--k:#8fd6a4" href="mp2-savings-explained.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="44" y="210" width="52" height="26" rx="0" fill="#ffd23f"/><rect x="108" y="184" width="52" height="52" rx="0" fill="#ffd23f"/><path d="M108 210h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="172" y="158" width="52" height="78" rx="0" fill="#ffd23f"/><path d="M172 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M172 184h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="236" y="132" width="52" height="104" rx="0" fill="#ffd23f"/><path d="M236 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M236 184h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M236 158h52" fill="none" stroke="#17140f" stroke-width="3"/><rect x="300" y="106" width="52" height="130" rx="0" fill="#ffd23f"/><path d="M300 210h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 184h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 158h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M300 132h52" fill="none" stroke="#17140f" stroke-width="3"/><path d="M30 238h340" fill="none" stroke="#17140f" stroke-width="7"/><path d="M316 92q-4-46 36-52 2 42-36 52z" fill="#16a34a"/><path d="M316 106V74" fill="none" stroke="#17140f" stroke-width="5"/></svg></span><span class="tx"><b>Pag-IBIG MP2 explained: how your savings actually grow</b><em>Five years is a long time. That is the point.</em><small>9 min read · MP2 Calculator</small></span></a></li><li data-c="money" data-t="before you loan money and work"><a class="gd-c" style="--k:#8fd6a4" href="true-cost-of-a-loan.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 130q31-16 62 0t62 0 62 0 62 0 62 0 62 0V262q0 24-24 24H38q-24 0-24-24z" fill="#9fd0e8"/><path d="M150 126l44-74 30 26 26 48z" fill="#fffdf7"/><path d="M92 128h208l-26 96-58 52-66-30z" fill="#d6edf6"/><text x="206" y="114" font-size="26" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">1.5%</text><text x="204" y="208" font-size="44" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">₱9,000</text></svg></span><span class="tx"><b>Before you take a loan: how to see the real cost</b><em>The small number in the ad is the tip of it.</em><small>9 min read · Before You Loan</small></span></a></li><li data-c="money" data-t="kitamo money and work"><a class="gd-c" style="--k:#8fd6a4" href="is-your-salary-fair.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M200 60V250M110 92h180M140 250h120" fill="none" stroke="#17140f" stroke-width="8"/><circle cx="200" cy="56" r="14" fill="#ffd23f"/><path d="M110 92l-44 84h88zM290 92l-44 58h88z" fill="none" stroke="#17140f" stroke-width="5"/><path d="M56 176h108q-12 42-54 42t-54-42z" fill="#ffd23f"/><path d="M236 150h108q-12 42-54 42t-54-42z" fill="#fffdf7"/><circle cx="110" cy="158" r="18" fill="#16a34a"/><circle cx="290" cy="130" r="19" fill="#fffdf7"/><path d="M290 118v12l9 6" fill="none" stroke="#17140f" stroke-width="4"/></svg></span><span class="tx"><b>Is your salary fair? How to benchmark your pay</b><em>The bigger salary can be the smaller one.</em><small>9 min read · Kitamo</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">

@@ -91,17 +91,95 @@ th{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05
 </style>
 <meta name="google-adsense-account" content="ca-pub-4427223480429053">
 <style>
-.meta-line{color:var(--muted);font-size:14px;margin:-6px 0 22px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+/* guides 2.0 (Jan 1, 2027): every class here starts with gd- */
+.gd-ix,.gd-page{--ink:#17140f;--paper:#fffdf7}
+.top .wrap{max-width:1180px}
+.gd-w{max-width:1180px;margin:0 auto;padding:0 22px}
+.gd-art{display:block;width:100%;height:auto}
+.gd-bar{position:fixed;left:0;top:0;height:5px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#e5484d;z-index:9}
+.gd-hero{background:var(--k);border-bottom:3px solid #17140f;color:#17140f}
+.gd-hero .gd-w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:44px}
+.gd-crumb{font-size:15px;font-weight:600;margin-bottom:14px}.gd-crumb a{text-underline-offset:3px}
+.gd-hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1;text-wrap:balance}
+.gd-hook{font-family:var(--head);font-style:italic;font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin:18px 0 0;max-width:26em}
+.gd-by{font-size:15px;margin-top:18px}
+.gd-in{display:grid;grid-template-columns:230px minmax(0,690px);gap:64px;justify-content:center;padding-top:44px}
+.gd-toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+.gd-toc b{display:block;font-family:var(--head);font-weight:400;font-size:21px;margin-bottom:8px}
+.gd-toc ol{list-style:none;margin:0;padding:0}.gd-toc li{margin:0}
+.gd-toc a{display:block;padding:6px 10px;color:var(--muted);text-decoration:none;border-radius:8px}
+.gd-toc a:hover{color:#17140f;background:var(--card)}.gd-toc a.on{color:#17140f;background:var(--k);font-weight:600}
+.gd-mtoc{display:none}
+.gd-tx{min-width:0;font-size:18px;line-height:1.7;overflow-wrap:break-word}
+.gd-lead{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 26px}
+.gd-short{background:#17140f;color:#f6f0e2;border-radius:18px;padding:24px 26px;margin:0 0 30px}
+.gd-short h2{margin:0 0 10px;font-size:28px;color:#fff}
+.gd-short ol{list-style:none;margin:0;padding:0;counter-reset:g}
+.gd-short li{counter-increment:g;display:grid;grid-template-columns:34px 1fr;align-items:baseline;margin:0;padding:10px 0;line-height:1.45}
+.gd-short li+li{border-top:1px solid #ffffff2b}
+.gd-short li::before{content:counter(g);font-family:var(--head);font-size:28px;line-height:1;color:var(--k)}
+.gd-note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 30px}
+.gd-note b{display:block;font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:2px}.gd-note p{margin:0}
+.gd-start+p::first-letter{font-family:var(--head);font-size:3.9em;float:left;line-height:.7;padding:.06em .08em 0 0}
+.gd-tx>h2{font-size:clamp(28px,3.4vw,38px);line-height:1.08;margin:58px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.gd-tx>h2::before{content:"";display:block;width:52px;height:12px;background:var(--k);border:2px solid #17140f;border-radius:99px;margin-bottom:14px}
+.gd-tx h3{font-size:19px;margin:28px 0 6px}
+.gd-tx>ul,.gd-tx>ol{margin:16px 0 20px;padding:0;list-style:none}
+.gd-tx>ul>li,.gd-tx>ol>li{position:relative;padding-left:36px;margin:12px 0}
+.gd-tx>ul>li::before{content:"";position:absolute;left:8px;top:.55em;width:11px;height:11px;border-radius:3px;background:var(--k);border:2px solid #17140f;transform:rotate(45deg)}
+.gd-tx>ol{counter-reset:o}.gd-tx>ol>li{counter-increment:o;padding-left:44px;min-height:30px}
+.gd-tx>ol>li::before{content:counter(o);position:absolute;left:0;top:.02em;width:30px;height:30px;border-radius:50%;background:var(--k);border:2px solid #17140f;color:#17140f;font-weight:700;font-size:15px;line-height:26px;text-align:center}
+.gd-tx a{text-underline-offset:3px}
+.gd-tx pre{background:#17140f;color:#f6f0e2;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14.5px;line-height:1.6;margin:18px 0}
+code{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.9em}
 p code,li code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.cta{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:30px 0}
-.cta img{width:46px;height:46px;border-radius:10px}.cta div{flex:1}.cta b{display:block}
-.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.glist a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.glist a:hover,.glist a:focus-visible{border-color:var(--fg)}
-.note{background:var(--card);border-left:3px solid var(--fg);border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 26px}.note b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}.note p{margin:0}
-.glist b{display:block;font-size:17px;margin-bottom:4px}.glist span{color:var(--muted);font-size:14px}
+.gd-fig{margin:30px 0 34px;background:var(--paper,#fffdf7);border:2.5px solid #17140f;border-radius:18px;color:#17140f;overflow:hidden}
+.gd-fig h3{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.15;margin:0;padding:16px 22px;background:var(--k);border-bottom:2.5px solid #17140f}
+.gd-fb{padding:20px 22px}.gd-fig figcaption{padding:0 22px 18px;font-size:15px;line-height:1.5;color:#5d5647}
+.gd-sw{display:none;font-weight:600;margin-bottom:4px}.gd-pic{overflow-x:auto}.gd-pic svg{min-width:580px}
+.gd-b{margin:0 0 14px;font-size:16px;line-height:1.3}.gd-b:last-child{margin:0}
+.gd-b div{display:flex;justify-content:space-between;gap:14px;margin-bottom:5px}.gd-b div b{white-space:nowrap}
+.gd-b i{display:block;height:20px;width:var(--v);min-width:5px;background:#d9d0ba;border:2px solid #17140f;border-radius:5px}.gd-b.on i{background:var(--k)}
+.gd-st{display:grid;gap:0}.gd-st div{display:grid;grid-template-columns:minmax(64px,auto) 1fr;gap:18px;align-items:baseline;padding:9px 0;line-height:1.35;font-size:17px}
+.gd-st div+div{border-top:1px solid #d9d0ba}.gd-st b{font-family:var(--head);font-weight:400;font-size:27px;line-height:1}
+.gd-st.wide div{grid-template-columns:170px 1fr}
+.gd-vs{display:grid;grid-template-columns:1fr 1fr}.gd-vs>div{padding:20px 22px;min-width:0}.gd-vs>div+div{border-left:2.5px solid #17140f;background:#f1ebdd}
+.gd-vs b{display:block;font-family:var(--head);font-weight:400;font-size:23px;margin-bottom:6px}.gd-vs ul{list-style:none;margin:0;padding:0}
+.gd-vs li{margin:0;padding:8px 0;font-size:16px;line-height:1.4}.gd-vs li+li{border-top:1px solid #d9d0ba}.gd-vs+figcaption{padding-top:16px;border-top:2.5px solid #17140f}
+.gd-vs.code li{font-family:'IBM Plex Mono',monospace;font-size:14px;overflow-wrap:anywhere}
+.gd-j{display:flex;gap:26px;flex-wrap:wrap}.gd-j table{width:auto;margin:0;font-size:15px;font-family:'IBM Plex Mono',monospace;border:2px solid #17140f}
+.gd-j td,.gd-j th{padding:6px 12px;text-transform:none;letter-spacing:0;font-size:14px;color:#17140f;border-color:#d9d0ba}.gd-j .k1{background:#ffe27a}.gd-j .k2{background:#bcd0ff}.gd-j .k3{background:#bfe6c8}.gd-j .k4{color:#9a917d}
+.gd-cta{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:var(--k);color:#17140f;border:2.5px solid #17140f;border-radius:18px;padding:20px 22px;margin:54px 0 0}
+.gd-cta img{width:64px;height:64px;border-radius:15px}.gd-cta b{display:block;font-family:var(--head);font-weight:400;font-size:27px;line-height:1.1}.gd-cta .btn{margin:0;background:#17140f;color:#fff;white-space:nowrap}
+.gd-more{padding-top:64px}.gd-more h2{font-size:38px;margin:0 0 20px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.gd-grid li{margin:0;display:flex}
+.gd-c{flex:1;display:flex;flex-direction:column;text-decoration:none;color:#17140f;background:#fffdf7;border:2.5px solid #17140f;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.gd-c:hover,.gd-c:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 #17140f}
+.gd-c .pic{background:var(--k);border-bottom:2.5px solid #17140f;padding:20px 14px 0;display:block}.gd-c .pic svg{max-height:210px}
+.gd-c .tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.gd-c b{font-family:var(--head);font-weight:400;font-size:25px;line-height:1.1;text-wrap:balance}.gd-c em{font-style:normal;font-size:15.5px;line-height:1.45;color:#5d5647;margin:8px 0 14px}.gd-c small{margin-top:auto;font-size:14px;font-weight:600}
+.gd-ix .gd-top{padding:54px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.gd-ix h1{font-size:clamp(52px,9vw,112px);line-height:.9}.gd-top p{font-size:19px;line-height:1.5;margin:0;max-width:34em}
+.gd-feat{display:grid;grid-template-columns:1fr 1fr;text-decoration:none;color:#17140f;background:var(--k);border:3px solid #17140f;border-radius:24px;overflow:hidden;align-items:center}
+.gd-feat .pic{padding:30px}.gd-feat .tx{padding:36px 34px 36px 10px}.gd-feat b{display:block;font-family:var(--head);font-weight:400;font-size:clamp(32px,4.4vw,56px);line-height:1;text-wrap:balance}
+.gd-feat em{display:block;font-family:var(--head);font-size:23px;line-height:1.25;margin:14px 0 20px}.gd-feat .btn{margin:0;background:#17140f;color:#fff}
+.gd-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 20px}
+.gd-tools button{font:inherit;font-size:15px;font-weight:600;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 15px;min-height:44px;cursor:pointer}
+.gd-tools button[aria-pressed=true]{background:var(--k,#17140f)}.gd-tools button.all[aria-pressed=true]{background:#17140f;color:#fff}
+.gd-tools input{flex:1 1 200px;min-width:0;font:inherit;font-size:16px;color:#17140f;background:#fffdf7;border:2px solid #17140f;border-radius:99px;padding:8px 18px;min-height:44px}
+.gd-none{font-family:var(--head);font-size:26px;padding:30px 0}
+.gd-ix :focus-visible,.gd-page :focus-visible{outline:3px solid #2f5bd0;outline-offset:3px}
+@media (max-width:1040px){.gd-in{grid-template-columns:minmax(0,690px);padding-top:28px}.gd-toc{display:none}.gd-mtoc{display:block;border:2px solid #17140f;border-radius:14px;padding:0;margin:0 0 28px;background:var(--card)}
+.gd-mtoc summary{padding:13px 18px;font-size:16px}.gd-mtoc ol{list-style:none;margin:0;padding:0 10px 10px}.gd-mtoc li{margin:0}.gd-mtoc a{display:block;padding:10px 8px;font-size:16px;line-height:1.3;text-decoration:none;border-top:1px solid var(--line)}.gd-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.gd-w{padding:0 18px}.gd-hero .gd-w{grid-template-columns:1fr;gap:20px;padding-top:26px;padding-bottom:0}.gd-hero .gd-art{max-width:330px;margin:0 auto}.gd-in{padding-top:26px}.gd-tx{font-size:17px}.gd-lead{font-size:18px}.gd-sw{display:block!important}
+.gd-grid,.gd-ix .gd-top,.gd-feat{grid-template-columns:1fr}.gd-ix .gd-top{padding:32px 0 24px;gap:18px}.gd-feat .pic{padding:22px 22px 0}.gd-feat .tx{padding:20px 22px 26px}
+.gd-c .pic svg{max-height:180px}.gd-cta{grid-template-columns:56px 1fr;padding:18px}.gd-cta img{width:56px;height:56px}.gd-cta .btn{grid-column:1/-1;text-align:center}
+.gd-vs{grid-template-columns:1fr}.gd-vs>div+div{border-left:0;border-top:2.5px solid #17140f}.gd-vs>div{padding:16px 18px}.gd-fb{padding:16px 18px}.gd-fig h3{padding:14px 18px;font-size:23px}.gd-fig figcaption{padding:0 18px 16px}.gd-vs+figcaption{padding-top:14px}
+.gd-st.wide div{grid-template-columns:118px 1fr;gap:14px}.gd-st.wide b{font-size:23px}
+.gd-tools{flex-wrap:nowrap;overflow-x:auto;margin:28px -18px 16px;padding:3px 18px;scrollbar-width:none}.gd-tools::-webkit-scrollbar{display:none}.gd-tools button{flex:none}.gd-tools input{order:-1;flex:0 0 190px}}
+@media (prefers-reduced-motion:reduce){.gd-c{transition:none}}
+@media print{.gd-bar,.gd-toc,.gd-mtoc,.gd-more,.top{display:none!important}.gd-in{display:block}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Raffle in Excel or a name wheel: which is fairer?", "description": "How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.", "datePublished": "2026-12-06", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Sir Troy"}, "publisher": {"@type": "Organization", "name": "useful-indeed", "url": "https://useful-indeed.com"}, "mainEntityOfPage": "https://useful-indeed.com/guides/raffle-excel-vs-name-wheel.html", "image": "https://useful-indeed.com/og.png"}</script>
 </head>
 <body>
@@ -109,12 +187,12 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
   <a class="brand" href=".././"><img src="../logos/useful-indeed.svg" alt="">useful-indeed</a>
   <nav class="links" aria-label="Site"><a href="./" aria-current="page">Guides</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../contact.html">Contact</a></nav>
 </div></header>
-<main class="wrap">
-<div class="eyebrow"><a href="./">Guides</a> · 9 min read</div><h1>Raffle in Excel or a name wheel: which is fairer?</h1><p class="lead">How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.</p><p class="meta-line">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p>
-<aside class="note"><b>From the maker</b><p>I made FairSpin because spreadsheet raffles can look suspicious even when they are fair. One big, visible spin settles that.</p></aside>
-<p>Two of the most common ways to pick a raffle winner today are a spreadsheet formula and an online name wheel. Both can be perfectly fair. Both can also <i>look</i> unfair if you don't know their quirks. Here's how each one works and how to avoid the classic mistakes.</p>
+<main class="gd-page" style="--k:#7fd3d6;padding-top:0"><div class="gd-bar" aria-hidden="true"></div>
+<header class="gd-hero"><div class="gd-w"><div><div class="gd-crumb"><a href="./">Guides</a> · Games and raffles · 9 min read</div><h1>Raffle in Excel or a name wheel: which is fairer?</h1><p class="gd-hook">Both are fair. Only one of them looks fair.</p><p class="gd-by">By Sir Troy · December 6, 2026 · Updated December 31, 2026</p></div><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="60" width="160" height="180" rx="6" fill="#fffdf7"/><rect x="30" y="60" width="160" height="32" rx="6" fill="#16a34a"/><path d="M30 128h160M30 164h160M30 200h160M84 92v148M138 92v148" fill="none" stroke="#17140f" stroke-width="3"/><text x="112" y="84" font-size="22" text-anchor="middle" fill="#fffdf7" stroke="none" font-family="'IBM Plex Mono',ui-monospace,monospace">=RAND()</text><circle cx="292" cy="150" r="82" fill="#ffd23f"/><path d="M292 150V68a82 82 0 0 1 82 82z" fill="#e5484d"/><path d="M292 150v82a82 82 0 0 1-82-82z" fill="#5b8cff"/><circle cx="292" cy="150" r="13" fill="#fffdf7"/><path d="M292 76l-13-28h26z" fill="#17140f"/></svg></div></header>
+<div class="gd-w gd-in"><nav class="gd-toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#s1">How a spreadsheet raffle works</a></li><li><a href="#s2">The trap: the numbers keep changing</a></li><li><a href="#s3">Other spreadsheet pitfalls</a></li><li><a href="#s4">How a name wheel works</a></li><li><a href="#s5">So which is fairer?</a></li><li><a href="#s6">The spreadsheet draw, click by click</a></li><li><a href="#s7">One formula in newer versions</a></li><li><a href="#s8">Why drawing numbers can pick someone twice</a></li><li><a href="#s9">Weighted entries without mistakes</a></li><li><a href="#s10">Is the randomness good enough?</a></li><li><a href="#s11">How to test any wheel yourself</a></li><li><a href="#s12">Which one for your event?</a></li><li><a href="#s13">The mistakes that people see</a></li><li><a href="#s14">Keep this for your records</a></li><li><a href="#s15">The odds, in one line</a></li><li><a href="#s16">Try a fair wheel</a></li></ol></nav><article class="gd-tx"><p class="gd-lead">How RAND and RANDBETWEEN really work in Excel, the traps that make spreadsheet raffles look rigged, and when a name wheel is the better choice.</p><details class="gd-mtoc"><summary>In this guide</summary><ol><li><a href="#s1">How a spreadsheet raffle works</a></li><li><a href="#s2">The trap: the numbers keep changing</a></li><li><a href="#s3">Other spreadsheet pitfalls</a></li><li><a href="#s4">How a name wheel works</a></li><li><a href="#s5">So which is fairer?</a></li><li><a href="#s6">The spreadsheet draw, click by click</a></li><li><a href="#s7">One formula in newer versions</a></li><li><a href="#s8">Why drawing numbers can pick someone twice</a></li><li><a href="#s9">Weighted entries without mistakes</a></li><li><a href="#s10">Is the randomness good enough?</a></li><li><a href="#s11">How to test any wheel yourself</a></li><li><a href="#s12">Which one for your event?</a></li><li><a href="#s13">The mistakes that people see</a></li><li><a href="#s14">Keep this for your records</a></li><li><a href="#s15">The odds, in one line</a></li><li><a href="#s16">Try a fair wheel</a></li></ol></details><section class="gd-short" aria-label="In short"><h2>In short</h2><ol><li><span>RAND changes every time the sheet changes. Freeze the values first.</span></li><li><span>RANDBETWEEN can pick the same person twice.</span></li><li><span>Keep the record in the sheet, and do the show with the wheel.</span></li></ol></section><aside class="gd-note"><b>From the maker</b><p>I made FairSpin because spreadsheet raffles can look suspicious even when they are fair. One big, visible spin settles that.</p></aside>
+<span class="gd-start" hidden></span><p>Two of the most common ways to pick a raffle winner today are a spreadsheet formula and an online name wheel. Both can be perfectly fair. Both can also <i>look</i> unfair if you don't know their quirks. Here's how each one works and how to avoid the classic mistakes.</p>
 
-<h2>How a spreadsheet raffle works</h2>
+<h2 id="s1">How a spreadsheet raffle works</h2>
 <p>The usual method in Excel or Google Sheets is:</p>
 <ol>
 <li>Put the names in column A, one per row.</li>
@@ -122,8 +200,7 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Sort both columns by column B. The person at the top wins.</li>
 </ol>
 <p>Another way is to number the entries and use <code>=RANDBETWEEN(1, 150)</code> to pick a row number. Both methods give every entry the same chance, as long as each person appears the right number of times.</p>
-
-<h2>The trap: the numbers keep changing</h2>
+<h2 id="s2">The trap: the numbers keep changing</h2>
 <p><code>RAND</code> and <code>RANDBETWEEN</code> are <b>volatile</b>: they recalculate every time the sheet changes — when you type in any cell, sort, or even reopen the file. So the "winner" you saw on screen can be different a second later. If you're sharing your screen, the audience sees the result jump, and suddenly the draw looks rigged.</p>
 <p>How to avoid it:</p>
 <ul>
@@ -131,15 +208,13 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Or switch calculation to manual before the draw, and press the recalculate key (F9 in Excel) exactly once, live.</li>
 <li>Save a copy of the file with the frozen numbers as proof.</li>
 </ul>
-
-<h2>Other spreadsheet pitfalls</h2>
+<h2 id="s3">Other spreadsheet pitfalls</h2>
 <ul>
 <li><b>Duplicates and blanks.</b> A blank row can "win". A name typed twice gets double the chance. Clean the list first.</li>
 <li><b>Hidden rows and filters.</b> Sorting a filtered list can skip hidden entries. Clear filters before the draw.</li>
 <li><b>Multiple winners.</b> Picking several numbers with <code>RANDBETWEEN</code> can return the same row twice. Sorting by <code>RAND()</code> and taking the top rows avoids this.</li>
 </ul>
-
-<h2>How a name wheel works</h2>
+<h2 id="s4">How a name wheel works</h2>
 <p>A name wheel shows every entry as a slice and spins to a random stop. A good one decides the winner with a proper random number generator — not with the animation — and then simply shows where the wheel lands. Its big advantage is that everyone can <b>see</b> the draw happen once, from start to finish, with no hidden formulas.</p>
 <p>Things to check in a wheel:</p>
 <ul>
@@ -147,16 +222,15 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>It should be able to remove a winner before the next spin, so the same person can't win two prizes unless you want that.</li>
 <li>It should work on a projector or screen share without lag.</li>
 </ul>
-
-<h2>So which is fairer?</h2>
+<h2 id="s5">So which is fairer?</h2>
 <p>Mathematically, both are fair when used correctly. The difference is <b>trust</b>:</p>
 <ul>
 <li>Use a <b>spreadsheet</b> when you need an auditable record — a file you can hand over showing every entry and the random value it got.</li>
 <li>Use a <b>name wheel</b> when the draw happens in front of people. A single, visible spin is easier to believe than a sorted column.</li>
 </ul>
 <p>Many organizers do both: they clean and count the list in a spreadsheet, then run the live draw on a wheel and save a screen recording.</p>
-
-<h2>The spreadsheet draw, click by click</h2>
+<figure class="gd-fig"><h3>Which one tonight?</h3><div class="gd-vs"><div><b>Spreadsheet</b><ul><li>You need a record to hand over</li><li>Hundreds of names</li><li>Many small prizes at once</li></ul></div><div><b>Name wheel</b><ul><li>People are watching</li><li>A few big prizes</li><li>One spin everybody can see</li></ul></div></div><figcaption>Many organizers clean the list in the sheet and draw on the wheel.</figcaption></figure>
+<h2 id="s6">The spreadsheet draw, click by click</h2>
 <p>Here is the whole thing for 150 people and 5 prizes, in a way that you can do in front of an audience without a surprise.</p>
 <ol>
 <li>Put the names in column A, starting in A2, with a heading in A1. Give each person a fixed number in column B, from 1 to 150. The number never changes, so anybody can find themselves later.</li>
@@ -167,33 +241,27 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li>Save the file with the date and time in its name, and make a PDF copy.</li>
 </ol>
 <p>The order of steps 3 and 4 is what matters. If you sort first, Excel calculates new random numbers straight after sorting. The names on top are still a fair result, but the numbers beside them are no longer in order, and it looks as if you moved something.</p>
-
-<h2>One formula in newer versions</h2>
+<h2 id="s7">One formula in newer versions</h2>
 <p>If you have Microsoft 365 or a recent Excel, one cell can shuffle the whole list:</p>
 <pre><code>=TAKE(SORTBY(A2:A151, RANDARRAY(150)), 5)</code></pre>
 <p>This gives five different names, never the same one twice. In Google Sheets, a similar result comes from:</p>
 <pre><code>=ARRAY_CONSTRAIN(SORT(A2:A151, RANDARRAY(150), TRUE), 5, 1)</code></pre>
 <p>In Sheets you can also right-click a selected range and choose <b>Randomize range</b>. It shuffles once and does not recalculate, which makes it the calmest option for a live draw. The formulas above still change with every edit, so copy the result as values immediately.</p>
-
-<h2>Why drawing numbers can pick someone twice</h2>
+<h2 id="s8">Why drawing numbers can pick someone twice</h2>
 <p>Many people use <code>=RANDBETWEEN(1,150)</code> in five cells and hope for the best. Each cell knows nothing about the others. For 5 numbers out of 150, the chance that at least two are the same is about 6.5%. For 10 numbers, it is about 26%, so one draw in four has a duplicate. It is not a bug. It is the same effect as two people in a small class sharing a birthday.</p>
 <p>Sorting by a random number avoids this completely, because each name exists only once in the list.</p>
-
-<h2>Weighted entries without mistakes</h2>
+<h2 id="s9">Weighted entries without mistakes</h2>
 <p>Suppose every ₱500 of purchases gives one entry. Ana has three entries, and Ben has one. In a wheel, type Ana three times. In a spreadsheet, give her three rows. Both are correct, and both are easy to explain.</p>
 <p>What you should not do is multiply. A formula such as <code>=RAND()*3</code> for Ana looks reasonable, and it is wrong. When you choose the highest number, she wins about 83% of the time against Ben, and not the 75% that three entries out of four should give her. If you want weights, use rows.</p>
 <p>Then decide what happens after Ana wins the first prize. Do her other two entries stay in? If each person can win once, delete all her rows and not only the one that was drawn. On a wheel, remove the name completely. This is the most common mistake in raffles with several prizes, and the audience notices it before you do.</p>
-
-<h2>Is the randomness good enough?</h2>
+<h2 id="s10">Is the randomness good enough?</h2>
 <p>Computers use two kinds. <b>Ordinary random numbers</b>, such as those behind <code>RAND</code>, are made by a formula. They are evenly spread and perfectly fine for a raffle among friends. In theory, somebody who knew the exact state of the formula could predict the next value.</p>
 <p><b>Cryptographic random numbers</b> are designed so that nobody can predict them, even with a lot of knowledge. Browsers have had them for years, because passwords and secure connections need them. For a prize of a rice cooker, both are fair. For a car, or for a public promo, use the second kind, because then you can answer the question "could anybody have known?" with a simple no.</p>
 <p>There is a quieter problem in badly written tools. If a program takes a large random number and squeezes it into 150 places carelessly, a few places come up slightly more often. The difference is tiny, and it is still nice when a tool states that its selection is unbiased.</p>
-
-<h2>How to test any wheel yourself</h2>
+<h2 id="s11">How to test any wheel yourself</h2>
 <p>You don't have to believe a website, including ours. Put in four names and spin many times, or use a button that spins quickly. After 40 spins, each name should have come up about 10 times. "About" is the important word. Results such as 13, 7, 11 and 9 are completely normal. Something like 22, 6, 6 and 6 deserves a second test.</p>
 <p>Also look at the wheel itself. Are all the slices the same size? Does the pointer agree with the name that is announced? And does closing and opening the page give you a different first winner? A tool that always starts with the same result is not random.</p>
-
-<h2>Which one for your event?</h2>
+<h2 id="s12">Which one for your event?</h2>
 <ul>
 <li><b>Christmas party, 80 people, 20 small prizes.</b> A wheel for the three big ones. For the rest, one full random order on the screen. Twenty spins take longer than you think.</li>
 <li><b>Class recitation.</b> A wheel that removes each name, so that everybody gets a turn before anybody goes twice.</li>
@@ -201,21 +269,24 @@ p code,li code{background:var(--card);border:1px solid var(--line);border-radius
 <li><b>Choosing who speaks first in a meeting.</b> Anything at all. A coin is fine.</li>
 <li><b>Selecting people for something serious,</b> such as an audit sample or a scholarship. A spreadsheet with frozen numbers, two witnesses, and a written procedure that you agreed on before the list was final.</li>
 </ul>
-
-<h2>The mistakes that people see</h2>
+<h2 id="s13">The mistakes that people see</h2>
 <p>From the audience's side, these are the moments when trust breaks. The host pastes the list while the screen share is off. A name appears, and the host spins again "because that person is not here". The total on the wheel is not the total that was announced. The spreadsheet has hidden rows, and somebody notices that the row numbers jump from 41 to 58.</p>
 <p>None of these mean cheating, and all of them look like it. You avoid every one by doing three things: keep the screen shared from the first click, say each step before you do it, and never touch the keyboard between the spin and the announcement.</p>
-
-<h2>Keep this for your records</h2>
+<h2 id="s14">Keep this for your records</h2>
 <p>One small folder is enough: the cleaned list, the frozen spreadsheet or a picture of the final wheel, the recording, the rules as they were posted, and the names of the winners with the date they received the prize. Keep it until the last prize has been claimed and nobody has questions. Then delete the personal details.</p>
-
-<h2>The odds, in one line</h2>
+<h2 id="s15">The odds, in one line</h2>
 <p>If somebody asks about their chance, divide their entries by all entries, and multiply by the number of prizes. One entry among 150 with 5 prizes is about 3.3%. It is exact when each person has one entry and can win once, and it is close enough for everything else. Say it before the draw. People accept a loss more easily when they knew from the start that 145 others would lose as well.</p>
 <p>If the numbers are on the screen while you say them, even better. A visible total, a visible number of prizes and a visible draw leave very little room for a rumour.</p>
-
-<h2>Try a fair wheel</h2>
+<h2 id="s16">Try a fair wheel</h2>
 <p><a href="https://fairspin.useful-indeed.com">FairSpin</a> lets you paste names straight from a spreadsheet, spins a big 3D wheel that's easy to see on a projector, and has a fair mode that picks everyone once before anyone repeats. Names stay on your device.</p>
-<div class="cta"><img src="../logos/fairspin.svg" alt=""><div><b>FairSpin</b><span class="muted small">Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://fairspin.useful-indeed.com">Open FairSpin →</a></div><h2>More guides</h2><ul class="glist"><li><a href="find-your-valorant-crosshair.html"><b>How to find the right Valorant crosshair for you</b><span>A practical way to choose your Valorant crosshair: color, size, gap, outlines and movement error, plus how to test changes before taking them into a match. · 9 min read</span></a></li><li><a href="suit-and-tie-colors.html"><b>Suit and tie colors: how to choose a combination that works</b><span>Simple rules for matching suit, shirt and tie colors, choosing shades that flatter your skin tone, and getting the fit right — for interviews, weddings and work. · 9 min read</span></a></li><li><a href="test-your-keyboard-ghosting-chatter.html"><b>How to test a keyboard: dead keys, ghosting and key chatter</b><span>A step-by-step way to check every key, what ghosting, rollover and key chatter mean, how to test a mouse for double-click faults, and simple fixes to try first. · 9 min read</span></a></li></ul>
+
+<div class="gd-cta"><img src="../logos/fairspin.svg" alt=""><div><b>FairSpin</b><span>Free, runs in your browser, no sign-up.</span></div><a class="btn" href="https://fairspin.useful-indeed.com">Open FairSpin</a></div></article></div>
+<section class="gd-w gd-more"><h2>Read next</h2><ul class="gd-grid"><li data-c="play" data-t="crosshair lab games and raffles"><a class="gd-c" style="--k:#7fd3d6" href="find-your-valorant-crosshair.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="200" cy="120" r="58" fill="#e9c9a6"/><path d="M138 112a62 62 0 0 1 124 0q-62-30-124 0z" fill="#3a4660"/><path d="M98 290q0-96 102-96t102 96z" fill="#5c6b8a"/><path d="M200 30v54M200 156v54M110 120h54M236 120h54" fill="none" stroke="#17140f" stroke-width="17"/><path d="M200 32v50M200 158v50M112 120h50M238 120h50" fill="none" stroke="#00e5d0" stroke-width="9"/></svg></span><span class="tx"><b>How to find the right Valorant crosshair for you</b><em>Small enough to aim, big enough to find.</em><small>9 min read · Crosshair Lab</small></span></a></li><li data-c="play" data-t="premium solitaire games and raffles"><a class="gd-c" style="--k:#7fd3d6" href="solitaire-strategy-win-more.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-24 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">K</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">♠</text></g><g transform="rotate(-8 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">Q</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">♥</text></g><g transform="rotate(8 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">J</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#17140f" stroke="none" font-family="'Instrument Serif',Georgia,serif">♣</text></g><g transform="rotate(24 200 330)"><rect x="146" y="60" width="108" height="156" rx="10" fill="#fffdf7"/><text x="166" y="96" font-size="32" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">10</text><text x="166" y="124" font-size="28" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">♦</text><text x="204" y="176" font-size="74" text-anchor="middle" fill="#e5484d" stroke="none" font-family="'Instrument Serif',Georgia,serif">♦</text></g></svg></span><span class="tx"><b>Solitaire strategy: 9 habits that win more Klondike games</b><em>Most deals can be won. You just touched the wrong six.</em><small>10 min read · Premium Solitaire</small></span></a></li><li data-c="play" data-t="fairspin games and raffles"><a class="gd-c" style="--k:#7fd3d6" href="run-a-fair-online-raffle.html"><span class="pic"><svg class="gd-art" viewBox="0 0 400 300" aria-hidden="true" stroke="#17140f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="186" cy="150" r="108" fill="#fffdf7"/><path d="M186 150L186.0 42.0A108 108 0 0 1 279.5 96.0z" fill="#e5484d"/><path d="M186 150L279.5 96.0A108 108 0 0 1 279.5 204.0z" fill="#ffd23f"/><path d="M186 150L279.5 204.0A108 108 0 0 1 186.0 258.0z" fill="#5b8cff"/><path d="M186 150L186.0 258.0A108 108 0 0 1 92.5 204.0z" fill="#16a34a"/><path d="M186 150L92.5 204.0A108 108 0 0 1 92.5 96.0z" fill="#ffb14a"/><circle cx="186" cy="150" r="20" fill="#fffdf7"/><path d="M312 150l46-20v40z" fill="#17140f"/><path d="M334 52l12-20M358 76l22-8M318 30V12" fill="none" stroke="#17140f" stroke-width="6"/></svg></span><span class="tx"><b>How to run a fair online raffle or giveaway</b><em>“Was that really random?” Have the answer ready.</em><small>9 min read · FairSpin</small></span></a></li></ul></section>
+<script>(function(){var b=document.querySelector('.gd-bar'),t=document.querySelector('.gd-tx'),L=[].slice.call(document.querySelectorAll('.gd-toc a')),H=L.map(function(a){return document.getElementById(a.hash.slice(1))}),w=0,o=-1;
+function f(){w=0;var r=t.getBoundingClientRect(),n=-1;b.style.transform='scaleX('+Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))+')';H.forEach(function(h,i){if(h.getBoundingClientRect().top<140)n=i});
+if(n!==o){if(L[o])L[o].classList.remove('on');o=n;if(L[n]){L[n].classList.add('on');var c=L[n].closest('.gd-toc');c.scrollTop=L[n].offsetTop-c.clientHeight/2}}}
+addEventListener('scroll',function(){if(!w)w=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();
+var m=document.querySelector('.gd-mtoc');m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false})})()</script>
 </main>
 <footer class="ui-foot">
   <div class="ui-foot-in">
